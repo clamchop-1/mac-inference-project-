@@ -1,0 +1,37 @@
+test_associations_reject_missing_hash_and_path_escape (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_duplicate_logical_names_are_ambiguous (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_entry_depth_and_changing_directory_fail_closed (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... FAIL
+test_failed_opened_identity_gate_retains_actual_predicates (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_full_inventory_before_after_and_raw_identity (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_inventory_preserves_identity_diagnostic_before_incomplete_result (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_kernel_managed_link_open_and_export_association (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_loaded_profile_inventory_requires_exact_association_coverage (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_loaded_profile_modes_and_names_with_spaces_are_parsed_exactly (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_malformed_magic_link_failure_has_host_verifiable_diagnostic (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_non_symlink_policy_failure_has_host_verifiable_diagnostic (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_opened_fstatfs_failure_is_bound_to_syscall_error (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_ordinary_symlink_never_followed_and_path_escape_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_original_path_resolve_rejection_reproduced (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_parent_fstat_syscall_failure_is_retained_and_host_validated (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_policy_open_failure_has_errno_and_host_verifiable_predicates (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_raw_budget_counts_partial_bytes_on_limit (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_read_limit_is_incomplete_even_when_lstat_size_lies (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_remaining_policy_identity_observation_failures_are_retained (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_securityfs_root_fstat_failure_retained (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_securityfs_root_open_mount_and_path_failures_are_retained (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_unexpected_magic_link_text_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_wrong_magic_and_mount_identity_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+test_zero_size_virtual_file_read_and_limits (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests) ... ok
+
+======================================================================
+FAIL: test_entry_depth_and_changing_directory_fail_closed (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10.CollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_collector_v10.py", line 569, in test_entry_depth_and_changing_directory_fail_closed
+    self.assertTrue(any(item["error"] == "DIRECTORY_IDENTITY_CHANGED" for item in errors))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.060s
+
+FAILED (failures=1)

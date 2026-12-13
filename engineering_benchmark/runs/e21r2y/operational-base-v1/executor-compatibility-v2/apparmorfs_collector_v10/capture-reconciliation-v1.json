@@ -1,0 +1,93 @@
+{
+  "authorization_consumed_preflight": "e1980535b374beaae9fb660b878e88b8ffb380dd64c061366db2e9eb5bbe7e9c",
+  "authorization_sha256": "527299e782ec86800ba9671cc489549881c32a00f397d76c0ae84f5985b16f6f",
+  "clone": {
+    "clone_distinct_from_sealed": true,
+    "disk_dev_inode": [
+      16777232,
+      2549897
+    ],
+    "disk_sha256": "9309722595c913c0bc4973eea46ef116fcc84089516c5500256553ae7c3071ac",
+    "efi_dev_inode": [
+      16777232,
+      2549898
+    ],
+    "efi_sha256": "80f0b47a24a45055d5425fd3670640534cbb8b75f108a4e68a8e9adf75aee96a",
+    "sealed_disk_dev_inode": [
+      16777232,
+      2449097
+    ],
+    "sealed_disk_sha256": "0e86a15c3eef36977c1d71f97cc92f451625b77f4bdba45df330c9ffe7b1d05e",
+    "sealed_efi_dev_inode": [
+      16777232,
+      2449098
+    ],
+    "sealed_efi_sha256": "79a4f56c7586822dba64e6ab21929ae6cb4d2e966ee4144391c4f51cd59e154d"
+  },
+  "operator_reported_collector_error": "Incomplete:OPENED_POLICY_OBJECT_IDENTITY_MISMATCH",
+  "operator_reported_securityfs_root": {
+    "device": 6,
+    "inode": 1067,
+    "mount_type": "securityfs",
+    "mountpoint": "/sys/kernel/security",
+    "path": "/sys/kernel/security/apparmor",
+    "source": "user-supplied decoded excerpt; not independently reproduced from retained envelope"
+  },
+  "preflight_sha256": "e1980535b374beaae9fb660b878e88b8ffb380dd64c061366db2e9eb5bbe7e9c",
+  "python_host_path_error": {
+    "credentials_retained": false,
+    "reported": "/Users/clamchop present in guest-side Python error",
+    "retained_cause_established": false
+  },
+  "retained_capture_files": [
+    "69544d30-8c11-420d-8a7b-439cb7acf850/lifecycle-result.json",
+    "69544d30-8c11-420d-8a7b-439cb7acf850/lifecycle-start.json",
+    "69544d30-8c11-420d-8a7b-439cb7acf850/presentation.json",
+    "efi-vars",
+    "execution-authorization.json",
+    "execution-consumed",
+    "ubuntu-server-arm64.raw"
+  ],
+  "retained_guest_stream": {
+    "decoded_directory_exists": false,
+    "guest_shutdown_marker_exists": false,
+    "raw_bin_exists": false,
+    "run_incomplete_exists": false,
+    "serial_block_exists": false
+  },
+  "retained_lifecycle": {
+    "cleanup_probe": {
+      "exit_status": 0,
+      "processes": [],
+      "status": "EMPTY"
+    },
+    "elapsed_seconds": 154.707,
+    "finished_utc": "2026-12-12T15:09:03.445+00:00",
+    "guest_evidence_capture": {
+      "armed": false,
+      "eof": true,
+      "received": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "status": "NO_BOUNDARY",
+      "truncated": false
+    },
+    "process_exit_status": 0,
+    "process_status": "PASS",
+    "session_id": "69544d30-8c11-420d-8a7b-439cb7acf850",
+    "session_status": "INCOMPLETE",
+    "shutdown_initiated_utc": null,
+    "started_utc": "2026-12-12T15:06:28.724+00:00",
+    "terminal_restored": true
+  },
+  "schema": "apparmorfs-v4-capture-reconciliation-v1",
+  "status": "INCOMPLETE_DURABLE_CAPTURE",
+  "user_reported_envelope": {
+    "compressed_bytes": 548,
+    "compressed_sha256": "9d334d1219ad7361a73f067426bb8de0b720bf0e1332ec8078baade041b477fd",
+    "decoded_bytes": 759,
+    "decoded_sha256": "b392463c2d126cf2ec89445252e090a6840534a90b5c5004f9ef2713b0246109",
+    "frames": 2,
+    "retained_envelope_reproduced": false
+  }
+}

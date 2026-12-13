@@ -1,0 +1,22 @@
+{
+  "attempt_id": "bab1ef45-f103-497c-95a7-e37eda8c627e",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10"
+  ],
+  "completed_utc": "2026-12-13T00:38:29.644016+00:00",
+  "duration_seconds": 0.296031959,
+  "exit_status": 0,
+  "started_utc": "2026-12-13T00:38:29.347625+00:00",
+  "status": "PASSED",
+  "stderr_sha256": "bbeb3bc4498030500b875228f850e65736ac5953c0795be02534a1a0dc99eee4",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summary": {
+    "result": "PASSED",
+    "tests_reported": 2
+  }
+}

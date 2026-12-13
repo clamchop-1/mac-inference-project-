@@ -1,0 +1,67 @@
+{
+  "schema": "apparmorfs-host-package-readiness-v1",
+  "version": "v10",
+  "code_review_disposition": "APPROVE",
+  "package_qualification_disposition": "HOLD",
+  "qualification_eligible": false,
+  "hold_reason": "The unchanged qualified v4 r2 protocol does not prevent the guest child from executing when the capture gate is absent or raw.bin creation fails. The lifecycle later marks capture incomplete, but unarmed collection has already executed.",
+  "vm_launched": false,
+  "authorization_created_or_consumed": false,
+  "fresh_disposable_clone_created": false,
+  "v10_iso_created": false,
+  "capture_request_prepared": false,
+  "preserved_v9_iteration6_iso": {
+    "path": "v9-iteration6-preserved.iso",
+    "sha256": "41d1faa0be834f3ea7690cf33c2ebdc031bb248dfd18502260f91b70ca679968"
+  },
+  "sealed_base_identities": {
+    "disk_path": "engineering_benchmark/runs/e21r2y/operational-base-v1/provisioned-development-base-v1/ubuntu-server-arm64.raw",
+    "disk_sha256": "34c485c6af9d70c87d6fb2caaa080ff608029a834be1663f3cc1a9a4ab6c7719",
+    "efi_path": "engineering_benchmark/runs/e21r2y/operational-base-v1/provisioned-development-base-v1/efi-vars",
+    "efi_sha256": "91c49e43f6805006872bb2a82e5fe47bdcb2a9431d05540aa4228fc840795d61",
+    "verified_in_this_cycle": true
+  },
+  "reviewed_sources": {
+    "collector.py": "ecf9aef2f018b5bd07fbdf65c408e3a38aa0ddb7ca7ac57a90eac6e75760060c",
+    "media/collector.py": "ecf9aef2f018b5bd07fbdf65c408e3a38aa0ddb7ca7ac57a90eac6e75760060c",
+    "verify_capture_v10.py": "a2da328102e226ce94c3e44b36a7195da996319acc8e09a01611e92804cf2e32",
+    "media/collect.py": "82a3e8e57ecefa20dcd0976bec3cc464403a8543f55d8665e167b58970efbd53",
+    "media/frames.py": "6342d976e91cc57bbb37c90d70c06d4b746b14aee4457cd3ab37f812e98f5d7c"
+  },
+  "preserved_qualified_components": {
+    "accepted_v8_host_verifier_sha256": "6fea3e37ef9eb21ff37c0ddac3b67f584e5b28a3032c835aa7972a3c1ed3e972",
+    "v4_collector_sha256": "3dcc53497a12e321656d53e85b0a02950c0119a228f0ca0f688b0ade25a1fb40",
+    "v4_r2_launcher_sha256": "7ff85b58df71bf47a0418578ae8992da2a1c59d234a48c539b3b215710f343e5",
+    "v4_r2_supervisor_sha256": "c9f530f8c197f317898cf320d8a2dd3624248a42450937f8b3cd56f46d8b0d08",
+    "v4_r2_transport_sha256": "26344dee0d9af7ec1bf2c0318880c521526b9c835e7e53b540c9a5576b7597c8"
+  },
+  "regressions": {
+    "collector": {"attempt_id": "02d9c45f-6ad1-49a5-b309-a230a1add729", "exit_code": 0, "tests": 27},
+    "verifier": {"attempt_id": "2c05b354-920f-47ce-b5c1-96ab8f082dee", "exit_code": 0, "tests": 19},
+    "macos_host_admission_and_persistence": {"attempt_id": "7171661d-1f04-4a19-8a2b-63036819d022", "exit_code": 0, "tests": 3},
+    "serialization": {"attempt_id": "f57af4b0-0599-42fc-bc60-0b0d5efda415", "exit_code": 0, "tests": 3},
+    "unchanged_v8_v9_regressions": {"attempt_id": "6bacaeac-f1bd-4ed4-a8fb-1a10c5500ea6", "exit_code": 0, "tests": 58}
+  },
+  "independent_review": {
+    "reviewed_code_sha256": {
+      "collector.py": "ecf9aef2f018b5bd07fbdf65c408e3a38aa0ddb7ca7ac57a90eac6e75760060c",
+      "verify_capture_v10.py": "a2da328102e226ce94c3e44b36a7195da996319acc8e09a01611e92804cf2e32",
+      "media/collector.py": "ecf9aef2f018b5bd07fbdf65c408e3a38aa0ddb7ca7ac57a90eac6e75760060c"
+    },
+    "diagnostic_verifier_code": "APPROVE",
+    "host_package": "HOLD",
+    "final_recursive_test_review": "APPROVE; directory_entry_operation close failure case added and verified",
+    "test_sha256": {
+      "test_collector_v10.py": "7fb40cb0deeb8e46e77de2fc60f93d896c8a479da1279168ec61fb1a1ce664e2",
+      "test_serialization_v10.py": "4ebbedec5328e072cdd9253196ad4c03cd35baec71dd502ff592f14c0a083a09"
+    },
+    "finding": "r2 admission permits unarmed collector execution and collection after durable spool creation failure"
+  },
+  "evidence_scope": "Simulated Linux filesystem behavior plus actual local macOS host subprocess/PTY integration. No actual Linux ARM64 compatibility evidence.",
+  "continuity": {
+    "candidate_lesson": "e21r2y_fail_closed_evidence_verifier_v1",
+    "candidate_lifecycle": "CANDIDATE",
+    "promotion": false,
+    "independent_backup": "UNVERIFIED"
+  }
+}

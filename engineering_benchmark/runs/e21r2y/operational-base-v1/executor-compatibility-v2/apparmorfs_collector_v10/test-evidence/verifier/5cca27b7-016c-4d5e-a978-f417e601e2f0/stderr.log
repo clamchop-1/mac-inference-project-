@@ -1,0 +1,31 @@
+test_big_endian_statfs_f_type_interpretation (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_failed_identity_syscall_diagnostic_cannot_rename_operation (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_failed_identity_syscall_diagnostic_is_accepted_when_reconciled (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_failed_predicate_must_match_observation (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_forged_magic_inconsistent_with_raw_struct_bytes_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_fstatfs_error_with_success_errno_is_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_identity_failure_without_diagnostic_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_incomplete_identity_failure_with_reconciled_diagnostic_is_transport_only (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... FAIL
+test_malformed_fstatfs_layout_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_null_fstatfs_without_error_record_rejected (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_opened_fstatfs_null_requires_consistent_failure_record (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_root_identity_predicate_must_match_observation (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_successful_policy_root_requires_reconciled_link_stability_observation (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_unknown_predicate_cannot_be_added (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+test_unsupported_word_size_failure_is_retained_as_diagnostic (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests) ... ok
+
+======================================================================
+FAIL: test_incomplete_identity_failure_with_reconciled_diagnostic_is_transport_only (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_verify_capture_v10.DiagnosticVerifierTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_verify_capture_v10.py", line 100, in test_incomplete_identity_failure_with_reconciled_diagnostic_is_transport_only
+    self.assertEqual(result["host_verification"]["status"], "VERIFIED_TRANSPORT_ONLY")
+AssertionError: 'VERIFIED_INCOMPLETE_COLLECTION' != 'VERIFIED_TRANSPORT_ONLY'
+- VERIFIED_INCOMPLETE_COLLECTION
++ VERIFIED_TRANSPORT_ONLY
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+FAILED (failures=1)

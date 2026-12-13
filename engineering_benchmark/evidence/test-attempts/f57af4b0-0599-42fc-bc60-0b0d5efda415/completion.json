@@ -1,0 +1,22 @@
+{
+  "attempt_id": "f57af4b0-0599-42fc-bc60-0b0d5efda415",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_serialization_v10"
+  ],
+  "completed_utc": "2026-12-13T01:24:55.847739+00:00",
+  "duration_seconds": 0.062898625,
+  "exit_status": 0,
+  "started_utc": "2026-12-13T01:24:55.784225+00:00",
+  "status": "PASSED",
+  "stderr_sha256": "2a7066916a0805ad54f8c48c9f38518319b24b4eb5f82c7d8ca5bf4129b4a0a8",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summary": {
+    "result": "PASSED",
+    "tests_reported": 3
+  }
+}

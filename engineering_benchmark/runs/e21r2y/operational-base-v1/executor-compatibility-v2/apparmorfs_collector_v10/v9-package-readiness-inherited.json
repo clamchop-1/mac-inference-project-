@@ -1,0 +1,29 @@
+{
+  "schema": "apparmorfs-v9-package-readiness-v1",
+  "status": "HOLD",
+  "scope": "offline diagnostic package review only",
+  "collector_version": "apparmorfs collector v9 iteration 6",
+  "iso": {
+    "path": "apparmor-baseline-v9-iteration6.iso",
+    "sha256": "41d1faa0be834f3ea7690cf33c2ebdc031bb248dfd18502260f91b70ca679968"
+  },
+  "media_collector_sha256": "453673509f19160c9b049e3d2ff6cb9e9698bb5032d174b4cf97aa882975b82e",
+  "host_verifier_sha256": "e7032e5c6b3ae69a242e3c6ec4088fe3faf06aea9c261b76edc3d2799eb51bdf",
+  "test_attempts": {
+    "collector": {"id": "3bea4f3e-7fcc-49ea-b1e9-0c3f78521014", "passed": 24},
+    "host_verifier": {"id": "2cde15fb-2946-4817-b28e-d5f80935dcda", "passed": 15},
+    "v8_regression": {"id": "343a8b0f-5b46-4e79-b58e-19125d22e4ce", "passed": 19},
+    "iso_audit": {"id": "0c001362-c20e-4c83-829e-818f869113ed", "status": "PASS"}
+  },
+  "independent_review": {
+    "reviewer": "/root/independent_review_v9",
+    "iterations": 6,
+    "disposition": "HOLD",
+    "finding": "Recursive traversal identity failures lack structured expected/observed values, exact predicates, and errno where available."
+  },
+  "host_qualification": "NOT RUN; successor not independently approved",
+  "linux_compatibility": "NOT ESTABLISHED; tests are simulated filesystem/evidence cases",
+  "capture_authorization": "NOT CREATED",
+  "vm_launch": "NOT PERFORMED",
+  "next_action": "Obtain separate authorization for further engineering and independent review iterations, then add structured diagnostics to recursive traversal identity gates."
+}

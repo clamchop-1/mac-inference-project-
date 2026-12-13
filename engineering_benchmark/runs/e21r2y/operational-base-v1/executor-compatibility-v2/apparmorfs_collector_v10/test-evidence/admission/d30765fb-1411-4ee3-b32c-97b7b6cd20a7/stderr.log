@@ -1,0 +1,31 @@
+test_gate_without_durable_spool_ack_still_allows_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ERROR
+test_missing_gate_does_not_prevent_local_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ERROR
+
+======================================================================
+ERROR: test_gate_without_durable_spool_ack_still_allows_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_capture_admission_v10.py", line 73, in test_gate_without_durable_spool_ack_still_allows_child_collection
+    result = self.run_case(gate=True, fail_spool=True)
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_capture_admission_v10.py", line 44, in run_case
+    session, result = launcher.launch(root, pin, argv, object(), shutdown_seconds=10)
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/terminal-capture-v4/r2/launcher.py", line 15, in launch
+    raise PermissionError('unsafe session root')
+PermissionError: unsafe session root
+
+======================================================================
+ERROR: test_missing_gate_does_not_prevent_local_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_capture_admission_v10.py", line 62, in test_missing_gate_does_not_prevent_local_child_collection
+    result = self.run_case(gate=False, fail_spool=False)
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/test_capture_admission_v10.py", line 46, in run_case
+    session, result = launcher.launch(root, pin, argv, object(), shutdown_seconds=10)
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/terminal-capture-v4/r2/launcher.py", line 15, in launch
+    raise PermissionError('unsafe session root')
+PermissionError: unsafe session root
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=2)

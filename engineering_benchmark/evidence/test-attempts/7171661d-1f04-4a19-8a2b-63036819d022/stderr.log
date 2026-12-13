@@ -1,0 +1,8 @@
+test_gate_without_durable_spool_ack_still_allows_child_collection (test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ok
+test_missing_gate_does_not_prevent_local_child_collection (test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ok
+test_raw_bytes_survive_terminal_presentation_failure (test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.240s
+
+OK

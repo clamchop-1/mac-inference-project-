@@ -1,0 +1,8 @@
+test_encode_failure_preserves_incomplete_fallback_for_host_rejection (test_serialization_v10.SerializationEvidenceTests) ... ok
+test_repeated_encoder_failure_retains_no_false_success (test_serialization_v10.SerializationEvidenceTests) ... ok
+test_staged_media_manifest_matches_exact_member_bytes (test_serialization_v10.SerializationEvidenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK

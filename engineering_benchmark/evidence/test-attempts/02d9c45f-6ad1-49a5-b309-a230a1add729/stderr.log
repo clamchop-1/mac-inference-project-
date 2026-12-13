@@ -1,0 +1,32 @@
+test_associations_reject_missing_hash_and_path_escape (test_collector_v10.CollectorTests) ... ok
+test_duplicate_logical_names_are_ambiguous (test_collector_v10.CollectorTests) ... ok
+test_entry_depth_and_changing_directory_fail_closed (test_collector_v10.CollectorTests) ... ok
+test_failed_opened_identity_gate_retains_actual_predicates (test_collector_v10.CollectorTests) ... ok
+test_file_descriptor_identity_drift_is_verifier_accepted_as_incomplete (test_collector_v10.CollectorTests) ... ok
+test_full_inventory_before_after_and_raw_identity (test_collector_v10.CollectorTests) ... ok
+test_inventory_preserves_identity_diagnostic_before_incomplete_result (test_collector_v10.CollectorTests) ... ok
+test_kernel_managed_link_open_and_export_association (test_collector_v10.CollectorTests) ... ok
+test_loaded_profile_inventory_requires_exact_association_coverage (test_collector_v10.CollectorTests) ... ok
+test_loaded_profile_modes_and_names_with_spaces_are_parsed_exactly (test_collector_v10.CollectorTests) ... ok
+test_malformed_magic_link_failure_has_host_verifiable_diagnostic (test_collector_v10.CollectorTests) ... ok
+test_non_symlink_policy_failure_has_host_verifiable_diagnostic (test_collector_v10.CollectorTests) ... ok
+test_opened_fstatfs_failure_is_bound_to_syscall_error (test_collector_v10.CollectorTests) ... ok
+test_ordinary_symlink_never_followed_and_path_escape_rejected (test_collector_v10.CollectorTests) ... ok
+test_original_path_resolve_rejection_reproduced (test_collector_v10.CollectorTests) ... ok
+test_parent_fstat_syscall_failure_is_retained_and_host_validated (test_collector_v10.CollectorTests) ... ok
+test_policy_open_failure_has_errno_and_host_verifiable_predicates (test_collector_v10.CollectorTests) ... ok
+test_raw_budget_counts_partial_bytes_on_limit (test_collector_v10.CollectorTests) ... ok
+test_read_limit_is_incomplete_even_when_lstat_size_lies (test_collector_v10.CollectorTests) ... ok
+test_recursive_directory_identity_failure_matrix (test_collector_v10.CollectorTests) ... ok
+test_recursive_file_identity_and_read_failure_matrix (test_collector_v10.CollectorTests) ... ok
+test_remaining_policy_identity_observation_failures_are_retained (test_collector_v10.CollectorTests) ... ok
+test_securityfs_root_fstat_failure_retained (test_collector_v10.CollectorTests) ... ok
+test_securityfs_root_open_mount_and_path_failures_are_retained (test_collector_v10.CollectorTests) ... ok
+test_unexpected_magic_link_text_rejected (test_collector_v10.CollectorTests) ... ok
+test_wrong_magic_and_mount_identity_rejected (test_collector_v10.CollectorTests) ... ok
+test_zero_size_virtual_file_read_and_limits (test_collector_v10.CollectorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.076s
+
+OK

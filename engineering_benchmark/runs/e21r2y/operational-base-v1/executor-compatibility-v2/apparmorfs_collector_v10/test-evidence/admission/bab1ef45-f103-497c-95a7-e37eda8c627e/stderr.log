@@ -1,0 +1,7 @@
+test_gate_without_durable_spool_ack_still_allows_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ok
+test_missing_gate_does_not_prevent_local_child_collection (runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_capture_admission_v10.CaptureAdmissionHostIntegrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.224s
+
+OK

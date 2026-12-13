@@ -1,0 +1,14 @@
+{
+  "attempt_id": "c8e9f6ab-aee2-4ec6-b887-5e474a3f16d5",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "runs.e21r2y.operational-base-v1.executor-compatibility-v2.apparmorfs_collector_v10.test_collector_v10"
+  ],
+  "cwd": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark",
+  "started_utc": "2026-12-13T00:37:44.269252+00:00",
+  "status": "RUNNING"
+}

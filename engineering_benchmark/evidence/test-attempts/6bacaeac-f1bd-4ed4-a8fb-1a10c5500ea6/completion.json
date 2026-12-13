@@ -1,0 +1,19 @@
+{
+  "attempt_id": "6bacaeac-f1bd-4ed4-a8fb-1a10c5500ea6",
+  "command": [
+    "python3",
+    "-B",
+    "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/runs/e21r2y/operational-base-v1/executor-compatibility-v2/apparmorfs_collector_v10/run_historical_regressions_v10.py"
+  ],
+  "completed_utc": "2026-12-13T00:51:00.356131+00:00",
+  "duration_seconds": 0.18826795799999999,
+  "exit_status": 0,
+  "started_utc": "2026-12-13T00:51:00.167216+00:00",
+  "status": "PASSED",
+  "stderr_sha256": "9b961e997c7926ee3463d33158dfa8748aef1db9ff913840635c63b91131cf6f",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summary": {
+    "result": "PASSED",
+    "tests_reported": 58
+  }
+}
