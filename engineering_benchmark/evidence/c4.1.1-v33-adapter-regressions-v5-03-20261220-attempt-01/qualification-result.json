@@ -1,0 +1,111 @@
+{
+  "authorization": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+  "authorization_consumed": true,
+  "attempts": 1,
+  "retries": 0,
+  "functional_disposition": "FUNCTIONAL_PASS_PENDING_INDEPENDENT_REVIEW",
+  "stage_a_accepted": false,
+  "preflight": "PASS",
+  "workload_launched": true,
+  "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "counts": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "individual_results": [
+    {"id": "AD01", "result": "PASS", "evidence": "ready observed; one original process query; exact executable and argument identity and every predicate true; release created; child exited 0 and reaped; structured evidence published; final owner and independent process observations empty"},
+    {"id": "AD02", "result": "PASS", "evidence": "expected child exit 7 and reaping asserted by frozen test"},
+    {"id": "AD03", "result": "PASS", "evidence": "actual lifecycle child alive at operational deadline; verified ownership; SIGTERM; exit -15; reaped; empty final observation; original INCOMPLETE_EXPECTED_OPERATIONAL_DEADLINE and LIFECYCLE_REGRESSION_PROBE_COMPLETE preserved"},
+    {"id": "AD04", "result": "PASS", "evidence": "expected stdout cap at 2097152 bytes and reaping asserted by frozen test"},
+    {"id": "AD05", "result": "PASS", "evidence": "expected stderr cap at 2097152 bytes and reaping asserted by frozen test"},
+    {"id": "AD06", "result": "PASS", "evidence": "concurrent stdout and stderr of 65536 bytes each asserted by frozen test"},
+    {"id": "AD07", "result": "PASS", "evidence": "expected direct-owned child timeout, termination and reaping asserted by frozen test"},
+    {"id": "AD08", "result": "PASS", "evidence": "ambiguous descendant INCOMPLETE and no signaling asserted by frozen test"},
+    {"id": "AD09", "result": "PASS", "evidence": "missing and incomplete results rejected by frozen test"},
+    {"id": "AD10", "result": "PASS", "evidence": "watchdog.EFFECTIVE and identity/ancestry assertions passed; real zsh cases asserted 0, 1 and preexisting-status publication failure 125 without overwrite"}
+  ],
+  "ad01": {
+    "readiness_seconds": 0.031796,
+    "release_seconds": 0.055041,
+    "observation_calls": 1,
+    "identity_verified": true,
+    "all_identity_predicates_true": true,
+    "supervisor_exception": null,
+    "exit_status": 0,
+    "reaped": true,
+    "timed_out": false,
+    "output_limited": false,
+    "before_publication_seconds": 0.06441,
+    "original_pending_reconciliation_fields_preserved": true,
+    "reconciled_by_outer_and_independent_inventory": true
+  },
+  "ad03": {
+    "original_classification": "LIFECYCLE_REGRESSION_PROBE_COMPLETE",
+    "original_workload_disposition": "INCOMPLETE_EXPECTED_OPERATIONAL_DEADLINE",
+    "child_alive_at_operational_deadline": true,
+    "launch_parent_verified": true,
+    "child_identity_verified": true,
+    "termination_signals": ["SIGTERM"],
+    "exit_status": -15,
+    "reaped": true,
+    "final_observation_rows": 0,
+    "elapsed_seconds": 8.050849,
+    "cutoff_seconds": 19.5,
+    "cutoff_margin_seconds": 11.449151
+  },
+  "outcomes": {
+    "unittest": "OK",
+    "harness_capture_exit": 0,
+    "watchdog_classification": "ADAPTER_REGRESSIONS_PASS_CANDIDATE",
+    "controller_exit_status": 0,
+    "outer_shell_exit_status": 0,
+    "resource_warning_observed": false,
+    "unexpected_timeout": false,
+    "unexpected_output_limit": false
+  },
+  "timing_seconds": {
+    "unittest": 17.862,
+    "harness_capture": 17.975376,
+    "watchdog": 18.065623,
+    "controller_stdout_creation_to_status_creation": 18.152261734,
+    "harness_envelope_minus_capture": 70.024624,
+    "internal_watchdog_cutoff_minus_elapsed": 148.934377,
+    "ad03_cutoff_minus_elapsed": 11.449151
+  },
+  "output_limits": {
+    "outer_stdout_bytes": 0,
+    "outer_stderr_bytes": 920,
+    "outer_output_limit_stream": null,
+    "ad03_output_limit_stream": null,
+    "ad04_expected_stdout_cap_passed": true,
+    "ad05_expected_stderr_cap_passed": true,
+    "ad06_concurrent_stream_case_passed": true
+  },
+  "process_reconciliation": {
+    "outer_final_observation_rows": 0,
+    "ad03_final_observation_rows": 0,
+    "independent_inventory_rows": 789,
+    "marked_survivors": 0,
+    "known_pid_rows": 0,
+    "discovery_based_signaling": false,
+    "arbitrary_unmarked_descendant_cleanup_claimed": false
+  },
+  "integrity": {
+    "package_unchanged": true,
+    "six_workspace_input_members_unchanged": true,
+    "original_and_copied_outer_evidence_match": true,
+    "predecessor_evidence_unchanged": true,
+    "authorization_consumption_record_present": true
+  },
+  "evidence_limitations": [
+    "The frozen AD10 test removes its temporary per-case status files. Three real shell outcomes are evidenced by the passing AD10 event and its frozen assertions, not by separately retained raw per-case files.",
+    "The frozen AD04-AD07 tests remove their private temporary files; their individual expected outcomes are evidenced by passing assertions and original harness output.",
+    "The observed 18.152-second file-timestamp interval is not a complete submission-to-exit timing measurement.",
+    "The source-derived 41-launch maximum is not a measured runtime process census."
+  ],
+  "independent_functional_review_required": true,
+  "next_action": "Independent functional evidence review of this consumed single attempt. No retry, Stage B or hold release."
+}

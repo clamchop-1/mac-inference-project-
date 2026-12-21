@@ -1,0 +1,18 @@
+{
+  "authorization": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+  "consumed": true,
+  "consumption_boundary": "fresh execution-context approval granted and the exact frozen command dispatched once",
+  "recorded_utc": "2026-12-21 04:20:24 UTC",
+  "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "first_tool_result": {
+    "chunk_id": "41aa92",
+    "wall_time_seconds": 1.002071083,
+    "session_id": 6725,
+    "output": "",
+    "original_token_count": 0
+  },
+  "approval": "fresh exact invocation approved; no prefix_rule requested; tool reported saving an exact command prefix automatically; no previously saved prefix was reused",
+  "retries_authorized": 0,
+  "retries_performed": 0,
+  "stage_b": false
+}

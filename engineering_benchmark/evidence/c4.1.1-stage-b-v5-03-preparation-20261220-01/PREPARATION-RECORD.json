@@ -1,0 +1,37 @@
+{
+  "active_predecessor_paths": 0,
+  "authorization": "UNISSUED_UNCONSUMED",
+  "candidate_learning": {
+    "C4-EL-25": "undefined-name and referenced-attribute inspection applied to final Stage B preparation",
+    "C4-EL-26": "fixed fixture lifecycle and nested/common deadline origins inspected; no new fixture behavior",
+    "C4-EL-27": "75-row cross-artifact matrix applied before final package freeze, zero mismatches",
+    "status": "candidate-only; Stage A functional improvement independently observed, sustained general improvement unproven",
+    "v4": "10 executed, 8 passed, 2 errors",
+    "v5_03": "10 executed, 10 passed, 0 errors"
+  },
+  "diagnostic_hard_cutoff_seconds": 45,
+  "disposition": "STAGE_B_PREPARED_PENDING_INDEPENDENT_ADMISSION",
+  "exact_invocation_sha256": "224a56d52b038f712e2e85467c4ba5c8dbd69e27b783e3f69ae21b8ea3586ec8",
+  "execution": "NOT_EXECUTED",
+  "execution_input_inventory_members": 6,
+  "execution_input_inventory_sha256": "bc405659fb398c4886c10e97ee73a2abeb6fccbf7b018f1c2639bc30f5b7a7f6",
+  "historical_authorizations": "original Stage B diagnostic unconsumed; Stage A V5-03 consumed, never reused",
+  "limitations": [
+    "no Stage B runtime measurement or functional qualification",
+    "fatal 45-second alarm can preempt watchdog during a stalled operation",
+    "filesystem and scheduling latency not deterministically bounded",
+    "source-derived process launches are not an observed runtime census",
+    "arbitrary short-lived workloads and general process-tree containment unqualified"
+  ],
+  "next_gate": "focused independent Stage B source admission before separate operator authorization",
+  "package_manifest_entries": 12,
+  "package_manifest_sha256": "75dc5c70c72e9a59b16e982267f04560467b8ec1ba57e2689d9c24de4faa398d",
+  "preparation_id": "C4.1.1-STAGE-B-V5-03-01",
+  "semantic_binding_rows": 75,
+  "semantic_mismatches": 0,
+  "source_changes": "fresh Stage B workspace and evidence bindings, Stage B inventory ID, exact launch-parent verification",
+  "source_derived_below_watchdog_launches_maximum": 27,
+  "source_lineage": "V5-03 watchdog and adapter; unchanged V3.3 runner and probe",
+  "stage_a_accepted_scope": "fixed AD01-AD10 V5-03 qualification only",
+  "stage_a_functional_review_sha256": "5a526c3396f7594e696050d90700dc37356fbfad8bb6a8a30ced1214a0f6e037"
+}

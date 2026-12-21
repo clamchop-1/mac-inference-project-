@@ -1,0 +1,130 @@
+{
+  "alive_before_observation": true,
+  "alive_before_release": true,
+  "error": null,
+  "exit_status": 0,
+  "final_reconciliation": {
+    "direct_child_reaped": true,
+    "independent_post_execution_inventory": "required_pending",
+    "owner_final_observation": "required_pending"
+  },
+  "identity_rejection": {
+    "child_termination": {
+      "exit_status": 0,
+      "reaped": true
+    },
+    "expected": {
+      "arguments": "-I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+      "effective_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "launcher": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "pgid": 36173,
+      "pid": 36173,
+      "ppid": 36169,
+      "uid": 501
+    },
+    "interpreter_identity": {
+      "effective_path": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "effective_sha256": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "launcher_path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "launcher_sha256": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "reason": null,
+      "verified": true
+    },
+    "observed": {
+      "command": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+      "pgid": 36173,
+      "pid": 36173,
+      "ppid": 36169,
+      "start": "Sun Dec 20 20:20:20 2026",
+      "uid": 501
+    },
+    "observed_arguments": "-I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+    "observed_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "predicates": {
+      "arguments": true,
+      "executable_representation": true,
+      "interpreter_identity": true,
+      "pgid": true,
+      "pid": true,
+      "ppid": true,
+      "target_pid_present": true,
+      "target_pid_row_unique": true,
+      "uid": true
+    },
+    "rejection_reasons": [],
+    "target_pid_row_count": 1,
+    "verified": true
+  },
+  "interpreter_identity": {
+    "effective_path": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "effective_sha256": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+    "launcher_path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "launcher_sha256": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+    "reason": null,
+    "verified": true
+  },
+  "launch_identity": {
+    "child_termination": {
+      "exit_status": 0,
+      "reaped": true
+    },
+    "expected": {
+      "arguments": "-I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+      "effective_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "launcher": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "pgid": 36173,
+      "pid": 36173,
+      "ppid": 36169,
+      "uid": 501
+    },
+    "interpreter_identity": {
+      "effective_path": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "effective_sha256": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "launcher_path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "launcher_sha256": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "reason": null,
+      "verified": true
+    },
+    "observed": {
+      "command": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+      "pgid": 36173,
+      "pid": 36173,
+      "ppid": 36169,
+      "start": "Sun Dec 20 20:20:20 2026",
+      "uid": 501
+    },
+    "observed_arguments": "-I -S -B -c import os,time; b=os.environ['C4_AD01_SYNC']; f=os.open(b+'/ready',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600); os.close(f); end=time.monotonic()+4.0; exec(\"while not os.path.exists(b + '/release') and time.monotonic() < end:\\n time.sleep(0.01)\\n\"); raise SystemExit(0 if os.path.exists(b+'/release') else 91) C4ATTEMPT-33333333333333333333333333333333",
+    "observed_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "predicates": {
+      "arguments": true,
+      "executable_representation": true,
+      "interpreter_identity": true,
+      "pgid": true,
+      "pid": true,
+      "ppid": true,
+      "target_pid_present": true,
+      "target_pid_row_unique": true,
+      "uid": true
+    },
+    "rejection_reasons": [],
+    "target_pid_row_count": 1,
+    "verified": true
+  },
+  "observation_calls": 1,
+  "observation_error": null,
+  "output_limited": false,
+  "readiness": "observed",
+  "reaped": true,
+  "release": "created",
+  "stderr_bytes": 0,
+  "stdout_bytes": 0,
+  "supervisor_exception": null,
+  "target_pid": 36173,
+  "timed_out": false,
+  "timing_seconds": {
+    "observation_end": 0.054943,
+    "ready": 0.031796,
+    "release_end": 0.055041,
+    "total_before_publication": 0.06441
+  }
+}

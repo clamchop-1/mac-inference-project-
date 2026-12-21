@@ -1,0 +1,15 @@
+{
+  "check": "required independent post-execution process inventory",
+  "observed_utc": "2026-12-21 04:21:59 UTC",
+  "command": "/bin/ps -ww -axo pid=,ppid=,pgid=,uid=,lstart=,stat=,command=",
+  "exit_code": 0,
+  "inventory_rows": 789,
+  "marked_process_rows": [],
+  "known_pid_rows": [],
+  "known_pids_checked": [36150, 36158, 36169, 36173, 36181, 36183],
+  "outer_watchdog_final_observation_rows": [],
+  "ad03_lifecycle_final_observation_rows": [],
+  "direct_children_reaped_in_original_records": true,
+  "discovery_based_signaling": false,
+  "scope": "No known or marked survivor observed at the inventory time. This does not establish cleanup of arbitrary unmarked descendants."
+}

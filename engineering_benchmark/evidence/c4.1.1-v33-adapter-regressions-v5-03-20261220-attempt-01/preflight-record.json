@@ -1,0 +1,61 @@
+{
+  "authorization": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+  "status": "PREFLIGHT_PASSED_PENDING_EXACT_LAUNCH_TOOL_APPROVAL",
+  "authorization_consumed": false,
+  "verified_utc": "2026-12-21 04:18:57 UTC",
+  "independent_review_manifest": {
+    "entries": 2,
+    "sha256": "f6fec6a93cf8a4c9d564a176acda3a77721b22f459f51990f01befe61a3bbdb4",
+    "dispositions": ["READY_FOR_V5_03_FUNCTIONAL_ADMISSION", "READY_FOR_SEPARATE_OPERATOR_AUTHORIZATION"]
+  },
+  "package_manifest": {
+    "entries": 13,
+    "sha256": "f3d88d99ca74e48d58bc3271ccbfcf1b0c9b33ad5502a157967062375e48fe04",
+    "all_entries_verified": true,
+    "canonical_package": true
+  },
+  "execution_input_inventory": {
+    "members": 6,
+    "sha256": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+    "workspace_files_copied_exactly": 7,
+    "all_copied_member_hashes_verified": true
+  },
+  "proposal_sha256": "c48856b9e34d86cf007d13475f2852bcce31892c67a5f8930dc5bd0561c90f90",
+  "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "python": {
+    "version": "3.9.6",
+    "launcher_sha256": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+    "effective_sha256": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1"
+  },
+  "execution_context": {
+    "operator_uid": 501,
+    "operator_name": "clamchop",
+    "shell": "/bin/zsh",
+    "login": true,
+    "tty": false,
+    "workdir": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+    "evidence": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+    "both_paths_canonical": true,
+    "fresh_destinations_absent_before_creation": true,
+    "workspace_and_evidence_created_exclusively_mode_0700_uid_501": true,
+    "seven_inputs_mode_0600_uid_501_single_link_no_acl": true,
+    "evidence_publication_verified_by_create_new_exact_invocation_and_authorization_records": true,
+    "controller_output_destinations_absent": true,
+    "compatibility_evidence": "c4.1.1-v3.3-adapter-regressions-v4-20261220-attempt-02/compatibility-observation.json: verified exact /bin/zsh -lc parent representation for the same approved launch structure; actual V5-03 command and relation remain runtime-verified by the frozen watchdog",
+    "separate_exact_tool_approval": "PENDING_AT_LAUNCH_BOUNDARY"
+  },
+  "process_conflicts": {
+    "inventory_rows": 819,
+    "relevant_conflicts": 0,
+    "record": "pre-execution-process-inventory.json"
+  },
+  "predecessor_preservation": {
+    "v4_execution_manifest_verified": true,
+    "ad01_diagnostic_execution_manifest_verified": true,
+    "v5_02_review_manifest_verified": true,
+    "consumed_v4_and_ad01_authorizations_preserved": true,
+    "v5_01_and_v5_02_proposals_unissued_and_unconsumed": true
+  },
+  "storage_available_kib": 1340000000,
+  "nonlaunching_preflight_only": true
+}

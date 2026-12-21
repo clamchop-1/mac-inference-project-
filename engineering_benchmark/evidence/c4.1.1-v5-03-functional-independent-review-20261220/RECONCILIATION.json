@@ -1,0 +1,128 @@
+{
+  "review_id": "C4.1.1-V5-03-FUNCTIONAL-INDEPENDENT-REVIEW-20261220",
+  "disposition": "STAGE_A_V5_03_INDEPENDENTLY_ACCEPTED",
+  "scope": "one consumed, fixed AD01-AD10 Stage A V5-03 qualification attempt only",
+  "identity": {
+    "execution_evidence_manifest_entries": 19,
+    "execution_evidence_manifest_sha256": "51892e224db9b515cc77aacaa10a5202721eec5f30be3194c6b1ce372818ac3b",
+    "authorization": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+    "proposal_sha256": "c48856b9e34d86cf007d13475f2852bcce31892c67a5f8930dc5bd0561c90f90",
+    "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+    "verified_zsh_parent_command_sha256": "ed5faa660e5acace85ad05464e992c7995f69205ffe509eb1dc1cfe1b4fcf854",
+    "frozen_package_entries": 13,
+    "frozen_package_manifest_sha256": "f3d88d99ca74e48d58bc3271ccbfcf1b0c9b33ad5502a157967062375e48fe04",
+    "execution_input_members": 6,
+    "execution_input_inventory_sha256": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+    "source_admission_review_entries": 2,
+    "source_admission_review_sha256": "f6fec6a93cf8a4c9d564a176acda3a77721b22f459f51990f01befe61a3bbdb4"
+  },
+  "authorization_and_execution": {
+    "explicit_operator_authorization": "prior user message in session transcript; local operator-authorization.md is the retained issuance record",
+    "fresh_preflight": "PREFLIGHT_PASSED_PENDING_EXACT_LAUNCH_TOOL_APPROVAL; unconsumed at that point",
+    "separate_tool_approval": "approved exact command in prior tool transcript; local consumption/tool records corroborate",
+    "consumed_once": true,
+    "launch_session_id": 6725,
+    "retries_recorded": 0,
+    "exact_command_launched": true,
+    "approved_workspace_and_evidence_roots_used": true,
+    "shell": "/bin/zsh -lc",
+    "outer_shell_exit_status": 0
+  },
+  "test_counts": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0,
+    "harness_events": ["AD01:ok", "AD02:ok", "AD03:ok", "AD04:ok", "AD05:ok", "AD06:ok", "AD07:ok", "AD08:ok", "AD09:ok", "AD10:ok"]
+  },
+  "ad01": {
+    "readiness_observed_seconds": 0.031796,
+    "release_created_seconds": 0.055041,
+    "original_process_query_calls": 1,
+    "exact_identity_and_all_predicates_true": true,
+    "normal_exit_status": 0,
+    "direct_child_reaped": true,
+    "structured_record_present_and_manifest_verified": true,
+    "original_pending_reconciliation_fields_preserved": true,
+    "outer_final_observation_rows": 0,
+    "post_run_known_or_marked_rows": 0
+  },
+  "ad03": {
+    "original_lifecycle_classification": "LIFECYCLE_REGRESSION_PROBE_COMPLETE",
+    "original_workload_disposition": "INCOMPLETE_EXPECTED_OPERATIONAL_DEADLINE",
+    "child_alive_at_operational_deadline": true,
+    "identity_verified": true,
+    "termination_signal": "SIGTERM",
+    "exit_status": -15,
+    "reaped": true,
+    "final_owner_observation_rows": 0,
+    "post_inputs_verified": true,
+    "elapsed_seconds": 8.050849,
+    "independent_cutoff_seconds": 19.5
+  },
+  "ad10": {
+    "passing_event": true,
+    "frozen_assertions_cover_identity_ancestry_and_watchdog_effective": true,
+    "three_real_zsh_asserted_statuses": [0, 1, 125],
+    "raw_temporary_case_files_retained": false,
+    "admitted_criteria_satisfied_by_passing_event_and_frozen_assertions": true
+  },
+  "timing_seconds": {
+    "unittest": 17.862,
+    "harness_capture": 17.975376,
+    "watchdog": 18.065623,
+    "ad03": 8.050849,
+    "controller_stdout_creation_to_status_creation": 18.152261734,
+    "harness_allocation_minus_capture": 70.024624,
+    "watchdog_cutoff_minus_elapsed": 148.934377,
+    "ad03_cutoff_minus_elapsed": 11.449151,
+    "full_external_submission_to_exit_measured": false,
+    "deterministic_worst_case_established": false
+  },
+  "outcomes_and_cleanup": {
+    "unittest": "OK",
+    "harness_exit_status": 0,
+    "harness_reaped": true,
+    "watchdog_classification": "ADAPTER_REGRESSIONS_PASS_CANDIDATE",
+    "controller_exit_status": 0,
+    "outer_shell_exit_status": 0,
+    "unexpected_timeout_or_output_limit": false,
+    "outer_final_observation_rows": 0,
+    "ad03_final_observation_rows": 0,
+    "post_run_inventory_rows": 789,
+    "known_pid_rows": 0,
+    "marked_survivor_rows": 0,
+    "raw_full_ps_listing_retained": false,
+    "general_unmarked_descendant_cleanup_claimed": false
+  },
+  "integrity": {
+    "all_execution_manifest_entries_verified": true,
+    "all_frozen_package_entries_verified": true,
+    "all_source_review_entries_verified": true,
+    "workspace_inputs_match_frozen_inventory": true,
+    "watchdog_pre_post_inputs_equal": true,
+    "ad03_pre_post_inputs_equal": true,
+    "six_copied_outer_artifacts_match_workspace_originals": true,
+    "v4_execution_ad01_diagnostic_v5_01_v5_02_and_v33_predecessors_verify": true
+  },
+  "stage_b": {
+    "procedure": "evidence/c4.1.1-v3.3-diagnostic-adapter-preparation-20261220/PROPOSED-EXECUTION-AUTHORIZATION.md, Stage B section",
+    "workload": "fixed two-child V3.3 process identity diagnostic, one normal and one cancelled, plus negative identity predicate cases",
+    "reusable_unchanged_sources": ["diagnostic_adapter.py", "run_v3_tests.py", "diagnostics/probe_supervisor_identity.py"],
+    "old_adapter_input_inventory_sha256": "a83d0e873cd0c63912e1c45525609bf5071d02b4c07c309d6fcd05db1a58e457",
+    "v5_03_input_inventory_sha256": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+    "old_watchdog_sha256": "678241062c21d7fa3faa7ec947ef59abf5ff6e91389590de8c183faa4131a6",
+    "v5_03_watchdog_sha256": "984740e59be2b7219f1789bd3f83cb7c2c0703bfbb627d03784854e4e48abc5a",
+    "historical_diagnostic_authorization_sha256": "2538732000c20c11431fbeffe2b397a2dcaf3fd547e30872dc980bc19ca90baf",
+    "ready_for_execution": false,
+    "required_next_gate": "focused independent Stage B source/adapter/deadline/binding admission, exact new one-use authorization and fresh execution-context/preflight approval"
+  },
+  "candidate_lessons": {
+    "C4-EL-25": "module-qualified watchdog.EFFECTIVE binding reached and AD10 passed",
+    "C4-EL-26": "fixed ready/release lifecycle and common-timeline deadline reached exact AD01 identity and normal completion",
+    "C4-EL-27": "32-row source binding review preceded correctly routed actual V5-03 evidence",
+    "sustained_improvement_established": false,
+    "promoted": false
+  }
+}

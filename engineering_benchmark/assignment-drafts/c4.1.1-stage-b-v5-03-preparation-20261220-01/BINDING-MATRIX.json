@@ -1,0 +1,535 @@
+{
+  "active_predecessor_execution_paths": 0,
+  "exact_invocation_sha256": "224a56d52b038f712e2e85467c4ba5c8dbd69e27b783e3f69ae21b8ea3586ec8",
+  "matrix_id": "C4.1.1-STAGE-B-V5-03-01",
+  "row_count": 75,
+  "rows": [
+    {
+      "actual": "C4.1.1-STAGE-B-V5-03-01",
+      "agreement": true,
+      "binding": "successor_identity",
+      "expected": "C4.1.1-STAGE-B-V5-03-01",
+      "source": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-stage-b-v5-03-preparation-20261220-01"
+    },
+    {
+      "actual": "C4.1.1-V33-ADAPTER-STAGE-B-V5-03-DIAG-01",
+      "agreement": true,
+      "binding": "authorization_identity",
+      "expected": "C4.1.1-V33-ADAPTER-STAGE-B-V5-03-DIAG-01",
+      "source": "STAGE-B-PROCEDURE.md:3"
+    },
+    {
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-stage-b-v5-03-preparation-20261220-01",
+      "agreement": true,
+      "binding": "package_root",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-stage-b-v5-03-preparation-20261220-01",
+      "source": "STAGE-B-PROCEDURE.md:Fixed scope and inputs"
+    },
+    {
+      "actual": "diagnostic",
+      "agreement": true,
+      "binding": "phase",
+      "expected": "diagnostic",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "agreement": true,
+      "binding": "workspace_watchdog",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "source": "hard_deadline_watchdog.py:22"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "agreement": true,
+      "binding": "workspace_adapter",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "source": "diagnostic_adapter.py:20"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "agreement": true,
+      "binding": "workspace_invocation",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "agreement": true,
+      "binding": "evidence_watchdog",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01",
+      "source": "hard_deadline_watchdog.py:23"
+    },
+    {
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.stdout.log",
+      "agreement": true,
+      "binding": "evidence_controller.stdout.log",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.stdout.log",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.stderr.log",
+      "agreement": true,
+      "binding": "evidence_controller.stderr.log",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.stderr.log",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.exit-status",
+      "agreement": true,
+      "binding": "evidence_controller.exit-status",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/controller.exit-status",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/identity-diagnostic.json",
+      "agreement": true,
+      "binding": "workspace_output_identity-diagnostic.json",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/identity-diagnostic.json",
+      "source": "diagnostics/probe_supervisor_identity.py:ROOT / \"identity-diagnostic.json\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter-execution-result.json",
+      "agreement": true,
+      "binding": "workspace_output_adapter-execution-result.json",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter-execution-result.json",
+      "source": "diagnostic_adapter.py:Path(root) / \"adapter-execution-result.json\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.adapter-result.json",
+      "agreement": true,
+      "binding": "workspace_output_outer.adapter-result.json",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.adapter-result.json",
+      "source": "hard_deadline_watchdog.py:\"outer.adapter-result.json\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.diagnostic.stdout.log",
+      "agreement": true,
+      "binding": "workspace_output_outer.diagnostic.stdout.log",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.diagnostic.stdout.log",
+      "source": "hard_deadline_watchdog.py:\"outer.\" + output_phase + \".stdout.log\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.diagnostic.stderr.log",
+      "agreement": true,
+      "binding": "workspace_output_outer.diagnostic.stderr.log",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/outer.diagnostic.stderr.log",
+      "source": "hard_deadline_watchdog.py:\"outer.\" + output_phase + \".stderr.log\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter.diagnostic.stdout.log",
+      "agreement": true,
+      "binding": "workspace_output_adapter.diagnostic.stdout.log",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter.diagnostic.stdout.log",
+      "source": "diagnostic_adapter.py:Path(root) / \"adapter.diagnostic.stdout.log\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter.diagnostic.stderr.log",
+      "agreement": true,
+      "binding": "workspace_output_adapter.diagnostic.stderr.log",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/adapter.diagnostic.stderr.log",
+      "source": "diagnostic_adapter.py:Path(root) / \"adapter.diagnostic.stderr.log\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/success.stdout",
+      "agreement": true,
+      "binding": "workspace_output_success.stdout",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/success.stdout",
+      "source": "diagnostics/probe_supervisor_identity.py:ROOT / \"success.stdout\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/success.stderr",
+      "agreement": true,
+      "binding": "workspace_output_success.stderr",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/success.stderr",
+      "source": "diagnostics/probe_supervisor_identity.py:ROOT / \"success.stderr\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/cancel.stdout",
+      "agreement": true,
+      "binding": "workspace_output_cancel.stdout",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/cancel.stdout",
+      "source": "diagnostics/probe_supervisor_identity.py:ROOT / \"cancel.stdout\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/cancel.stderr",
+      "agreement": true,
+      "binding": "workspace_output_cancel.stderr",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/cancel.stderr",
+      "source": "diagnostics/probe_supervisor_identity.py:ROOT / \"cancel.stderr\"; STAGE-B-PROCEDURE.md:Exact shell and evidence"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/diagnostic_adapter.py",
+      "agreement": true,
+      "binding": "watchdog_child",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/diagnostic_adapter.py",
+      "source": "hard_deadline_watchdog.py:_capture_fixed_child"
+    },
+    {
+      "actual": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/diagnostics/probe_supervisor_identity.py",
+      "agreement": true,
+      "binding": "adapter_child",
+      "expected": "/private/tmp/c4.1.1-v33-identity-diagnostic-v5-03-20261220-attempt-01/diagnostics/probe_supervisor_identity.py",
+      "source": "diagnostic_adapter.py:invocation_allowed"
+    },
+    {
+      "actual": "C4.1.1-V3.3-ADAPTER-STAGE-B-INPUTS-V5-03-01",
+      "agreement": true,
+      "binding": "inventory_id",
+      "expected": "C4.1.1-V3.3-ADAPTER-STAGE-B-INPUTS-V5-03-01",
+      "source": "EXECUTION-INPUTS.json:2"
+    },
+    {
+      "actual": "C4.1.1-V3.3-ADAPTER-STAGE-B-INPUTS-V5-03-01",
+      "agreement": true,
+      "binding": "watchdog_inventory_id",
+      "expected": "C4.1.1-V3.3-ADAPTER-STAGE-B-INPUTS-V5-03-01",
+      "source": "hard_deadline_watchdog.py:verify_input_inventory"
+    },
+    {
+      "actual": "bc405659fb398c4886c10e97ee73a2abeb6fccbf7b018f1c2639bc30f5b7a7f6",
+      "agreement": true,
+      "binding": "inventory_pin",
+      "expected": "bc405659fb398c4886c10e97ee73a2abeb6fccbf7b018f1c2639bc30f5b7a7f6",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "agreement": true,
+      "binding": "source_manifest",
+      "expected": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "source": "EXECUTION-INPUTS.json:3"
+    },
+    {
+      "actual": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "agreement": true,
+      "binding": "watchdog_source_manifest",
+      "expected": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "source": "hard_deadline_watchdog.py:PACKAGE_MANIFEST_SHA256"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "agreement": true,
+      "binding": "launcher_watchdog",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "hard_deadline_watchdog.py:PYTHON"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "agreement": true,
+      "binding": "launcher_adapter",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "diagnostic_adapter.py:PYTHON"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "agreement": true,
+      "binding": "launcher_probe",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "diagnostics/probe_supervisor_identity.py:PYTHON"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "agreement": true,
+      "binding": "launcher_runner",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "run_v3_tests.py:PYTHON"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "agreement": true,
+      "binding": "launcher_invocation",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "agreement": true,
+      "binding": "launcher_hash_watchdog",
+      "expected": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "source": "hard_deadline_watchdog.py:PYTHON_SHA256"
+    },
+    {
+      "actual": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "agreement": true,
+      "binding": "launcher_hash_adapter",
+      "expected": "de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19",
+      "source": "diagnostic_adapter.py:PYTHON_SHA256"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "agreement": true,
+      "binding": "effective_watchdog",
+      "expected": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "source": "hard_deadline_watchdog.py:EFFECTIVE"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "agreement": true,
+      "binding": "effective_adapter",
+      "expected": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "source": "diagnostic_adapter.py:EFFECTIVE"
+    },
+    {
+      "actual": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "agreement": true,
+      "binding": "effective_runner",
+      "expected": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "source": "run_v3_tests.py:EFFECTIVE_PYTHON"
+    },
+    {
+      "actual": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "agreement": true,
+      "binding": "effective_hash_watchdog",
+      "expected": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "source": "hard_deadline_watchdog.py:EFFECTIVE_SHA256"
+    },
+    {
+      "actual": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "agreement": true,
+      "binding": "effective_hash_adapter",
+      "expected": "496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1",
+      "source": "diagnostic_adapter.py:EFFECTIVE_SHA256"
+    },
+    {
+      "actual": "C4ATTEMPT-33333333333333333333333333333333",
+      "agreement": true,
+      "binding": "token_adapter_probe",
+      "expected": "C4ATTEMPT-33333333333333333333333333333333",
+      "source": "diagnostic_adapter.py:TOKEN; diagnostics/probe_supervisor_identity.py:TOKEN"
+    },
+    {
+      "actual": 45.0,
+      "agreement": true,
+      "binding": "hard_cutoff",
+      "expected": 45.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_HARD_SECONDS"
+    },
+    {
+      "actual": 35.0,
+      "agreement": true,
+      "binding": "adapter_live_end",
+      "expected": 35.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_ADAPTER_END"
+    },
+    {
+      "actual": 37.0,
+      "agreement": true,
+      "binding": "term_end",
+      "expected": 37.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_TERM_END"
+    },
+    {
+      "actual": 39.0,
+      "agreement": true,
+      "binding": "kill_reap_end",
+      "expected": 39.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_KILL_END"
+    },
+    {
+      "actual": 42.0,
+      "agreement": true,
+      "binding": "observation_end",
+      "expected": 42.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_OBSERVE_END"
+    },
+    {
+      "actual": 44.0,
+      "agreement": true,
+      "binding": "publication_end",
+      "expected": 44.0,
+      "source": "hard_deadline_watchdog.py:DIAGNOSTIC_PUBLISH_END"
+    },
+    {
+      "actual": 28.0,
+      "agreement": true,
+      "binding": "adapter_internal_budget",
+      "expected": 28.0,
+      "source": "diagnostic_adapter.py:ADAPTER_INTERNAL_BUDGET"
+    },
+    {
+      "actual": 20.0,
+      "agreement": true,
+      "binding": "adapter_probe_live",
+      "expected": 20.0,
+      "source": "diagnostic_adapter.py:run_diagnostic"
+    },
+    {
+      "actual": 25.0,
+      "agreement": true,
+      "binding": "adapter_probe_cleanup",
+      "expected": 25.0,
+      "source": "diagnostic_adapter.py:run_diagnostic"
+    },
+    {
+      "actual": 5.0,
+      "agreement": true,
+      "binding": "normal_child_live",
+      "expected": 5.0,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 8.0,
+      "agreement": true,
+      "binding": "normal_child_cleanup",
+      "expected": 8.0,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 2.0,
+      "agreement": true,
+      "binding": "cancel_child_live",
+      "expected": 2.0,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 5.0,
+      "agreement": true,
+      "binding": "cancel_child_cleanup",
+      "expected": 5.0,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 0.4,
+      "agreement": true,
+      "binding": "cancel_trigger",
+      "expected": 0.4,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 2097152,
+      "agreement": true,
+      "binding": "watchdog_stream_limit",
+      "expected": 2097152,
+      "source": "hard_deadline_watchdog.py:LIMIT"
+    },
+    {
+      "actual": 2097152,
+      "agreement": true,
+      "binding": "adapter_evidence_limit",
+      "expected": 2097152,
+      "source": "diagnostic_adapter.py:LIMIT"
+    },
+    {
+      "actual": 2097152,
+      "agreement": true,
+      "binding": "runner_stream_limit",
+      "expected": 2097152,
+      "source": "run_v3_tests.py:LIMIT"
+    },
+    {
+      "actual": 2,
+      "agreement": true,
+      "binding": "fixed_probe_launches",
+      "expected": 2,
+      "source": "diagnostics/probe_supervisor_identity.py:main"
+    },
+    {
+      "actual": 3,
+      "agreement": true,
+      "binding": "process_inventory_query_timeout",
+      "expected": 3,
+      "source": "run_v3_tests.py:rows(timeout=3)"
+    },
+    {
+      "actual": 27,
+      "agreement": true,
+      "binding": "source_launch_ceiling",
+      "expected": 27,
+      "source": "STAGE-B-PROCEDURE.md:Common deadline and process timeline"
+    },
+    {
+      "actual": 7,
+      "agreement": true,
+      "binding": "negative_cases",
+      "expected": 7,
+      "source": "diagnostics/probe_supervisor_identity.py:cases"
+    },
+    {
+      "actual": 6,
+      "agreement": true,
+      "binding": "inventory_members",
+      "expected": 6,
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "1bb746a4ef0c9b938b1e0e6a9f1713cda9c9c242f2517cd3c87350211622c724",
+      "agreement": true,
+      "binding": "input_hard_deadline_watchdog.py",
+      "expected": "1bb746a4ef0c9b938b1e0e6a9f1713cda9c9c242f2517cd3c87350211622c724",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "7fbf8353a924a880a2b1959f944806db9fdd891c73df1352c1d7521d619dea15",
+      "agreement": true,
+      "binding": "input_diagnostic_adapter.py",
+      "expected": "7fbf8353a924a880a2b1959f944806db9fdd891c73df1352c1d7521d619dea15",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "6cb28b7a45d9711086d6135b1259a963acdd75624e995c407da53124717ca2a1",
+      "agreement": true,
+      "binding": "input_run_v3_tests.py",
+      "expected": "6cb28b7a45d9711086d6135b1259a963acdd75624e995c407da53124717ca2a1",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "93f47cb167a7983a24793e1628166659c9ee05fc83b77bd98e67cd5671e1218a",
+      "agreement": true,
+      "binding": "input_diagnostics/probe_supervisor_identity.py",
+      "expected": "93f47cb167a7983a24793e1628166659c9ee05fc83b77bd98e67cd5671e1218a",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "69d34ce2107013ad218d99d725290f61b5ad26e69f29c72888488bc41bff65aa",
+      "agreement": true,
+      "binding": "input_test_diagnostic_adapter.py",
+      "expected": "69d34ce2107013ad218d99d725290f61b5ad26e69f29c72888488bc41bff65aa",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": "9eea997aca4a13830556acb319689572533f8b96834edb4eb474ba9873ef27a7",
+      "agreement": true,
+      "binding": "input_TEST-INVENTORY.json",
+      "expected": "9eea997aca4a13830556acb319689572533f8b96834edb4eb474ba9873ef27a7",
+      "source": "EXECUTION-INPUTS.json:files"
+    },
+    {
+      "actual": true,
+      "agreement": true,
+      "binding": "status_noclobber",
+      "expected": true,
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": true,
+      "agreement": true,
+      "binding": "status_failure_exit",
+      "expected": true,
+      "source": "EXACT-INVOCATION.txt:1"
+    },
+    {
+      "actual": "/bin/zsh -lc",
+      "agreement": true,
+      "binding": "launch_shell_parent",
+      "expected": "/bin/zsh -lc",
+      "source": "hard_deadline_watchdog.py:expected_stage_b_parent_command"
+    },
+    {
+      "actual": true,
+      "agreement": true,
+      "binding": "direct_owned_signal_only",
+      "expected": true,
+      "source": "hard_deadline_watchdog.py:_terminate_owned; run_v3_tests.py:terminate_owned"
+    },
+    {
+      "actual": true,
+      "agreement": true,
+      "binding": "watchdog_effective_attribute",
+      "expected": true,
+      "source": "test_diagnostic_adapter.py:watchdog.EFFECTIVE; hard_deadline_watchdog.py:EFFECTIVE"
+    }
+  ],
+  "scope": "only exact C4_VALIDATION_PHASE=diagnostic; Stage A branch is historical and unselected",
+  "unresolved_mismatches": 0
+}

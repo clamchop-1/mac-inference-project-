@@ -1,0 +1,33 @@
+{
+  "status": "PASS_NONEXECUTING",
+  "python_version": "3.9.6-compatible",
+  "source_hashes": {
+    "test_diagnostic_adapter.py": "69d34ce2107013ad218d99d725290f61b5ad26e69f29c72888488bc41bff65aa",
+    "hard_deadline_watchdog.py": "984740e59be2b7219f1789bd3f83cb7c2c0703bfbb627d03784854e4e48abc5a",
+    "diagnostic_adapter.py": "3941608ce5df8bad11f68760b216127a06858973a54fd387fde4909b321a6e85",
+    "run_v3_tests.py": "6cb28b7a45d9711086d6135b1259a963acdd75624e995c407da53124717ca2a1",
+    "diagnostics/probe_supervisor_identity.py": "93f47cb167a7983a24793e1628166659c9ee05fc83b77bd98e67cd5671e1218a"
+  },
+  "checks": [
+    "five Python AST and symbol tables",
+    "generated fixture and loop syntax",
+    "supervisor byte identity",
+    "AD01-AD10 AST preservation",
+    "source helper bindings inspected",
+    "create-new AD01 evidence ordering inspected",
+    "binding matrix zero mismatch",
+    "active predecessor path zero",
+    "exact shell command hash",
+    "input inventory six-member hashes",
+    "88-second harness and 167-second watchdog",
+    "41 launch arithmetic",
+    "fresh destinations absent"
+  ],
+  "binding_matrix_sha256": "2578e0755b0d380922b4f5b010f432fc51b5358ccfc5587391e407fea17f1af2",
+  "exact_command_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "limitations": [
+    "no candidate execution or import",
+    "runtime process representation and filesystem latency remain unmeasured",
+    "zero harness margin remains"
+  ]
+}

@@ -1,0 +1,15 @@
+test_AD01_normal_completion (__main__.DiagnosticAdapterTests) ... ok
+test_AD02_nonzero_exit_preserved (__main__.DiagnosticAdapterTests) ... ok
+test_AD03_top_level_watchdog_lifecycle_cancels_and_publishes (__main__.DiagnosticAdapterTests) ... ok
+test_AD04_stdout_cap (__main__.DiagnosticAdapterTests) ... ok
+test_AD05_stderr_cap (__main__.DiagnosticAdapterTests) ... ok
+test_AD06_concurrent_stream_capture (__main__.DiagnosticAdapterTests) ... ok
+test_AD07_owned_child_termination_and_reaping (__main__.DiagnosticAdapterTests) ... ok
+test_AD08_ambiguous_descendant_is_incomplete_without_signaling (__main__.DiagnosticAdapterTests) ... ok
+test_AD09_missing_or_incomplete_result_is_rejected (__main__.DiagnosticAdapterTests) ... ok
+test_AD10_unauthorized_invocation_change_rejected (__main__.DiagnosticAdapterTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 17.862s
+
+OK

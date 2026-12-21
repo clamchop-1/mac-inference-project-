@@ -1,0 +1,25 @@
+{
+  "authorization": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+  "one_exact_launch": true,
+  "shell": "/bin/zsh",
+  "login": true,
+  "tty": false,
+  "workdir": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+  "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "approval": "fresh exact command approved at dispatch; no prefix_rule requested; tool reported automatically saving the exact prefix",
+  "first_result": {
+    "chunk_id": "41aa92",
+    "session_id": 6725,
+    "wall_time_seconds": 1.002071083,
+    "output": ""
+  },
+  "final_result": {
+    "chunk_id": "fbaf03",
+    "exit_code": 0,
+    "wall_time_seconds_for_final_poll": 0.000018417,
+    "output": ""
+  },
+  "controller_exit_status_file": "0",
+  "external_timing_note": "Controller stdout file creation to controller status file creation was observed as 18.152261734 seconds by filesystem birth timestamps. This excludes any shell setup before stdout creation and publication after status-file creation; it is not an independently bounded submission-to-exit duration.",
+  "retries": 0
+}

@@ -1,0 +1,7 @@
+# Proposed one-use Stage A V5-03 qualification authorization
+
+PROPOSAL ONLY — UNISSUED, UNCONSUMED. C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03. V5-01 and V5-02 proposals are historically unissued/unconsumed and superseded for future admission.
+
+Package /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-stage-a-v5-preparation-20261220-03/C4.1.1-STAGE-A-V5-03.sha256, 13 entries, SHA-256 f3d88d99ca74e48d58bc3271ccbfcf1b0c9b33ad5502a157967062375e48fe04. Execution inputs SHA-256 81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc. Binding matrix SHA-256 2578e0755b0d380922b4f5b010f432fc51b5358ccfc5587391e407fea17f1af2. Static validation SHA-256 f9093ea4aad7892741a7f8b692e83e54b23df724f2ff37e956bdfa323c79d343. Exact command SHA-256 39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51.
+
+Fresh workspace /private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01. Fresh evidence /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01. Both absent at preparation. Require focused independent source admission, then separate explicit one-use operator authorization and compatible execution-context approval. No retries or replay. Stage A remains FAIL; all holds remain. Ten executed/passed, zero failure/error/skip, full identity/lifecycle/evidence/cleanup and independent functional review required.

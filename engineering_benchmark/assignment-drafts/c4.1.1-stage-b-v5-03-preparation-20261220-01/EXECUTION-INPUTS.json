@@ -1,0 +1,13 @@
+{
+  "inventory_id": "C4.1.1-V3.3-ADAPTER-STAGE-B-INPUTS-V5-03-01",
+  "source_manifest_sha256": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+  "files": [
+    {"path": "hard_deadline_watchdog.py", "sha256": "1bb746a4ef0c9b938b1e0e6a9f1713cda9c9c242f2517cd3c87350211622c724"},
+    {"path": "diagnostic_adapter.py", "sha256": "7fbf8353a924a880a2b1959f944806db9fdd891c73df1352c1d7521d619dea15"},
+    {"path": "run_v3_tests.py", "sha256": "6cb28b7a45d9711086d6135b1259a963acdd75624e995c407da53124717ca2a1"},
+    {"path": "diagnostics/probe_supervisor_identity.py", "sha256": "93f47cb167a7983a24793e1628166659c9ee05fc83b77bd98e67cd5671e1218a"},
+    {"path": "test_diagnostic_adapter.py", "sha256": "69d34ce2107013ad218d99d725290f61b5ad26e69f29c72888488bc41bff65aa"},
+    {"path": "TEST-INVENTORY.json", "sha256": "9eea997aca4a13830556acb319689572533f8b96834edb4eb474ba9873ef27a7"}
+  ],
+  "inventory_self_identity": "Externally pinned by SHA-256 in the proposed one-use authorization and supplied as C4_EXECUTION_INPUTS_SHA256; no circular digest is embedded."
+}

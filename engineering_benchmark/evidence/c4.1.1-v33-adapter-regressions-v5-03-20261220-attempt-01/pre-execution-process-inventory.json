@@ -1,0 +1,18 @@
+{
+  "check": "required immediate prelaunch process conflict inventory",
+  "observed_utc": "2026-12-21 04:18:57 UTC",
+  "command": "/bin/ps -ww -axo pid=,ppid=,pgid=,uid=,lstart=,stat=,command=",
+  "exit_code": 0,
+  "inventory_rows": 819,
+  "conflict_keys": [
+    "hard_deadline_watchdog.py",
+    "diagnostic_adapter.py",
+    "test_diagnostic_adapter.py",
+    "C4ATTEMPT-33333333333333333333333333333333",
+    "C4_STAGEA_LIFECYCLE_CHILD_20261220",
+    "C4_V33_ZSH_STATUS_REGRESSION_20261220",
+    "C4_V3_SYNTH_CHILD_20261219"
+  ],
+  "conflicts": [],
+  "note": "Full process output was parsed in memory; only the relevant conflict result is retained. The immediately preceding filtered scan matched its own shell and rg command and was not used as the conflict disposition. No process was signaled."
+}

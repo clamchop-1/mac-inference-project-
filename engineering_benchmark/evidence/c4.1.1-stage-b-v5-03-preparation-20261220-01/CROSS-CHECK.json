@@ -1,0 +1,18 @@
+{
+  "active_predecessor_paths": 0,
+  "authorization": "UNISSUED_UNCONSUMED",
+  "cross_check": "PASS",
+  "execution_destinations_absent": true,
+  "identities": {
+    "exact_invocation_sha256": "224a56d52b038f712e2e85467c4ba5c8dbd69e27b783e3f69ae21b8ea3586ec8",
+    "execution_input_inventory_sha256": "bc405659fb398c4886c10e97ee73a2abeb6fccbf7b018f1c2639bc30f5b7a7f6",
+    "package_manifest_sha256": "75dc5c70c72e9a59b16e982267f04560467b8ec1ba57e2689d9c24de4faa398d",
+    "proposal_sha256": "26b5abee1671c56b0e03c187bb28c485839efbc7d6abd944d15ba379ba3e4e04"
+  },
+  "inventory_members": 6,
+  "matrix_rows": 75,
+  "mismatches": 0,
+  "package_entries": 12,
+  "source_and_predecessor_manifests_verified": true,
+  "stage_b_execution": "NOT_EXECUTED"
+}

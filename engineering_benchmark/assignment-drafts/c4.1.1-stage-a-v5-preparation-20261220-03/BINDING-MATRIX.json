@@ -1,0 +1,239 @@
+{
+  "status": "PASS",
+  "mismatch_count": 0,
+  "active_predecessor_path_count": 0,
+  "rows": [
+    {
+      "key": "workspace",
+      "expected": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "hard_deadline_watchdog.py:REGRESSION_WORK",
+      "match": true
+    },
+    {
+      "key": "evidence",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "hard_deadline_watchdog.py:STAGE_A_EVIDENCE",
+      "match": true
+    },
+    {
+      "key": "ad01_record",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/ad01-result.json",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/ad01-result.json",
+      "source": "test_diagnostic_adapter.py:AD01_EVIDENCE",
+      "match": true
+    },
+    {
+      "key": "workspace",
+      "expected": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "QUALIFICATION-PROCEDURE.md:workspace",
+      "match": true
+    },
+    {
+      "key": "evidence",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "QUALIFICATION-PROCEDURE.md:evidence",
+      "match": true
+    },
+    {
+      "key": "shell_controller.stdout.log",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.stdout.log",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.stdout.log",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "shell_controller.stderr.log",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.stderr.log",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.stderr.log",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "shell_controller.exit-status",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.exit-status",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01/controller.exit-status",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "shell_workspace",
+      "expected": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "input_id",
+      "expected": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03",
+      "actual": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03",
+      "source": "EXECUTION-INPUTS.json:inventory_id",
+      "match": true
+    },
+    {
+      "key": "watchdog_input_id",
+      "expected": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03",
+      "actual": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03",
+      "source": "hard_deadline_watchdog.py:verify_input_inventory",
+      "match": true
+    },
+    {
+      "key": "command_input_hash",
+      "expected": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+      "actual": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "test_inventory_id",
+      "expected": "C4.1.1-V3.3-DIAGNOSTIC-ADAPTER-REGRESSIONS-V5-03",
+      "actual": "C4.1.1-V3.3-DIAGNOSTIC-ADAPTER-REGRESSIONS-V5-03",
+      "source": "TEST-INVENTORY.json:inventory_id",
+      "match": true
+    },
+    {
+      "key": "python",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "test_diagnostic_adapter.py:PYTHON",
+      "match": true
+    },
+    {
+      "key": "python",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "hard_deadline_watchdog.py:PYTHON",
+      "match": true
+    },
+    {
+      "key": "child_wait",
+      "expected": "4.0",
+      "actual": "4.0",
+      "source": "test_diagnostic_adapter.py:AD01",
+      "match": true
+    },
+    {
+      "key": "ready",
+      "expected": "0.75",
+      "actual": "0.75",
+      "source": "test_diagnostic_adapter.py:AD01",
+      "match": true
+    },
+    {
+      "key": "release",
+      "expected": "3.75",
+      "actual": "3.75",
+      "source": "test_diagnostic_adapter.py:AD01",
+      "match": true
+    },
+    {
+      "key": "harness",
+      "expected": "88",
+      "actual": "88",
+      "source": "hard_deadline_watchdog.py:STAGE_A_HARNESS_END",
+      "match": true
+    },
+    {
+      "key": "authorization_id",
+      "expected": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+      "actual": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+      "source": "PROPOSED-ONE-USE-AUTHORIZATION.md:identifier",
+      "match": true
+    },
+    {
+      "key": "successor_id",
+      "expected": "V5-03",
+      "actual": "V5-03",
+      "source": "CHANGES.md:heading",
+      "match": true
+    },
+    {
+      "key": "effective_python",
+      "expected": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "actual": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "source": "hard_deadline_watchdog.py:EFFECTIVE",
+      "match": true
+    },
+    {
+      "key": "process_limit",
+      "expected": 41,
+      "actual": 41,
+      "source": "TEST-INVENTORY.json:below_watchdog_process_inventory",
+      "match": true
+    },
+    {
+      "key": "watchdog_cutoff",
+      "expected": 167.0,
+      "actual": 167.0,
+      "source": "hard_deadline_watchdog.py:STAGE_A_HARD_SECONDS",
+      "match": true
+    },
+    {
+      "key": "live_deadline",
+      "expected": 4.0,
+      "actual": 4.0,
+      "source": "test_diagnostic_adapter.py:AD01",
+      "match": true
+    },
+    {
+      "key": "cleanup_deadline",
+      "expected": 8.0,
+      "actual": 8.0,
+      "source": "test_diagnostic_adapter.py:AD01",
+      "match": true
+    },
+    {
+      "key": "exact_invocation_sha256",
+      "expected": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+      "actual": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+      "source": "QUALIFICATION-PROCEDURE.md:codeblock",
+      "match": true
+    },
+    {
+      "key": "authorization_evidence",
+      "expected": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "PROPOSED-ONE-USE-AUTHORIZATION.md:fresh evidence",
+      "match": true
+    },
+    {
+      "key": "authorization_workspace",
+      "expected": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "actual": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "source": "PROPOSED-ONE-USE-AUTHORIZATION.md:fresh workspace",
+      "match": true
+    },
+    {
+      "key": "shell_python",
+      "expected": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "actual": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "source": "QUALIFICATION-PROCEDURE.md:command",
+      "match": true
+    },
+    {
+      "key": "test_process_limit",
+      "expected": 41,
+      "actual": 41,
+      "source": "TEST-INVENTORY.json:process maximum",
+      "match": true
+    },
+    {
+      "key": "input_member_count",
+      "expected": 6,
+      "actual": 6,
+      "source": "EXECUTION-INPUTS.json:files",
+      "match": true
+    }
+  ],
+  "historical_predecessors": [
+    "V5-01",
+    "V5-02"
+  ],
+  "resolved_workspace": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+  "resolved_evidence": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+  "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+  "expected_authorization_id": "C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03"
+}

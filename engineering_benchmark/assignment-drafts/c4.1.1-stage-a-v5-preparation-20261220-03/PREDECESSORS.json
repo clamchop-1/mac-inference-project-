@@ -1,0 +1,69 @@
+{
+  "v4_package": {
+    "manifest": "../c4.1.1-v3.3-diagnostic-adapter-preparation-v4-20261220/C4.1.1-V3.3-DIAGNOSTIC-ADAPTER-PREP-V4.sha256",
+    "sha256": "c7aeb7e8184d9a55d49284bff3043139f267484fb317d1d438c8ad37563c769e",
+    "entries": 9
+  },
+  "v4_execution": {
+    "manifest": "../../evidence/c4.1.1-v3.3-adapter-regressions-v4-20261220-attempt-02/EVIDENCE.sha256",
+    "sha256": "14f93126091f9cdbb268d223dd991693b873563f40b211a498487d6f81b4a230",
+    "entries": 18
+  },
+  "v4_independent_review": {
+    "manifest": "../../evidence/c4.1.1-v3.3-stage-a-v4-functional-review-20261220/REVIEW.sha256",
+    "sha256": "2e20b874ccfcfa4009eb97998f01c4f3a3f1710554e261d7d06c6e798d8d1aa7",
+    "entries": 4
+  },
+  "ad01_diagnostic_preparation": {
+    "manifest": "../c4.1.1-stage-a-v4-ad01-diagnostic-preparation-20261220/C4.1.1-AD01-DIAGNOSTIC-PREP.sha256",
+    "sha256": "9f543d26d0ffce56954147aa970b0caca1ef73b3c8ab45bcd9d8fc56bb721fe4",
+    "entries": 5
+  },
+  "ad01_diagnostic_execution": {
+    "manifest": "../../evidence/c4.1.1-v33-ad01-diagnostic-01/EVIDENCE.sha256",
+    "sha256": "83f6b37476d283dc1fe76c6dcbbdd83a3161e547a8a42883464d32625d0ff4e2",
+    "entries": 23
+  },
+  "ad01_independent_assessment": {
+    "manifest": "../../evidence/c4.1.1-v33-ad01-diagnostic-assessment-20261220/REVIEW.sha256",
+    "sha256": "4090c165acf86aede9114b3721e32fc07038752b6a3e365e6140c7abf86e525f",
+    "entries": 2
+  },
+  "frozen_v33_production_package": {
+    "manifest": "../c4.1.1-runtime-deployment-proposal-v3.3-20261219/C4.1.1-RUNTIME-PROPOSAL-V3.3.sha256",
+    "sha256": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763"
+  },
+  "consumed_authorizations_no_replay": [
+    "C4.1.1-V3.3-DIAGNOSTIC-ADAPTER-STAGE-A-03",
+    "C4.1.1-V33-AD01-DIAG-01"
+  ],
+  "historical_v4_status": {
+    "stage_a": "FAIL",
+    "executed": 10,
+    "individual_passes": 8,
+    "errors": 2,
+    "ad03": "individually accepted actual top-level lifecycle"
+  },
+  "v5_01_package": {
+    "manifest": "../c4.1.1-stage-a-v5-preparation-20261220-01/C4.1.1-STAGE-A-V5-01.sha256",
+    "sha256": "723c998a8708fa8ec905010be7d6a4020eca2a98430c8611c3579ac9192728dd",
+    "entries": 12
+  },
+  "v5_01_independent_review": {
+    "manifest": "../../evidence/c4.1.1-v5-independent-backup-and-source-review-20261220/REVIEW.sha256",
+    "sha256": "c7134ef49274469bab7a9d26d3c80c84cf2de093edafdec67140fba88dc0c237",
+    "entries": 1
+  },
+  "v5_01_authorization": "UNISSUED_UNCONSUMED_SUPERSEDED",
+  "v5_02_package": {
+    "manifest": "../c4.1.1-stage-a-v5-preparation-20261220-02/C4.1.1-STAGE-A-V5-02.sha256",
+    "sha256": "aab78a22781ebadd6cab0bcf728e4e998a61a19385d3e217348983274c97a199",
+    "entries": 12
+  },
+  "v5_02_independent_review": {
+    "manifest": "../../evidence/c4.1.1-v5-02-focused-independent-admission-20261220/REVIEW.sha256",
+    "sha256": "922c0af51e3dc79fa5d096a747a5ae52fc93b19867c918d4736061ad9793aa30",
+    "entries": 1
+  },
+  "v5_02_authorization": "UNISSUED_UNCONSUMED_SUPERSEDED"
+}

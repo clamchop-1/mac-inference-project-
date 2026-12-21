@@ -1,0 +1,50 @@
+{
+  "candidate_executions": 0,
+  "candidate_imports": 0,
+  "changed_helper_bindings": "PASS: stage_b_shell_payload, expected_stage_b_parent_command, assess_expected_launch_parent",
+  "deadline_common_timeline": "PASS_WITH_FAIL_CLOSED_OVERRUN_LIMITATION",
+  "exact_shell_and_parent_representation": "AST_RECONSTRUCTED_PASS",
+  "functional_tests": 0,
+  "generated_fixtures_parsed": 2,
+  "helper_calls_signature_checked": 11,
+  "inventory_and_source_hashes": "PASS",
+  "limitations": [
+    "Fatal 45-second hard alarm can preempt an owner if an earlier operation stalls",
+    "Interpreter startup and filesystem operations lack independent wall-clock bounds",
+    "No runtime census or measured Stage B timing"
+  ],
+  "matrix_mismatches": 0,
+  "matrix_rows": 75,
+  "output_and_evidence_limits": "PASS",
+  "process_launch_upper_bound_source_derived": 27,
+  "python_compatibility": "3.9",
+  "referenced_watchdog_attributes": [
+    "EFFECTIVE",
+    "LIFECYCLE_CHILD_TOKEN",
+    "REGRESSION_WORK",
+    "STATUS_REGRESSION_TOKEN",
+    "_attempt_process_row",
+    "_terminate_owned",
+    "assess_expected_launch_parent",
+    "attempt_conflicts",
+    "drain_streams",
+    "expected_stage_a_parent_command",
+    "open_new",
+    "stage_a_status_suffix"
+  ],
+  "source_syntax": {
+    "diagnostic_adapter.py": "PASS",
+    "diagnostics/probe_supervisor_identity.py": "PASS",
+    "hard_deadline_watchdog.py": "PASS",
+    "run_v3_tests.py": "PASS",
+    "test_diagnostic_adapter.py": "PASS"
+  },
+  "undefined_global_names": {
+    "diagnostic_adapter.py": [],
+    "diagnostics/probe_supervisor_identity.py": [],
+    "hard_deadline_watchdog.py": [],
+    "run_v3_tests.py": [],
+    "test_diagnostic_adapter.py": []
+  },
+  "validation_id": "C4.1.1-STAGE-B-V5-03-01"
+}

@@ -1,0 +1,121 @@
+{
+  "inventory_id": "C4.1.1-V3.3-DIAGNOSTIC-ADAPTER-REGRESSIONS-V5-03",
+  "expected_test_count": 10,
+  "test_ids": [
+    "AD01",
+    "AD02",
+    "AD03",
+    "AD04",
+    "AD05",
+    "AD06",
+    "AD07",
+    "AD08",
+    "AD09",
+    "AD10"
+  ],
+  "tests": [
+    {
+      "id": "AD01",
+      "method": "test_AD01_normal_completion",
+      "requirement": "A fixed child creates a private readiness marker, remains alive until test-only release after the original production process observation, then exits zero. Require exact verified launch identity, exit zero, reaping, bounded target-only evidence, and owner/independent final process reconciliation."
+    },
+    {
+      "id": "AD02",
+      "method": "test_AD02_nonzero_exit_preserved",
+      "requirement": "Preserve the actual nonzero child exit status."
+    },
+    {
+      "id": "AD03",
+      "method": "test_AD03_top_level_watchdog_lifecycle_cancels_and_publishes",
+      "requirement": "Launch the fixed watchdog script in its regression-only mode; exercise main() preflight, the fixed ten-second child, child identity, operational timeout, direct-child TERM/reap, final process observation, input verification, and exclusive incomplete-result publication before the independent hard cutoff. Require the child to be observed alive at the operational deadline, the lifecycle owner to return zero with a distinct probe classification, and independent post-run process inventory to verify the exact launch shell parent remains present, is the direct parent of the Stage A owner, and matches the expected command, UID, PGID and start identity; require no marked lifecycle child. No Stage A suite recursion or arbitrary command/timing input."
+    },
+    {
+      "id": "AD04",
+      "method": "test_AD04_stdout_cap",
+      "requirement": "Independent streaming stdout cap and owned-child cleanup."
+    },
+    {
+      "id": "AD05",
+      "method": "test_AD05_stderr_cap",
+      "requirement": "Independent streaming stderr cap and owned-child cleanup."
+    },
+    {
+      "id": "AD06",
+      "method": "test_AD06_concurrent_stream_capture",
+      "requirement": "Concurrent pipe draining without deadlock."
+    },
+    {
+      "id": "AD07",
+      "method": "test_AD07_owned_child_termination_and_reaping",
+      "requirement": "Allow bounded ACL and process-identity observations before deadline; force a ten-second child to overrun; verify direct-owned TERM/KILL escalation and reaping within the identity-inclusive cleanup window."
+    },
+    {
+      "id": "AD08",
+      "method": "test_AD08_ambiguous_descendant_is_incomplete_without_signaling",
+      "requirement": "Unattributed marker observation means INCOMPLETE and grants no signal authority."
+    },
+    {
+      "id": "AD09",
+      "method": "test_AD09_missing_or_incomplete_result_is_rejected",
+      "requirement": "Missing or incomplete evidence cannot be accepted."
+    },
+    {
+      "id": "AD10",
+      "method": "test_AD10_unauthorized_invocation_change_rejected",
+      "requirement": "Reject unauthorized diagnostic invocations; verify only the exact zsh launch parent with direct process relationship, UID, PGID, nonempty start identity and fixed command is exempt from conflict discovery; unrelated matching watchdog commands remain conflicts and wrong PPID, UID, PGID, command, missing start identity or changed parent instance fail closed. Exercise fixed zsh status publication for controller statuses 0 and 1, and require publication failure to exit 125 without overwriting an existing destination."
+    }
+  ],
+  "source_manifest_sha256": "39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+  "execution_input_inventory": "EXECUTION-INPUTS.json",
+  "inventory_self_identity": "Externally pinned by the successor manifest and proposed authorization; no circular self-hash is embedded.",
+  "stage_a_source_timing": {
+    "prior_serial_test_bound_seconds": 72.5,
+    "prior_ad03_bound_seconds": 19.0,
+    "corrected_ad03_worst_case_seconds": 26.0,
+    "prior_successor_serial_test_bound_seconds": 79.5,
+    "prior_ad08_ad10_bound_seconds": 0.5,
+    "corrected_ad08_ad10_bound_seconds": 2.5,
+    "v4_serial_test_bound_seconds": 81.5,
+    "ad01_evidence_and_cleanup_allowance_seconds": 0.5,
+    "corrected_serial_test_bound_seconds": 82.0,
+    "startup_and_report_reserve_seconds": 6.0,
+    "required_harness_budget_seconds": 88.0,
+    "authorized_harness_budget_seconds": 88.0,
+    "remaining_harness_margin_seconds": 0.0,
+    "calculation": "72.5 - 19 + 26 - 0.5 + 2.5 + 0.5 = 82.0 seconds; 82.0 + 6.0 = 88.0. AD01 readiness (0.75), observation (existing ps timeout 3), release (before 3.75), exit and exceptional cleanup remain inside its existing 4+4 second deadline envelope; bounded evidence publication and fixture cleanup have an additional 0.5 second acceptance ceiling. This is a checked acceptance limit, not a hard filesystem syscall timeout. Child self-wait 4.0 starts after parent start and overlaps the existing supervisor live/cleanup envelope; no 0.5-second serial addition.",
+    "status": "source-derived; zero remaining harness margin; independent admission must assess"
+  },
+  "below_watchdog_process_inventory": {
+    "regression_harness": 1,
+    "test_owned_python_children": 8,
+    "bin_zsh_status_regression_children": 3,
+    "usr_bin_printf_status_publications": 2,
+    "bin_ls_acl_helpers": 15,
+    "bin_ps_observation_helpers": 12,
+    "maximum_subprocess_launches": 41,
+    "calculation": "1 + 8 + 3 + 2 + 15 + 12; AD01 adds file markers and a test-only rows wrapper, zero processes or threads; three fixed AD10 zsh cases launch /usr/bin/printf only for the two successful exclusive status publications",
+    "outside_watchdog_invocations": [
+      {
+        "path": "/bin/zsh",
+        "count": 1,
+        "role": "noninteractive command shell"
+      },
+      {
+        "path": "/usr/bin/env",
+        "count": 1,
+        "role": "execs the pinned Python in the same process slot"
+      },
+      {
+        "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "count": 1,
+        "role": "outer watchdog executable after env exec replacement"
+      },
+      {
+        "path": "/usr/bin/printf",
+        "count": 1,
+        "role": "writes controller.exit-status after watchdog returns"
+      }
+    ],
+    "counting_note": "env and Python are two exec invocations in one process slot; printf is an additional process after the controller. No discovered process is signaled."
+  }
+}

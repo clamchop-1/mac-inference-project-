@@ -1,0 +1,92 @@
+{
+  "review_id": "C4.1.1-V5-03-FOCUSED-INDEPENDENT-ADMISSION-20261220",
+  "inspection": "read-only source and artifact inspection; no candidate import, test, probe or execution",
+  "package": {
+    "manifest_entries": 13,
+    "manifest_sha256": "f3d88d99ca74e48d58bc3271ccbfcf1b0c9b33ad5502a157967062375e48fe04",
+    "all_entries_verified": true,
+    "canonical_package_and_entries": true,
+    "execution_input_members": 6,
+    "execution_input_inventory_sha256": "81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc",
+    "all_input_members_verified": true,
+    "exact_invocation_sha256": "39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+    "proposed_authorization_sha256": "c48856b9e34d86cf007d13475f2852bcce31892c67a5f8930dc5bd0561c90f90"
+  },
+  "bindings": [
+    {
+      "group": "successor and authorization",
+      "expected": "V5-03; C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+      "extracted": "V5-03; C4.1.1-V33-ADAPTER-STAGE-A-V5-QUAL-03",
+      "locations": ["CHANGES.md:1", "TEST-INVENTORY.json:2", "PROPOSED-ONE-USE-AUTHORIZATION.md:3"],
+      "agreement": true
+    },
+    {
+      "group": "workspace",
+      "expected": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "extracted": "/private/tmp/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01",
+      "locations": ["hard_deadline_watchdog.py:22", "QUALIFICATION-PROCEDURE.md:7,16", "PROPOSED-ONE-USE-AUTHORIZATION.md:7"],
+      "agreement": true
+    },
+    {
+      "group": "evidence root and AD01 record",
+      "expected": "engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01; ad01-result.json",
+      "extracted": "engineering_benchmark/evidence/c4.1.1-v33-adapter-regressions-v5-03-20261220-attempt-01; ad01-result.json",
+      "locations": ["hard_deadline_watchdog.py:23", "test_diagnostic_adapter.py:17,94,198-203", "QUALIFICATION-PROCEDURE.md:9,16", "PROPOSED-ONE-USE-AUTHORIZATION.md:7"],
+      "agreement": true
+    },
+    {
+      "group": "controller streams and status",
+      "expected": "controller.stdout.log; controller.stderr.log; controller.exit-status under the V5-03 evidence root",
+      "extracted": "controller.stdout.log; controller.stderr.log; controller.exit-status under the V5-03 evidence root",
+      "locations": ["hard_deadline_watchdog.py:63-84", "QUALIFICATION-PROCEDURE.md:16"],
+      "agreement": true
+    },
+    {
+      "group": "inventory and command",
+      "expected": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03; 81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc; 39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+      "extracted": "C4.1.1-V3.3-ADAPTER-STAGE-A-INPUTS-V5-03; 81c1ea7a014d2291234c52102f904e5195786b08608fe08422c76eaad072ebdc; 39583e2556a47aee1f19f587c20ff3bdd12f31853604ea6da7256d51c3ed5c51",
+      "locations": ["EXECUTION-INPUTS.json:2", "hard_deadline_watchdog.py:214-239,275-278", "QUALIFICATION-PROCEDURE.md:11,16"],
+      "agreement": true
+    },
+    {
+      "group": "interpreter and source identities",
+      "expected": "Python 3.9.6; launcher de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19; effective 496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1; V3.3 source manifest 39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "extracted": "Python 3.9.6; launcher de598544fe9820c083bc3e8dbbf0f658dbcfe08f71c3280e3bdb96c694179b19; effective 496279d33a6f8645e561b07d20c5a28a32a768ba241f4e72d1bf3679c567efd1; V3.3 source manifest 39b6a7b1c516063e7eeace8b7f3148e808d6837c1de001f42d85a29432ee7763",
+      "locations": ["hard_deadline_watchdog.py:16-27,243-245", "test_diagnostic_adapter.py:15", "run_v3_tests.py:9-10", "QUALIFICATION-PROCEDURE.md:11,16"],
+      "agreement": true
+    },
+    {
+      "group": "ten methods and fixed time limits",
+      "expected": "AD01-AD10; child 4.0; ready 0.75; release 3.75; supervisor live 4 and absolute cleanup 8; harness 88; watchdog 167; AD03 19.5",
+      "extracted": "AD01-AD10; child 4.0; ready 0.75; release 3.75; supervisor live 4 and absolute cleanup 8; harness 88; watchdog 167; AD03 19.5",
+      "locations": ["TEST-INVENTORY.json:3-16", "test_diagnostic_adapter.py:93-172", "hard_deadline_watchdog.py:32-47", "QUALIFICATION-PROCEDURE.md:34-43"],
+      "agreement": true
+    },
+    {
+      "group": "source-derived process accounting",
+      "expected": "1+8+3+2+15+12=41 below-watchdog launches",
+      "extracted": "1+8+3+2+15+12=41 below-watchdog launches",
+      "locations": ["TEST-INVENTORY.json:80-116", "QUALIFICATION-PROCEDURE.md:41", "unchanged executable AST relative to V5-02"],
+      "agreement": true
+    }
+  ],
+  "matrix_rows_independently_checked": 32,
+  "unresolved_semantic_mismatches": 0,
+  "active_predecessor_paths": 0,
+  "derived_consumers_not_separate_matrix_rows": [
+    "WORK/outer.adapter-regression.stdout.log",
+    "WORK/outer.adapter-regression.stderr.log",
+    "WORK/outer.adapter-result.json",
+    "WORK/outer.adapter-lifecycle-probe-result.json (AD03 nested mode)",
+    "AD01_EVIDENCE.parent/ad01-fixture-*",
+    "PHASE=adapter-regression selection of REGRESSION_WORK"
+  ],
+  "derived_consumers_resolve_to_authorized_roots": true,
+  "fresh_workspace_absent": true,
+  "fresh_evidence_absent": true,
+  "python_3_9_ast_and_symtable_sources": 5,
+  "generated_ad01_loop_and_fixture_ast_parse": true,
+  "helper_signatures_compatible": true,
+  "ad01_original_process_query_call_sites": 1,
+  "ad10_real_zsh_case_call_sites": 3
+}
