@@ -1,0 +1,36 @@
+{
+  "version":2,
+  "dimensions":{
+    "lifecycle":["REQUESTED","VALIDATED","AUTHORIZED","ADMITTED","PREPARING","READY","DISPATCHING","RUNNING","STOPPING","COLLECTING","RECONCILING","QUARANTINED","DISPOSING","DISPOSED"],
+    "authorization":["UNISSUED","VALID","REVOKED","EXPIRED","CONSUMED","CONSUMED_NOT_DISPATCHED","CONSUMED_DISPATCH_UNKNOWN"],
+    "operation":["NONE","INTENT_RECORDED","ACKNOWLEDGED","DEFINITELY_FAILED","UNKNOWN","RECONCILED_NOT_PERFORMED","RECONCILED_PERFORMED"],
+    "execution":["NOT_STARTED","RUNNING","SUCCEEDED","FAILED","CANCELLED","TIMED_OUT","INCOMPLETE","UNKNOWN"],
+    "worker":["UNALLOCATED","ALLOCATED","PREPARED","ACTIVE","STOPPING","STOPPED","QUARANTINED","DISPOSED","UNKNOWN"],
+    "containment":["NOT_ASSESSED","VERIFIED_WITHIN_SCOPE","VIOLATION_OBSERVED","UNKNOWN","UNSUPPORTED"],
+    "evidence":["ABSENT","PARTIAL","COMPLETE","SEALED","INVALID"],
+    "qa":["NOT_REVIEWED","PENDING","ACCEPTED","REJECTED","INCONCLUSIVE"]
+  },
+  "invariants":[
+    "execution=SUCCEEDED does not set qa=ACCEPTED",
+    "execution=TIMED_OUT does not imply worker=STOPPED or containment=VERIFIED_WITHIN_SCOPE",
+    "evidence=SEALED does not imply evidence correctness or QA acceptance",
+    "containment=UNKNOWN or UNSUPPORTED forbids worker reuse",
+    "authorization=CONSUMED never becomes VALID or UNISSUED",
+    "worker=DISPOSED forbids new work and is terminal for that worker identity",
+    "operation=UNKNOWN forbids retry unless exact backend idempotency and query capability is VERIFIED",
+    "lifecycle=QUARANTINED blocks dispatch, reuse, and automated release",
+    "qa=ACCEPTED requires evidence=SEALED and independent reconciliation"
+  ],
+  "allowed_combinations":{
+    "initial":{"lifecycle":"REQUESTED","authorization":"VALID","operation":"NONE","execution":"NOT_STARTED","worker":"UNALLOCATED","containment":"NOT_ASSESSED","evidence":"ABSENT","qa":"NOT_REVIEWED"},
+    "unknown_external_effect":{"lifecycle":"QUARANTINED","operation":"UNKNOWN","execution":"UNKNOWN","worker":"UNKNOWN","containment":"UNKNOWN","evidence":"PARTIAL","qa":"INCONCLUSIVE"},
+    "complete_pending_review":{"lifecycle":"RECONCILING","execution":"SUCCEEDED","worker":"STOPPED","containment":"VERIFIED_WITHIN_SCOPE","evidence":"SEALED","qa":"PENDING"}
+  },
+  "prohibited_combinations":[
+    {"when":{"execution":"SUCCEEDED","evidence":"ABSENT"},"reason":"successful execution requires evidence record"},
+    {"when":{"worker":"DISPOSED","lifecycle":"RUNNING"},"reason":"disposed worker cannot execute"},
+    {"when":{"operation":"UNKNOWN","lifecycle":"READY"},"reason":"unknown operation cannot return to reusable ready state"},
+    {"when":{"containment":"UNKNOWN","worker":"PREPARED"},"reason":"uncertain worker is quarantined, not prepared for reuse"},
+    {"when":{"qa":"ACCEPTED","evidence":"PARTIAL"},"reason":"QA acceptance requires sealed complete evidence"}
+  ]
+}

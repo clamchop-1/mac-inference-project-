@@ -1,0 +1,97 @@
+{
+  "batch": "C4.1.1 V2 Batch 5 completion checkpoint",
+  "status": "DOCUMENTATION_AND_STATIC_INSPECTION_COMPLETE_WITH_UNRESOLVED_INPUT_DISCREPANCY",
+  "created_utc": "2026-12-22T05:17:25.123653+00:00",
+  "v2_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221",
+  "baseline_batch4_receipt_sha256": "b23a7033473adc9e6afcbd1ad6ada7bb1d51f2d06801bc4ee8e1efd860e0d369",
+  "preservation_receipt_sha256": "e89e3a416094c44f58ff869ca8bf754d1617735de84225062f1c74504b22cc7e",
+  "preserved_originals_verified": [
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/README.md.original",
+      "size": 4187,
+      "sha256": "1ca010ad0c20d3536d244577240bbe58beb339edcfe8d5f55b6d91c624ee0af9",
+      "mtime_ns": 1797910927341057031
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size": 4611,
+      "sha256": "e4fbd4ed6cee3c12039bd212046e38a6ca627cd3a47d706624a16a64966cc83c",
+      "mtime_ns": 1797910814968518367
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/CHANGES-FROM-V1.md.original",
+      "size": 1544,
+      "sha256": "2b3115a618b39e7f5ac5f4663cddc10f1bba73e99aa9f7b262f9bccc011b80bb",
+      "mtime_ns": 1797907619252568185
+    }
+  ],
+  "current_new_or_updated_artifacts": {
+    "DESIGN-CONFORMANCE-SCENARIOS.json": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "size": 179525,
+      "sha256": "432ebbbd655dc464c9deccf8f06c33988d7872c2996a3f8d91f3e47ad202b490"
+    },
+    "FINDING-SCENARIO-TRACEABILITY.json": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FINDING-SCENARIO-TRACEABILITY.json",
+      "size": 38672,
+      "sha256": "1ce6734d81dbe4ee0acbe7181480b8e8b4415724065054d7767c558fe2f509ae"
+    },
+    "SIMULATED-PROTOTYPE-SPECIFICATION.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "size": 15208,
+      "sha256": "762ba68e02c544f22d0840e751c02be5c5b6bd453cb2f08e6d04e66161d81af1"
+    },
+    "QUALIFICATION-ROADMAP-V2.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/QUALIFICATION-ROADMAP-V2.md",
+      "size": 5684,
+      "sha256": "5ffc4b8556b4be27495bfc10f89ea9ba7222cfd386245f22a67141f89a06203b"
+    },
+    "OPEN-DECISIONS-V2.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/OPEN-DECISIONS-V2.md",
+      "size": 4868,
+      "sha256": "7e78aa6a72667b5f945104d2d65865fe6c1b4ea376c71b32ba9e4efc887289c6"
+    },
+    "CANDIDATE-LESSONS-V2.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANDIDATE-LESSONS-V2.md",
+      "size": 5638,
+      "sha256": "20d3698f02db207152f440bea9a575318c63b329a9212b58fc7d315029b86c80"
+    },
+    "STATIC-CONSISTENCY-REPORT.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATIC-CONSISTENCY-REPORT.md",
+      "size": 5497,
+      "sha256": "de2b02e889556c60861663b2af28f6c848e911a682a7aa52c3f26f484491ac66"
+    },
+    "CHANGES-FROM-V1.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "size": 2084,
+      "sha256": "f6dc56d3a06014c2910690540ff3a65921e08d6529be8d8761d10c44f69b060a"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "size": 6090,
+      "sha256": "06ecbf7c7787b5bebada4e9efac746236d41ea625f61872d6403668032ab7c9d"
+    },
+    "README.md": {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "size": 5635,
+      "sha256": "da05e4bc0d2181935d63e5116cfa1328cadf377b328becc00bce077c34ce2b3d"
+    }
+  },
+  "checks": {
+    "json_syntax": "All 8 V2 JSON artifacts parse.",
+    "scenarios": "38 unique IDs; stage counts: 25 simulated prototype, 10 simulated recovery, 1 real backend, 1 future distributed, 1 future production durability.",
+    "traceability": "Seven findings, 27 invariants, 34 transitions, and 61 grant paths have scenario mappings; all statuses remain not implemented/not executed/not passed/not independently accepted.",
+    "failure_matrix": "Read-only matrix has 25 data rows, although input baseline claims 26. FM26 is explicitly marked uncovered in traceability; no row was invented or matrix changed.",
+    "core_semantics": "No corrected core artifact modified in Batch 5; no source code or tests executed.",
+    "holds": "All specified qualification holds preserved."
+  },
+  "limitations": [
+    "Failure matrix inventory discrepancy remains unresolved and blocks a complete matrix coverage claim.",
+    "RFC 8785 normative verification and known-answer vectors remain pending.",
+    "Static checks do not establish runtime, formal reachability, real isolation, or durability."
+  ],
+  "github_write": "NOT PERFORMED"
+}

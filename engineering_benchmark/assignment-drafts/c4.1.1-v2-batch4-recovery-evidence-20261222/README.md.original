@@ -1,0 +1,29 @@
+# Unified Execution Contract and Broker Lifecycle Design V2
+
+Status: nonproduction design. No implementation, workload, VM operation, or qualification is authorized. Frozen V1 and its review remain unchanged.
+
+## Artifact authority
+
+`STATE-DIMENSIONS.json` v3 defines state vocabularies, combinations, and terminal classifications. `STATE-TRANSITIONS.json` v3 is the sole transition oracle. `STATE-INVARIANTS.md` defines invariant checks. `EXECUTION-CONTRACT-V2.schema.json` v2 defines request syntax and reusable runtime external-operation record/event definitions. `GRANT-SCOPE-FIELDS.json` defines request-to-grant-scope coverage. `CANONICAL-ENCODING.md` gives the proposed canonical encoding. `BACKEND-CAPABILITIES.schema.json` defines capability declaration/qualification identity. `EXTERNAL-OPERATION-PROTOCOL.md` retains Batch 1 operation ordering. Prose adds no transitions.
+
+## Progress checkpoint — Batch 3
+
+Verified all supplied Batch 2 hashes, the Batch 2 preservation receipt, and Batch 1 protocol/transition hashes before work. Preserved original bytes of all seven modified existing artifacts under `assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/`. The new capability schema did not replace an existing artifact. Recovery receipt records current hashes and preservation verification.
+
+Batch 3 defines independent request and attempt lifecycle, grant validity and irreversible consumption, per-operation status/outcome, workload observation and broker disposition, worker lifecycle, containment, evidence availability/completeness/integrity/seal/validation, QA, and resource eligibility. There are 31 transition IDs and 25 invariants. External operation runtime records are reusable schema definitions, not new authorized request fields. Static schema-to-scope traversal still finds all 61 request paths; no request field was added. Capability qualification schema binds qualification ID/digest/scope, backend/configuration, image, policy, platform, evidence, status, validity, and invalidation conditions. Batch 1 ordering and Batch 2 digest semantics are retained.
+
+Current artifact identities:
+
+- `STATE-DIMENSIONS.json`: `a22c5f8d83b5a24bb2b4b7fd4c381151f8a5a6b5ab2a4741a6cebaa496e54984`
+- `STATE-INVARIANTS.md`: `b9f174f32adfe4212bdd8090051830b8cd62c132c50be0ce754c952253482c04`
+- `STATE-TRANSITIONS.json`: `346ae4537e1a48cc04080de442a3db2fd2991032fe16ffc0538ef74de0f1b821`
+- `BROKER-STATE-MACHINE-V2.md`: `46b7b6c13ddf9aabd8c3b173608fe6b4877b79e0d8c03cf9e44a8f601e4b7c0c`
+- `EXECUTION-CONTRACT-V2.schema.json`: `0a9813bebb727444d0a78ae3f1765dbb3ca9f125e63ffccf76d829b122076618`
+- `BACKEND-CAPABILITIES.schema.json`: `3b89261023c614e9728bd4fe493bdc8ed310daab9c80397a519c90caab7975aa`
+- `REVIEW-FINDING-CLOSURE.json`: `af2c488728a29f3d788afba2c24bb639b038d362d36fd7ddc546901d327758ed`
+
+Static checks: JSON parses; transition IDs unique; all transition invariant references resolve to INV-01–INV-25; invariant transition references resolve; schema request fields remain fully mapped to the 61 scope paths; capability status vocabulary matches the defined states. No exhaustive formal reachability proof was performed. HIGH-03 remains CORRECTION PROPOSED and requires independent V2 review. The RFC 8785 normative-text check and digest vectors remain pending. No runtime qualification is implied.
+
+Batch 4 remains: MEDIUM findings on tenant-scoped idempotency, durable event-chain/fork/clock/key semantics, capability qualification lifecycle, quarantine investigation/release, evidence/recovery design, threat model, and failure-recovery matrix. Batch 1 and 2 artifacts not explicitly listed as modified remain unchanged. Full scenario inventory, manifest freeze, and GitHub checkpoint inventory remain later work.
+
+Preserved dispositions: Stage A fixed AD01–AD10 only accepted and authorization consumed; Stage B HOLD / NOT EXECUTED and authorization UNISSUED / UNCONSUMED; Phase 4D.1B and Track B NOT ACCEPTED; Phase 4D.2 and live benchmark inference HELD; candidate skills CANDIDATE.

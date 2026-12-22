@@ -1,0 +1,11 @@
+# Execution contract V2
+
+`STATE-TRANSITIONS.json`, `STATE-DIMENSIONS.json`, and `GRANT-SCOPE-FIELDS.json` are normative authorities. This contract is a design specification, not implementation.
+
+Request identity is tenant-scoped by project, principal and agent. Idempotency tuple: `(project_id, principal_id, agent_id, idempotency_key)`. Same tuple and same canonical request digest returns the original request/attempt; same tuple with different digest rejects and records conflict. Attempt ID is globally unique; operation IDs are unique within attempt and globally collision-checked. No cross-tenant lookup response reveals another project’s record.
+
+Grant scope digest covers every field in `GRANT-SCOPE-FIELDS.json`. Grant issuer, principal, project, grant ID, expiry, revocation epoch and scope digest are independently checked. Defaults are materialized before approval. Any changed field requires new authorization. Required capabilities must all be VERIFIED for the exact backend qualification identity. Proposed, unknown, unsupported or failed capability rejects admission.
+
+Inference budgets and execution budgets are separate. No model or agent may call a backend adapter. Broker only accepts authenticated typed requests and operator/policy grants. Execution outcome, worker lifecycle, containment, evidence, authorization, operation disposition and independent QA remain orthogonal.
+
+No external operation is assumed atomic with local state. Follow the durable-intent/tri-state/reconciliation protocol. Unknown operation outcome means no automatic retry; quarantine unless backend idempotency and query semantics are independently qualified.

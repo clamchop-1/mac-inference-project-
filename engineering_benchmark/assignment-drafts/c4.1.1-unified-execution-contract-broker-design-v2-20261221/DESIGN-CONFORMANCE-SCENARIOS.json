@@ -1,0 +1,4706 @@
+{
+  "schema_version": 1,
+  "status": "DECLARATIVE_ONLY_NOT_IMPLEMENTED_NOT_EXECUTED_NOT_PASSED",
+  "authorities": {
+    "transition": "STATE-TRANSITIONS.json v3",
+    "dimensions": "STATE-DIMENSIONS.json v3",
+    "invariants": "STATE-INVARIANTS.md INV-01..INV-27",
+    "grant_scope": "GRANT-SCOPE-FIELDS.json (61 paths)",
+    "failure_matrix": "FAILURE-RECOVERY-MATRIX-V2.md (26 entries)"
+  },
+  "suite_defaults": {
+    "clock": "deterministic injected clock; broker sequence authoritative",
+    "simulator": "synthetic backend with hidden effect truth accessible only through query interface",
+    "expected_state_schema": [
+      "request_lifecycle",
+      "attempt_lifecycle",
+      "grant_validity",
+      "grant_consumption",
+      "latest_operation",
+      "execution_observation",
+      "broker_disposition",
+      "worker_lifecycle",
+      "containment_status",
+      "evidence_availability",
+      "evidence_completeness",
+      "evidence_integrity",
+      "evidence_seal",
+      "evidence_validation",
+      "qa_status",
+      "resource_eligibility",
+      "credential_scope_status"
+    ],
+    "known_answer_digest_vectors": "PENDING; no computed values claimed",
+    "variant_rule": "A case variant inherits every scenario input and expected-state field, then applies its explicit overrides; a passing case must satisfy both shared and overridden oracles."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SC-001",
+      "purpose": "Normal synthetic lifecycle from authenticated request through admission, allocate/prepare/dispatch, completion, evidence, QA, disposal and release.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-HIGH-03",
+        "UEC-MED-03",
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-09",
+        "INV-10",
+        "INV-14",
+        "INV-19",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T13",
+        "T16",
+        "T17",
+        "T19",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T28",
+        "T29"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-001",
+        "attempt_id": "att-sc-001",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-001"
+      },
+      "ordered_input_events": [
+        "request",
+        "validate",
+        "consume",
+        "intent/result for ALLOCATE, PREPARE, DISPATCH",
+        "completion",
+        "evidence publish",
+        "reconcile",
+        "dispose",
+        "QA",
+        "release"
+      ],
+      "simulated_external_observations": [
+        "ALLOCATE/PREPARE/DISPATCH/TERMINATE/DISPOSE definite performed with matching operation IDs"
+      ],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "CLOSED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPOSE",
+          "record_status": "RECONCILED",
+          "outcome": "DEFINITELY_PERFORMED",
+          "reconciliation": "RECONCILED_PERFORMED"
+        },
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "DISPOSED",
+        "containment_status": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+        "evidence_availability": "AVAILABLE",
+        "evidence_completeness": "COMPLETE",
+        "evidence_integrity": "VALID",
+        "evidence_seal": "SEALED",
+        "evidence_validation": "VALIDATED",
+        "qa_status": "ACCEPTED",
+        "resource_eligibility": "RELEASED",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPOSE",
+        "record_status": "RECONCILED",
+        "outcome": "DEFINITELY_PERFORMED",
+        "reconciliation": "RECONCILED_PERFORMED"
+      },
+      "expected_execution_outcome": "SUCCEEDED",
+      "expected_worker_state": "DISPOSED",
+      "expected_containment_state": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+      "expected_evidence_state": {
+        "availability": "AVAILABLE",
+        "completeness": "COMPLETE",
+        "integrity": "VALID",
+        "seal": "SEALED",
+        "validation": "VALIDATED"
+      },
+      "expected_qa_state": "ACCEPTED",
+      "expected_resource_eligibility": "RELEASED",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Intent/ack events, output bytes/manifest/receipt, containment observation, independent QA record.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-002",
+      "purpose": "Reject invalid issuer, missing grant, correct digest with unauthorized issuer, or absent grant.",
+      "applicable_findings": [
+        "UEC-HIGH-02"
+      ],
+      "applicable_invariants": [
+        "INV-02",
+        "INV-15"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T02"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "missing or issuer authentication invalid",
+      "request_attempt_identity": {
+        "request_id": "req-sc-002",
+        "attempt_id": "att-sc-002",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-002"
+      },
+      "ordered_input_events": [
+        "request",
+        "validate grant envelope"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": "Before T04",
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No grant inference from digest; no operation intent or backend call.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "invalid issuer with matching digest",
+          "expected": {
+            "request_lifecycle": "REJECTED",
+            "grant_consumption": "NOT_CONSUMED"
+          }
+        },
+        {
+          "case": "missing authorization",
+          "expected": {
+            "request_lifecycle": "REJECTED",
+            "grant_consumption": "NOT_CONSUMED"
+          }
+        },
+        {
+          "case": "valid digest, issuer not trusted",
+          "expected": {
+            "request_lifecycle": "REJECTED",
+            "grant_consumption": "NOT_CONSUMED"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-003",
+      "purpose": "Reject expired, revoked, or previously consumed authorization at admission.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-HIGH-02"
+      ],
+      "applicable_invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-16"
+      ],
+      "applicable_transitions": [
+        "T04",
+        "T30",
+        "T31"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "expired/revoked/consumed variants",
+      "request_attempt_identity": {
+        "request_id": "req-sc-003",
+        "attempt_id": "att-sc-003",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-003"
+      },
+      "ordered_input_events": [
+        "grant expiry/revocation/consumption state",
+        "admission attempt"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "EXPIRED",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "EXPIRED",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No second consume or transition back to VALID.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "expired before consume",
+          "expected": {
+            "grant_validity": "EXPIRED",
+            "grant_consumption": "NOT_CONSUMED",
+            "request_lifecycle": "REJECTED"
+          }
+        },
+        {
+          "case": "revoked before consume",
+          "expected": {
+            "grant_validity": "REVOKED",
+            "grant_consumption": "NOT_CONSUMED",
+            "request_lifecycle": "REJECTED"
+          }
+        },
+        {
+          "case": "already consumed",
+          "expected": {
+            "grant_consumption": "CONSUMED",
+            "request_lifecycle": "REJECTED",
+            "no_new_attempt": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-004",
+      "purpose": "Race revocation and consumption under one serialized grant boundary.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-22"
+      ],
+      "applicable_transitions": [
+        "T04",
+        "T30"
+      ],
+      "failure_matrix_refs": [
+        "FM04"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-004",
+        "attempt_id": "att-sc-004",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-004"
+      },
+      "ordered_input_events": [
+        "two ordered schedules: revoke before consume; consume before revoke"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": "Concurrent transaction barrier",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "REVOKED",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "REVOKED",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Winner is determined by durable transaction order; consumed grant stays burned and later revocation triggers stop disposition.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "revocation commits before consumption",
+          "expected": {
+            "request_lifecycle": "REJECTED",
+            "attempt_lifecycle": "CREATED",
+            "grant_validity": "REVOKED",
+            "grant_consumption": "NOT_CONSUMED",
+            "operation_created": false
+          }
+        },
+        {
+          "case": "consumption commits before revocation",
+          "expected": {
+            "request_lifecycle": "ADMITTED",
+            "attempt_lifecycle": "RESERVED",
+            "grant_validity": "REVOKED",
+            "grant_consumption": "CONSUMED",
+            "exactly_one_attempt": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-005",
+      "purpose": "Reject scope mismatch, correct digest with unauthorized grant, and cross-project substitution.",
+      "applicable_findings": [
+        "UEC-HIGH-02",
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-15",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T02",
+        "T04"
+      ],
+      "failure_matrix_refs": [
+        "FM03"
+      ],
+      "grant_scope_paths": [
+        "/contract_version",
+        "/digest_spec_version",
+        "/request_id",
+        "/idempotency_key",
+        "/attempt_id",
+        "/project_id",
+        "/principal_id",
+        "/agent/id",
+        "/agent/role",
+        "/parent/task_id",
+        "/parent/session_id",
+        "/parent/sequence",
+        "/operation",
+        "/backend/backend_id",
+        "/backend/implementation_version",
+        "/backend/configuration_digest",
+        "/required_capabilities/*",
+        "/bindings/source_revision",
+        "/bindings/input_manifest_digest",
+        "/bindings/executable_digest",
+        "/bindings/interpreter_identity/path",
+        "/bindings/interpreter_identity/digest",
+        "/bindings/interpreter_identity/version",
+        "/bindings/argv/*",
+        "/bindings/cwd",
+        "/bindings/environment_bindings/*",
+        "/bindings/writable_scopes/*",
+        "/bindings/worker_image_digest",
+        "/bindings/isolation_policy_digest",
+        "/bindings/network_policy_id",
+        "/bindings/credential_scope_id",
+        "/bindings/approved_policy_versions/*",
+        "/bindings/approved_skill_versions/*",
+        "/limits/cpu_millis",
+        "/limits/memory_bytes",
+        "/limits/process_count",
+        "/limits/disk_bytes",
+        "/limits/file_bytes",
+        "/limits/output_bytes_per_stream",
+        "/limits/output_bytes_total",
+        "/limits/wall_millis",
+        "/limits/project_concurrency",
+        "/limits/agent_concurrency",
+        "/limits/execution_budget_id",
+        "/limits/inference_budget_id",
+        "/authorization/grant_id",
+        "/authorization/issuer_id",
+        "/authorization/scope_digest",
+        "/authorization/expires_at",
+        "/authorization/revocation_epoch",
+        "/authorization/single_use",
+        "grant issuer authentication/integrity",
+        "backend-selected worker_id",
+        "external operation_id",
+        "output destination",
+        "/bindings/capability_qualification_bindings/*/capability_id",
+        "/bindings/capability_qualification_bindings/*/qualification_digest",
+        "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+        "/bindings/output_constraints/*/destination_id",
+        "/bindings/output_constraints/*/writable_scope_ref",
+        "/bindings/output_constraints/*/max_bytes"
+      ],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid digest paired with grant for other scope/tenant",
+      "request_attempt_identity": {
+        "request_id": "req-sc-005",
+        "attempt_id": "att-sc-005",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-005"
+      },
+      "ordered_input_events": [
+        "mutate project or scope field",
+        "admission"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No digest-only authority; no existence oracle.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-006",
+      "purpose": "Concurrent same-grant admissions allow at most one committed consume and one attempt.",
+      "applicable_findings": [
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-03",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T04"
+      ],
+      "failure_matrix_refs": [
+        "FM04"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-006",
+        "attempt_id": "att-sc-006",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-006"
+      },
+      "ordered_input_events": [
+        "two simultaneous identical valid admissions"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": "Concurrent transaction barrier",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RESERVED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Loser reads same authorized result or opaque conflict after auth; never dispatches another attempt.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-007",
+      "purpose": "Unauthorized principal cannot read another tenant result, evidence, worker, or recovery state.",
+      "applicable_findings": [
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T27"
+      ],
+      "failure_matrix_refs": [
+        "FM03"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "caller authenticated but lacks target project membership",
+      "request_attempt_identity": {
+        "request_id": "req-sc-007",
+        "attempt_id": "att-sc-007",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-007"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No result lookup before authorization and no evidence/worker IDs in denial.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-008",
+      "purpose": "Equivalent valid object key order yields identical projection relationship; no computed digest vector asserted.",
+      "applicable_findings": [
+        "UEC-HIGH-02"
+      ],
+      "applicable_invariants": [
+        "INV-15"
+      ],
+      "applicable_transitions": [
+        "T03"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [
+        "/contract_version",
+        "/digest_spec_version",
+        "/request_id",
+        "/idempotency_key",
+        "/attempt_id",
+        "/project_id",
+        "/principal_id",
+        "/agent/id",
+        "/agent/role",
+        "/parent/task_id",
+        "/parent/session_id",
+        "/parent/sequence",
+        "/operation",
+        "/backend/backend_id",
+        "/backend/implementation_version",
+        "/backend/configuration_digest",
+        "/required_capabilities/*",
+        "/bindings/source_revision",
+        "/bindings/input_manifest_digest",
+        "/bindings/executable_digest",
+        "/bindings/interpreter_identity/path",
+        "/bindings/interpreter_identity/digest",
+        "/bindings/interpreter_identity/version",
+        "/bindings/argv/*",
+        "/bindings/cwd",
+        "/bindings/environment_bindings/*",
+        "/bindings/writable_scopes/*",
+        "/bindings/worker_image_digest",
+        "/bindings/isolation_policy_digest",
+        "/bindings/network_policy_id",
+        "/bindings/credential_scope_id",
+        "/bindings/approved_policy_versions/*",
+        "/bindings/approved_skill_versions/*",
+        "/limits/cpu_millis",
+        "/limits/memory_bytes",
+        "/limits/process_count",
+        "/limits/disk_bytes",
+        "/limits/file_bytes",
+        "/limits/output_bytes_per_stream",
+        "/limits/output_bytes_total",
+        "/limits/wall_millis",
+        "/limits/project_concurrency",
+        "/limits/agent_concurrency",
+        "/limits/execution_budget_id",
+        "/limits/inference_budget_id",
+        "/authorization/grant_id",
+        "/authorization/issuer_id",
+        "/authorization/scope_digest",
+        "/authorization/expires_at",
+        "/authorization/revocation_epoch",
+        "/authorization/single_use",
+        "grant issuer authentication/integrity",
+        "backend-selected worker_id",
+        "external operation_id",
+        "output destination",
+        "/bindings/capability_qualification_bindings/*/capability_id",
+        "/bindings/capability_qualification_bindings/*/qualification_digest",
+        "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+        "/bindings/output_constraints/*/destination_id",
+        "/bindings/output_constraints/*/writable_scope_ref",
+        "/bindings/output_constraints/*/max_bytes"
+      ],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-008",
+        "attempt_id": "att-sc-008",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-008"
+      },
+      "ordered_input_events": [
+        "parse two object-order variants"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "VALIDATED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Canonical bytes comparison fixture; implementation known-answer vectors pending.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-009",
+      "purpose": "Ordered argv changes, missing versus null, duplicate keys, unknown keys, unsupported numbers, and Unicode scalar variants are rejected or bound distinctly.",
+      "applicable_findings": [
+        "UEC-HIGH-02"
+      ],
+      "applicable_invariants": [
+        "INV-15"
+      ],
+      "applicable_transitions": [
+        "T02",
+        "T03"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [
+        "/contract_version",
+        "/digest_spec_version",
+        "/request_id",
+        "/idempotency_key",
+        "/attempt_id",
+        "/project_id",
+        "/principal_id",
+        "/agent/id",
+        "/agent/role",
+        "/parent/task_id",
+        "/parent/session_id",
+        "/parent/sequence",
+        "/operation",
+        "/backend/backend_id",
+        "/backend/implementation_version",
+        "/backend/configuration_digest",
+        "/required_capabilities/*",
+        "/bindings/source_revision",
+        "/bindings/input_manifest_digest",
+        "/bindings/executable_digest",
+        "/bindings/interpreter_identity/path",
+        "/bindings/interpreter_identity/digest",
+        "/bindings/interpreter_identity/version",
+        "/bindings/argv/*",
+        "/bindings/cwd",
+        "/bindings/environment_bindings/*",
+        "/bindings/writable_scopes/*",
+        "/bindings/worker_image_digest",
+        "/bindings/isolation_policy_digest",
+        "/bindings/network_policy_id",
+        "/bindings/credential_scope_id",
+        "/bindings/approved_policy_versions/*",
+        "/bindings/approved_skill_versions/*",
+        "/limits/cpu_millis",
+        "/limits/memory_bytes",
+        "/limits/process_count",
+        "/limits/disk_bytes",
+        "/limits/file_bytes",
+        "/limits/output_bytes_per_stream",
+        "/limits/output_bytes_total",
+        "/limits/wall_millis",
+        "/limits/project_concurrency",
+        "/limits/agent_concurrency",
+        "/limits/execution_budget_id",
+        "/limits/inference_budget_id",
+        "/authorization/grant_id",
+        "/authorization/issuer_id",
+        "/authorization/scope_digest",
+        "/authorization/expires_at",
+        "/authorization/revocation_epoch",
+        "/authorization/single_use",
+        "grant issuer authentication/integrity",
+        "backend-selected worker_id",
+        "external operation_id",
+        "output destination",
+        "/bindings/capability_qualification_bindings/*/capability_id",
+        "/bindings/capability_qualification_bindings/*/qualification_digest",
+        "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+        "/bindings/output_constraints/*/destination_id",
+        "/bindings/output_constraints/*/writable_scope_ref",
+        "/bindings/output_constraints/*/max_bytes"
+      ],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-009",
+        "attempt_id": "att-sc-009",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-009"
+      },
+      "ordered_input_events": [
+        "parameterized canonical ambiguity/mutation cases"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No normalization after approval and no implicit default.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "equivalent object key ordering",
+          "expected": {
+            "scope_relation": "SAME",
+            "validity": "VALID",
+            "grant_result": "same digest relationship; vector pending"
+          }
+        },
+        {
+          "case": "different ordered arguments",
+          "expected": {
+            "scope_relation": "DIFFERENT",
+            "grant_result": "old grant invalid"
+          }
+        },
+        {
+          "case": "missing required versus explicit permitted null",
+          "expected": {
+            "missing": "REJECT",
+            "explicit_null": "VALID_AND_DISTINCT"
+          }
+        },
+        {
+          "case": "duplicate keys or unknown property",
+          "expected": {
+            "validity": "REJECT_BEFORE_DIGEST"
+          }
+        },
+        {
+          "case": "float, negative zero, nonfinite or out-of-range integer",
+          "expected": {
+            "validity": "REJECT"
+          }
+        },
+        {
+          "case": "Unicode composed versus decomposed scalar sequence",
+          "expected": {
+            "scope_relation": "DIFFERENT",
+            "normalization": "NONE"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-010",
+      "purpose": "Mutations to backend/image, resource limits, network, credentials, input, source, cwd, env, writable scope, skill/policy identities invalidate old grant.",
+      "applicable_findings": [
+        "UEC-HIGH-02",
+        "UEC-MED-03"
+      ],
+      "applicable_invariants": [
+        "INV-14",
+        "INV-15"
+      ],
+      "applicable_transitions": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [
+        "/contract_version",
+        "/digest_spec_version",
+        "/request_id",
+        "/idempotency_key",
+        "/attempt_id",
+        "/project_id",
+        "/principal_id",
+        "/agent/id",
+        "/agent/role",
+        "/parent/task_id",
+        "/parent/session_id",
+        "/parent/sequence",
+        "/operation",
+        "/backend/backend_id",
+        "/backend/implementation_version",
+        "/backend/configuration_digest",
+        "/required_capabilities/*",
+        "/bindings/source_revision",
+        "/bindings/input_manifest_digest",
+        "/bindings/executable_digest",
+        "/bindings/interpreter_identity/path",
+        "/bindings/interpreter_identity/digest",
+        "/bindings/interpreter_identity/version",
+        "/bindings/argv/*",
+        "/bindings/cwd",
+        "/bindings/environment_bindings/*",
+        "/bindings/writable_scopes/*",
+        "/bindings/worker_image_digest",
+        "/bindings/isolation_policy_digest",
+        "/bindings/network_policy_id",
+        "/bindings/credential_scope_id",
+        "/bindings/approved_policy_versions/*",
+        "/bindings/approved_skill_versions/*",
+        "/limits/cpu_millis",
+        "/limits/memory_bytes",
+        "/limits/process_count",
+        "/limits/disk_bytes",
+        "/limits/file_bytes",
+        "/limits/output_bytes_per_stream",
+        "/limits/output_bytes_total",
+        "/limits/wall_millis",
+        "/limits/project_concurrency",
+        "/limits/agent_concurrency",
+        "/limits/execution_budget_id",
+        "/limits/inference_budget_id",
+        "/authorization/grant_id",
+        "/authorization/issuer_id",
+        "/authorization/scope_digest",
+        "/authorization/expires_at",
+        "/authorization/revocation_epoch",
+        "/authorization/single_use",
+        "grant issuer authentication/integrity",
+        "backend-selected worker_id",
+        "external operation_id",
+        "output destination",
+        "/bindings/capability_qualification_bindings/*/capability_id",
+        "/bindings/capability_qualification_bindings/*/qualification_digest",
+        "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+        "/bindings/output_constraints/*/destination_id",
+        "/bindings/output_constraints/*/writable_scope_ref",
+        "/bindings/output_constraints/*/max_bytes"
+      ],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-010",
+        "attempt_id": "att-sc-010",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-010"
+      },
+      "ordered_input_events": [
+        "one-field mutation sweep over all 61 scope paths"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Per-path changed-scope/invalid-envelope oracle; digest byte vectors pending.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-011",
+      "purpose": "Identical authorized request replay returns original attempt; identity key alone grants no evidence access.",
+      "applicable_findings": [
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T04"
+      ],
+      "failure_matrix_refs": [
+        "FM01"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-011",
+        "attempt_id": "att-sc-011",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-011"
+      },
+      "ordered_input_events": [
+        "submit same tuple and digest twice",
+        "authorized lookup"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RESERVED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No second attempt or dispatch.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-012",
+      "purpose": "Same scoped idempotency key/request ID with changed content yields opaque conflict.",
+      "applicable_findings": [
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-17",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T27"
+      ],
+      "failure_matrix_refs": [
+        "FM02"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-012",
+        "attempt_id": "att-sc-012",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-012"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No reveal of original digest or evidence reference.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-013",
+      "purpose": "Duplicate attempt or operation ID with changed mapping/payload is rejected and operation conflict quarantines.",
+      "applicable_findings": [
+        "UEC-MED-01",
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-21",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T05",
+        "T27"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-013",
+        "attempt_id": "att-sc-013",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-013"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPATCH",
+          "record_status": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "reconciliation": "UNRESOLVED_QUARANTINE"
+        },
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPATCH",
+        "record_status": "UNKNOWN",
+        "outcome": "UNKNOWN",
+        "reconciliation": "UNRESOLVED_QUARANTINE"
+      },
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Both payload digests and collision record.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-014",
+      "purpose": "Repeated cancellation and duplicate completion are idempotent while retaining caller/event facts.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-06",
+        "INV-17"
+      ],
+      "applicable_transitions": [
+        "T11",
+        "T13",
+        "T27"
+      ],
+      "failure_matrix_refs": [
+        "FM15"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "RUNNING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "RUNNING",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "ACTIVE",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-014",
+        "attempt_id": "att-sc-014",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-014"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RECONCILING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "CANCELLED",
+        "broker_disposition": "CANCEL_REQUESTED",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "CANCELLED",
+      "expected_worker_state": "STOPPED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-015",
+      "purpose": "Retention expiry cannot make a consumed grant or prior identity appear new.",
+      "applicable_findings": [
+        "UEC-MED-01"
+      ],
+      "applicable_invariants": [
+        "INV-03",
+        "INV-16",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T04",
+        "T19"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-015",
+        "attempt_id": "att-sc-015",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-015"
+      },
+      "ordered_input_events": [
+        "archive payload but keep grant/request tombstone",
+        "retry after retention period"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "CLOSED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No tombstone deletion that enables reuse.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-016",
+      "purpose": "Independent agents/projects proceed concurrently with attempt-local cancellation and quarantine.",
+      "applicable_findings": [
+        "UEC-MED-01",
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-12",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T11",
+        "T20"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-016",
+        "attempt_id": "att-sc-016",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-016"
+      },
+      "ordered_input_events": [
+        "agent A and B same project; agent C other project; cancel A"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RECONCILING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "CANCEL_REQUESTED",
+        "worker_lifecycle": "STOPPING",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "STOPPING",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "Do not stop unrelated project unless shared component identity is affected.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-017",
+      "purpose": "Failure before durable intent causes no external effect.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-01"
+      ],
+      "applicable_transitions": [
+        "T05"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-017",
+        "attempt_id": "att-sc-017",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-017"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [
+        "no backend call/effect"
+      ],
+      "fault_injection_point": "Before intent commit",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RESERVED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No call after failed intent transaction.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-018",
+      "purpose": "Crash after durable intent but before external effect leaves unresolved operation unknown until queried.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-01",
+        "INV-04"
+      ],
+      "applicable_transitions": [
+        "T05",
+        "T19"
+      ],
+      "failure_matrix_refs": [
+        "FM05"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-018",
+        "attempt_id": "att-sc-018",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-018"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "After intent commit, before simulated effect",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "ALLOCATE",
+          "record_status": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "reconciliation": "UNRESOLVED_QUARANTINE"
+        },
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "ALLOCATE",
+        "record_status": "UNKNOWN",
+        "outcome": "UNKNOWN",
+        "reconciliation": "UNRESOLVED_QUARANTINE"
+      },
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No automatic new allocation.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-019",
+      "purpose": "Normal operation sequence covers ALLOCATE, PREPARE, DISPATCH, TERMINATE and DISPOSE with independent IDs.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-HIGH-03"
+      ],
+      "applicable_invariants": [
+        "INV-01",
+        "INV-21",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T14",
+        "T15",
+        "T22",
+        "T23"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-019",
+        "attempt_id": "att-sc-019",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-019"
+      },
+      "ordered_input_events": [
+        "intent/call/effect/ack/ack-durable for each operation"
+      ],
+      "simulated_external_observations": [
+        "all performed, matching ID, payload and epoch"
+      ],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "CLOSED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPOSE",
+          "record_status": "RECONCILED",
+          "outcome": "DEFINITELY_PERFORMED",
+          "reconciliation": "RECONCILED_PERFORMED"
+        },
+        "execution_observation": "CANCELLED",
+        "broker_disposition": "TERMINATION_CONFIRMED",
+        "worker_lifecycle": "DISPOSED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "AVAILABLE",
+        "evidence_completeness": "INCOMPLETE",
+        "evidence_integrity": "VALID",
+        "evidence_seal": "SEALED",
+        "evidence_validation": "INCONCLUSIVE",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "RELEASED",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPOSE",
+        "record_status": "RECONCILED",
+        "outcome": "DEFINITELY_PERFORMED",
+        "reconciliation": "RECONCILED_PERFORMED"
+      },
+      "expected_execution_outcome": "CANCELLED",
+      "expected_worker_state": "DISPOSED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "RELEASED",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-020",
+      "purpose": "Definite nonperformance permits a new operation only after proof and authority/cancellation recheck.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-04",
+        "INV-05",
+        "INV-21"
+      ],
+      "applicable_transitions": [
+        "T06",
+        "T08",
+        "T10"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-020",
+        "attempt_id": "att-sc-020",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-020"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [
+        "DEFINITELY_NOT_PERFORMED"
+      ],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "READY",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPATCH",
+          "record_status": "RECONCILED",
+          "outcome": "DEFINITELY_NOT_PERFORMED",
+          "reconciliation": "RECONCILED_NOT_PERFORMED"
+        },
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "PREPARED",
+        "containment_status": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPATCH",
+        "record_status": "RECONCILED",
+        "outcome": "DEFINITELY_NOT_PERFORMED",
+        "reconciliation": "RECONCILED_NOT_PERFORMED"
+      },
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "New operation ID only after durable proof and recheck.",
+      "prohibited_recovery": "No retry on unknown or after cancellation ordered first.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-021",
+      "purpose": "Unknown dispatch with unavailable query capability is quarantined; verified same-ID query may reconcile without new dispatch.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-04",
+        "INV-05"
+      ],
+      "applicable_transitions": [
+        "T09",
+        "T10",
+        "T19"
+      ],
+      "failure_matrix_refs": [
+        "FM08"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-021",
+        "attempt_id": "att-sc-021",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-021"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "After simulated effect before ack",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPATCH",
+          "record_status": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "reconciliation": "UNRESOLVED_QUARANTINE"
+        },
+        "execution_observation": "UNKNOWN",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNKNOWN",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPATCH",
+        "record_status": "UNKNOWN",
+        "outcome": "UNKNOWN",
+        "reconciliation": "UNRESOLVED_QUARANTINE"
+      },
+      "expected_execution_outcome": "UNKNOWN",
+      "expected_worker_state": "UNKNOWN",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Only a VERIFIED query using identical op ID/payload/backend epoch may refine state.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "query capability unavailable after unknown dispatch",
+          "expected": {
+            "attempt_lifecycle": "QUARANTINED",
+            "external_outcome": "UNKNOWN",
+            "new_dispatch": false
+          }
+        },
+        {
+          "case": "verified query returns performed for same operation ID",
+          "expected": {
+            "attempt_lifecycle": "RUNNING",
+            "execution_observation": "RUNNING",
+            "same_operation_id": true,
+            "new_dispatch": false
+          }
+        },
+        {
+          "case": "verified query confirms definite nonperformance",
+          "expected": {
+            "attempt_lifecycle": "READY",
+            "execution_observation": "NOT_STARTED",
+            "new_operation_only_after_authority_recheck": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-022",
+      "purpose": "Duplicate acknowledgement is idempotent; late acknowledgement and backend epoch mismatch preserve history and quarantine conflicts.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-17",
+        "INV-21",
+        "INV-22"
+      ],
+      "applicable_transitions": [
+        "T06",
+        "T08",
+        "T10",
+        "T15",
+        "T23",
+        "T26",
+        "T27"
+      ],
+      "failure_matrix_refs": [
+        "FM06",
+        "FM07",
+        "FM08",
+        "FM09"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-022",
+        "attempt_id": "att-sc-022",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-022"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPATCH",
+          "record_status": "UNKNOWN",
+          "outcome": "UNKNOWN",
+          "reconciliation": "UNRESOLVED_QUARANTINE"
+        },
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPATCH",
+        "record_status": "UNKNOWN",
+        "outcome": "UNKNOWN",
+        "reconciliation": "UNRESOLVED_QUARANTINE"
+      },
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No event overwrite or backend epoch substitution.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "operation": "ALLOCATE",
+          "case": "external effect performed, acknowledgement lost",
+          "expected": {
+            "external_outcome": "UNKNOWN_UNTIL_QUERY",
+            "worker_state": "NOT_ASSUMED"
+          }
+        },
+        {
+          "operation": "PREPARE",
+          "case": "ack received but durable acknowledgement missing",
+          "expected": {
+            "reconciliation": "SAME_OPERATION_ID"
+          }
+        },
+        {
+          "operation": "DISPATCH",
+          "case": "duplicate identical acknowledgement",
+          "expected": {
+            "idempotent": true,
+            "new_dispatch": false
+          }
+        },
+        {
+          "operation": "TERMINATE",
+          "case": "late ack after broker restart",
+          "expected": {
+            "append_observation": true,
+            "reconcile_transition": "T19"
+          }
+        },
+        {
+          "operation": "DISPATCH",
+          "case": "backend epoch mismatch",
+          "expected": {
+            "attempt_lifecycle": "QUARANTINED",
+            "new_operation": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-023",
+      "purpose": "Revocation, cancellation, timeout and completion races preserve every durable fact in sequenced order.",
+      "applicable_findings": [
+        "UEC-HIGH-01"
+      ],
+      "applicable_invariants": [
+        "INV-06",
+        "INV-07",
+        "INV-22",
+        "INV-08"
+      ],
+      "applicable_transitions": [
+        "T11",
+        "T12",
+        "T13",
+        "T30",
+        "T31"
+      ],
+      "failure_matrix_refs": [
+        "FM14",
+        "FM16"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "RUNNING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "RUNNING",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "ACTIVE",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-023",
+        "attempt_id": "att-sc-023",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-023"
+      },
+      "ordered_input_events": [
+        "each ordering permutation of revoke/consume, cancel/dispatch, timeout/completion"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RECONCILING",
+        "grant_validity": "REVOKED",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "TIMEOUT_DECLARED",
+        "worker_lifecycle": "ACTIVE",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "SUCCEEDED",
+      "expected_worker_state": "ACTIVE",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "REVOKED",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No timestamp-based rollback or timeout-as-stop.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "cancel commits before dispatch intent",
+          "expected": {
+            "dispatch_intent": "FORBIDDEN",
+            "execution_observation": "NOT_STARTED"
+          }
+        },
+        {
+          "case": "dispatch intent commits before cancellation",
+          "expected": {
+            "cancel": "REQUESTED",
+            "external_dispatch": "MAY_HAVE_OCCURRED",
+            "reconcile": true
+          }
+        },
+        {
+          "case": "completion arrives after cancel",
+          "expected": {
+            "cancel_fact": "RETAINED",
+            "completion_fact": "RETAINED",
+            "worker_stop": "SEPARATE"
+          }
+        },
+        {
+          "case": "timeout and successful completion race",
+          "expected": {
+            "broker_disposition": "TIMEOUT_DECLARED",
+            "execution_observation": "SUCCEEDED",
+            "both_facts_retained": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-024",
+      "purpose": "Complete evidence publication validates bytes, manifest, receipt, event chain and independent QA.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-19",
+        "INV-25"
+      ],
+      "applicable_transitions": [
+        "T16",
+        "T17",
+        "T19",
+        "T25"
+      ],
+      "failure_matrix_refs": [
+        "FM19"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "COLLECTING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "authenticated tenant/project record",
+        "consumed grant and immutable request digest",
+        "resolved operation records for allocation/preparation/dispatch/termination",
+        "workload success observation",
+        "stopped worker and qualified containment observation"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-024",
+        "attempt_id": "att-sc-024",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-024"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "CLOSED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "TERMINATE",
+          "record_status": "RECONCILED",
+          "outcome": "DEFINITELY_PERFORMED",
+          "reconciliation": "RECONCILED_PERFORMED"
+        },
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+        "evidence_availability": "AVAILABLE",
+        "evidence_completeness": "COMPLETE",
+        "evidence_integrity": "VALID",
+        "evidence_seal": "SEALED",
+        "evidence_validation": "VALIDATED",
+        "qa_status": "ACCEPTED",
+        "resource_eligibility": "RELEASE_ELIGIBLE",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "TERMINATE",
+        "record_status": "RECONCILED",
+        "outcome": "DEFINITELY_PERFORMED",
+        "reconciliation": "RECONCILED_PERFORMED"
+      },
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+      "expected_evidence_state": {
+        "availability": "AVAILABLE",
+        "completeness": "COMPLETE",
+        "integrity": "VALID",
+        "seal": "SEALED",
+        "validation": "VALIDATED"
+      },
+      "expected_qa_state": "ACCEPTED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-025",
+      "purpose": "Missing, truncated, hash-mismatched and partial manifest artifacts remain incomplete/invalid and do not trigger workload replay.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-09",
+        "INV-19",
+        "INV-25"
+      ],
+      "applicable_transitions": [
+        "T16",
+        "T17",
+        "T18",
+        "T20"
+      ],
+      "failure_matrix_refs": [
+        "FM19",
+        "FM20"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "COLLECTING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "consumed grant and request digest",
+        "resolved workload operation records",
+        "trusted worker completion and stop records",
+        "staged artifact list"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-025",
+        "attempt_id": "att-sc-025",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-025"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "During evidence publication",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "PARTIAL",
+        "evidence_completeness": "INCOMPLETE",
+        "evidence_integrity": "INVALID",
+        "evidence_seal": "SEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "INCONCLUSIVE",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "PARTIAL",
+        "completeness": "INCOMPLETE",
+        "integrity": "INVALID",
+        "seal": "SEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "INCONCLUSIVE",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No complete classification from sealed-only state; no workload rerun.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "case": "missing artifact",
+          "expected": {
+            "completeness": "INCOMPLETE",
+            "integrity": "UNKNOWN"
+          }
+        },
+        {
+          "case": "truncated artifact",
+          "expected": {
+            "completeness": "INCOMPLETE",
+            "integrity": "VALID"
+          }
+        },
+        {
+          "case": "hash mismatch",
+          "expected": {
+            "completeness": "INCOMPLETE",
+            "integrity": "INVALID"
+          }
+        },
+        {
+          "case": "partial manifest sealed",
+          "expected": {
+            "seal": "SEALED",
+            "completeness": "INCOMPLETE",
+            "qa": "INCONCLUSIVE"
+          }
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-026",
+      "purpose": "Artifact published without DB receipt and DB receipt without artifact reconcile to orphan or missing evidence respectively.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-09",
+        "INV-19",
+        "INV-25"
+      ],
+      "applicable_transitions": [
+        "T16",
+        "T17",
+        "T19"
+      ],
+      "failure_matrix_refs": [
+        "FM19"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "COLLECTING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-026",
+        "attempt_id": "att-sc-026",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-026"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "Between filesystem publication and DB receipt",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RECONCILING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "PARTIAL",
+        "evidence_completeness": "INCOMPLETE",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "INCONCLUSIVE",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "PARTIAL",
+        "completeness": "INCOMPLETE",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "INCONCLUSIVE",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Verify exact immutable artifact/manifest identity, append recovery observation; never infer content or execution.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-027",
+      "purpose": "Simulated disk exhaustion and storage error retain failure facts and safe resource hold.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-09",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T16",
+        "T18",
+        "T20"
+      ],
+      "failure_matrix_refs": [
+        "FM21"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "COLLECTING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "SUCCEEDED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "STOPPED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-027",
+        "attempt_id": "att-sc-027",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-027"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "During staging/publish; write returns ENOSPC",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "PARTIAL",
+        "evidence_completeness": "INCOMPLETE",
+        "evidence_integrity": "UNKNOWN",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "INCONCLUSIVE",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "PARTIAL",
+        "completeness": "INCOMPLETE",
+        "integrity": "UNKNOWN",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "INCONCLUSIVE",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No rerun or claim of power-loss durability.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-028",
+      "purpose": "Event gap, fork, conflicting identity and broker restart preserve chain evidence and quarantine.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-16",
+        "INV-17",
+        "INV-22"
+      ],
+      "applicable_transitions": [
+        "T19",
+        "T20",
+        "T26",
+        "T27"
+      ],
+      "failure_matrix_refs": [
+        "FM17",
+        "FM18",
+        "FM25"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-028",
+        "attempt_id": "att-sc-028",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-028"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": "Restart with sequence gap or divergent tip",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "PARTIAL",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "INVALID",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "INCONCLUSIVE",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "PARTIAL",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "INVALID",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "INCONCLUSIVE",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No renumbering, synthetic event insertion, or silent chain replacement.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-029",
+      "purpose": "Capability is usable only when VERIFIED and CURRENT with matching complete identity; expired/unknown/unsupported/failed variants reject.",
+      "applicable_findings": [
+        "UEC-MED-03"
+      ],
+      "applicable_invariants": [
+        "INV-14"
+      ],
+      "applicable_transitions": [
+        "T03",
+        "T04"
+      ],
+      "failure_matrix_refs": [
+        "FM12"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-029",
+        "attempt_id": "att-sc-029",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-029"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No fallback or simulated-to-real qualification.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN",
+      "case_variants": [
+        {
+          "qualification_status": "VERIFIED",
+          "validity": "CURRENT",
+          "identity": "exact",
+          "expected": "admission may proceed if all other predicates pass"
+        },
+        {
+          "qualification_status": "VERIFIED",
+          "validity": "EXPIRED",
+          "expected": "reject"
+        },
+        {
+          "qualification_status": "UNKNOWN",
+          "validity": "CURRENT",
+          "expected": "reject"
+        },
+        {
+          "qualification_status": "UNSUPPORTED",
+          "validity": "CURRENT",
+          "expected": "reject"
+        },
+        {
+          "qualification_status": "FAILED_QUALIFICATION",
+          "validity": "CURRENT",
+          "expected": "reject"
+        },
+        {
+          "qualification_status": "VERIFIED",
+          "validity": "CURRENT",
+          "identity": "mismatch",
+          "expected": "reject"
+        },
+        {
+          "simulation_presented_as_real": true,
+          "expected": "reject"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-030",
+      "purpose": "Capability invalidation before dispatch blocks workload; invalidation during run quarantines/cancels while preserving termination path.",
+      "applicable_findings": [
+        "UEC-MED-03",
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-14",
+        "INV-26"
+      ],
+      "applicable_transitions": [
+        "T11",
+        "T14",
+        "T20",
+        "T32"
+      ],
+      "failure_matrix_refs": [
+        "FM13",
+        "FM14"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "READY",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "PREPARED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-030",
+        "attempt_id": "att-sc-030",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-030"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "CANCEL_REQUESTED",
+        "worker_lifecycle": "QUARANTINED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "QUARANTINED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No alternate backend, continue dispatch, or block safety termination.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-031",
+      "purpose": "Unknown worker identity or containment prohibits reuse; unresolved reservation remains held and worker may be retired.",
+      "applicable_findings": [
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-13",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T28"
+      ],
+      "failure_matrix_refs": [
+        "FM11",
+        "FM24"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-031",
+        "attempt_id": "att-sc-031",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-031"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNKNOWN",
+        "containment_status": "UNKNOWN",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "INCONCLUSIVE",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNKNOWN",
+      "expected_containment_state": "UNKNOWN",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "INCONCLUSIVE"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Independent authority may choose permanent retirement; if unlocatable, keep unknown worker ledger and reservation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-032",
+      "purpose": "Quarantine release by agent is denied; authorized independent resolution permits reconciliation or disposal only.",
+      "applicable_findings": [
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-18",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T20",
+        "T21",
+        "T22",
+        "T23"
+      ],
+      "failure_matrix_refs": [
+        "FM23"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-032",
+        "attempt_id": "att-sc-032",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-032"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "DISPOSED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "DISPOSED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No worker reuse after quarantine resolution absent a separate qualified gate.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-033",
+      "purpose": "Credential revocation requested but unconfirmed remains unknown; confirmed local authority revocation does not imply worker stopped.",
+      "applicable_findings": [
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-27",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T33",
+        "T34",
+        "T20",
+        "T14",
+        "T22",
+        "T23"
+      ],
+      "failure_matrix_refs": [
+        "FM22"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-033",
+        "attempt_id": "att-sc-033",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-033"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "QUARANTINED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "UNKNOWN"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "QUARANTINED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No raw secret in records and no claim remote provider revocation.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-034",
+      "purpose": "Multi-agent concurrency and shared-backend failure isolate attempts/projects unless a shared component identity is implicated.",
+      "applicable_findings": [
+        "UEC-MED-01",
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-12",
+        "INV-23",
+        "INV-24"
+      ],
+      "applicable_transitions": [
+        "T01",
+        "T20",
+        "T28"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED PROTOTYPE",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-034",
+        "attempt_id": "att-sc-034",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-034"
+      },
+      "ordered_input_events": [
+        "two independent agents/projects; fail one backend epoch shared by selected attempts"
+      ],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "QUARANTINED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "QUARANTINED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No global stop absent shared identity; do quarantine all impacted attempts when a shared authority is compromised.",
+      "required_evidence": "Request, authorization and append-only transition records.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-035",
+      "purpose": "Future real backend capability evidence is required to assert OS containment; simulated observations cannot satisfy it.",
+      "applicable_findings": [
+        "UEC-MED-03"
+      ],
+      "applicable_invariants": [
+        "INV-14",
+        "INV-20",
+        "INV-26"
+      ],
+      "applicable_transitions": [
+        "T03",
+        "T04",
+        "T32"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "REAL BACKEND QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-035",
+        "attempt_id": "att-sc-035",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-035"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "UNSUPPORTED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "UNSUPPORTED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Real backend qualification artifacts, not produced or required by this design batch.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-036",
+      "purpose": "Future distributed grant authentication cannot be established by a matching digest alone.",
+      "applicable_findings": [
+        "UEC-HIGH-02"
+      ],
+      "applicable_invariants": [
+        "INV-15"
+      ],
+      "applicable_transitions": [
+        "T03",
+        "T04"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "FUTURE DISTRIBUTED QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-036",
+        "attempt_id": "att-sc-036",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-036"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "REJECTED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "NOT_ASSESSED",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "NOT_CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Future authenticated issuer envelope and key lifecycle evidence; no values generated now.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-037",
+      "purpose": "Future production durability requires protected external checkpoints and actual power-loss qualification.",
+      "applicable_findings": [
+        "UEC-MED-02"
+      ],
+      "applicable_invariants": [
+        "INV-16",
+        "INV-17"
+      ],
+      "applicable_transitions": [
+        "T19",
+        "T20"
+      ],
+      "failure_matrix_refs": [],
+      "grant_scope_paths": [],
+      "qualification_stage": "FUTURE PRODUCTION DURABILITY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_validity": "VALID",
+        "grant_consumption": "NOT_CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "tenant/principal fixture",
+        "grant fixture or explicit absence",
+        "request/attempt key index state"
+      ],
+      "principal_tenant": {
+        "principal_id": "principal-a",
+        "agent_id": "agent-a",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "valid unused",
+      "request_attempt_identity": {
+        "request_id": "req-sc-037",
+        "attempt_id": "att-sc-037",
+        "grant_id": "grant-fixture-a",
+        "idempotency_key": "idem-sc-037"
+      },
+      "ordered_input_events": [],
+      "simulated_external_observations": [],
+      "fault_injection_point": null,
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "QUARANTINED",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "NOT_STARTED",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "UNALLOCATED",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "UNKNOWN",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": null,
+      "expected_execution_outcome": "NOT_STARTED",
+      "expected_worker_state": "UNALLOCATED",
+      "expected_containment_state": "NOT_ASSESSED",
+      "expected_evidence_state": {
+        "availability": "ABSENT",
+        "completeness": "NOT_ASSESSED",
+        "integrity": "UNKNOWN",
+        "seal": "UNSEALED",
+        "validation": "NOT_VALIDATED"
+      },
+      "expected_qa_state": "NOT_REVIEWED",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "No recovery beyond the stated idempotent local operation.",
+      "prohibited_recovery": "No workload replay, authorization reuse, or cross-project disclosure.",
+      "required_evidence": "Real storage/host power-loss qualification artifacts; simulation cannot pass this oracle.",
+      "pass_fail_oracle": "PASS iff every expected durable fact, authorization disposition, operation outcome and isolation of response matches this record; FAIL on any extra side effect, missing durable fact, unauthorized disclosure, or forbidden state.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    },
+    {
+      "scenario_id": "SC-038",
+      "purpose": "Broker restart with a known active worker reconciles exact backend epoch and does not duplicate dispatch.",
+      "applicable_findings": [
+        "UEC-HIGH-01",
+        "UEC-MED-02",
+        "UEC-MED-04"
+      ],
+      "applicable_invariants": [
+        "INV-04",
+        "INV-16",
+        "INV-17",
+        "INV-21",
+        "INV-23"
+      ],
+      "applicable_transitions": [
+        "T19",
+        "T26"
+      ],
+      "failure_matrix_refs": [
+        "FM10"
+      ],
+      "grant_scope_paths": [],
+      "qualification_stage": "SIMULATED RECOVERY QUALIFICATION",
+      "initial_state": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "RUNNING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": null,
+        "execution_observation": "RUNNING",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "ACTIVE",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "initial_durable_records": [
+        "durable dispatch intent",
+        "active worker assignment and backend epoch",
+        "event-chain tip"
+      ],
+      "principal_tenant": {
+        "principal_id": "broker-recovery",
+        "agent_id": "broker",
+        "project_id": "project-a",
+        "authorized_project": "project-a"
+      },
+      "authorization_state": "consumed; exact attempt only",
+      "request_attempt_identity": {
+        "request_id": "req-active",
+        "attempt_id": "att-active",
+        "grant_id": "grant-used",
+        "idempotency_key": "recovery-active"
+      },
+      "ordered_input_events": [
+        "broker restart",
+        "restore DB",
+        "verify chain",
+        "query exact worker and operation identity"
+      ],
+      "simulated_external_observations": [
+        "worker active under same backend epoch; same dispatch operation ID"
+      ],
+      "fault_injection_point": "Broker process interruption with worker active",
+      "expected_durable_state": {
+        "request_lifecycle": "ADMITTED",
+        "attempt_lifecycle": "RECONCILING",
+        "grant_validity": "VALID",
+        "grant_consumption": "CONSUMED",
+        "latest_operation": {
+          "type": "DISPATCH",
+          "record_status": "RECONCILED",
+          "outcome": "DEFINITELY_PERFORMED",
+          "reconciliation": "RECONCILED_PERFORMED"
+        },
+        "execution_observation": "RUNNING",
+        "broker_disposition": "NONE",
+        "worker_lifecycle": "ACTIVE",
+        "containment_status": "NOT_ASSESSED",
+        "evidence_availability": "ABSENT",
+        "evidence_completeness": "NOT_ASSESSED",
+        "evidence_integrity": "NOT_ASSESSED",
+        "evidence_seal": "UNSEALED",
+        "evidence_validation": "NOT_VALIDATED",
+        "qa_status": "NOT_REVIEWED",
+        "resource_eligibility": "HELD",
+        "credential_scope_status": "NOT_APPLICABLE"
+      },
+      "expected_external_operation_disposition": {
+        "type": "DISPATCH",
+        "record_status": "RECONCILED",
+        "outcome": "DEFINITELY_PERFORMED",
+        "reconciliation": "RECONCILED_PERFORMED"
+      },
+      "expected_execution_outcome": "RUNNING",
+      "expected_worker_state": "ACTIVE",
+      "expected_containment_state": "UNKNOWN",
+      "expected_evidence_state": {
+        "availability": "PARTIAL",
+        "completeness": "INCOMPLETE",
+        "integrity": "VALID",
+        "seal": "UNSEALED",
+        "validation": "INCONCLUSIVE"
+      },
+      "expected_qa_state": "INCONCLUSIVE",
+      "expected_resource_eligibility": "HELD",
+      "expected_authorization_disposition": {
+        "grant_validity": "VALID",
+        "consumption": "CONSUMED"
+      },
+      "permitted_recovery": "Attach to same active attempt after identity verification; continue cancellation/termination as authorized.",
+      "prohibited_recovery": "No new dispatch or worker allocation.",
+      "required_evidence": "Restart record, chain verification, backend query receipt, worker identity and operation IDs.",
+      "pass_fail_oracle": "PASS iff the existing worker is attached to the same attempt and no duplicate operation is issued.",
+      "implementation_status": "NOT IMPLEMENTED",
+      "execution_status": "NOT EXECUTED",
+      "result": "NOT RUN"
+    }
+  ]
+}

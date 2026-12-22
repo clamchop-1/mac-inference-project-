@@ -1,0 +1,164 @@
+{
+  "source_review": "C4.1.1-UNIFIED-EXECUTION-DESIGN-IR-V1-20261221",
+  "statuses": [
+    {
+      "id": "UEC-HIGH-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXTERNAL-OPERATION-PROTOCOL.md",
+        "STATE-TRANSITIONS.json",
+        "STATE-DIMENSIONS.json",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "SIMULATED-PROTOTYPE-SPECIFICATION.md"
+      ],
+      "static": "intent precedes each side-effect operation; three-way result and race ordering specified; independent review still required"
+    },
+    {
+      "id": "UEC-HIGH-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "GRANT-SCOPE-FIELDS.json",
+        "CANONICAL-ENCODING.md",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EXECUTION-CONTRACT-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json",
+        "OPEN-DECISIONS-V2.md"
+      ],
+      "static": "Request schema field coverage mapped; grant envelope separated from scope projection; strict encoding and mutation rules specified. RFC 8785 normative verification and implementation vectors pending; independent review required; not independently closed."
+    },
+    {
+      "id": "UEC-HIGH-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "STATE-DIMENSIONS.json",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "BROKER-STATE-MACHINE-V2.md",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json",
+        "STATIC-CONSISTENCY-REPORT.md"
+      ],
+      "static": "Batch 3 static graph was reconciled to 34 transitions and 27 invariants; Batch 4 adds event-chain/evidence and failure semantics. No exhaustive formal reachability; independent review required."
+    },
+    {
+      "id": "UEC-MED-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXECUTION-CONTRACT-V2.md",
+        "STATE-TRANSITIONS.json",
+        "STATE-INVARIANTS.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json"
+      ],
+      "static": "Tenant-scoped uniqueness, auth-before-lookup, opaque cross-project conflicts, and retained consumed-grant tombstones specified; transactional implementation not verified."
+    },
+    {
+      "id": "UEC-MED-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "FINDING-SCENARIO-TRACEABILITY.json"
+      ],
+      "static": "Append-only event identity/sequence and versioned SHA-256 chain specified with fork/rollback limitations; no signatures or protected external checkpoint implemented."
+    },
+    {
+      "id": "UEC-MED-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "BACKEND-CAPABILITIES.schema.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "GRANT-SCOPE-FIELDS.json",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json"
+      ],
+      "static": "Qualification result and lifecycle validity axes, impact assessment, evidence, scope, refresh and invalidation defined; runtime qualification remains absent."
+    },
+    {
+      "id": "UEC-MED-04",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "STATE-TRANSITIONS.json",
+        "STATE-INVARIANTS.md",
+        "BROKER-STATE-MACHINE-V2.md",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "THREAT-MODEL-V2.md",
+        "STATIC-CONSISTENCY-REPORT.md"
+      ],
+      "static": "Independent quarantine authority, class-specific evidence, credential-scope status, stop/dispose/resource separation and permanent retirement paths proposed; no runtime proof."
+    },
+    {
+      "id": "UEC-LOW-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "SIMULATED-PROTOTYPE-SPECIFICATION.md",
+        "QUALIFICATION-ROADMAP-V2.md"
+      ]
+    }
+  ],
+  "batch2_checkpoint": {
+    "static_consistency": "request schema remains mapped to 61 scope paths",
+    "independent_acceptance": false,
+    "unresolved": [
+      "RFC 8785 normative text and vectors pending",
+      "capability qualification lifecycle runtime evidence pending"
+    ]
+  },
+  "batch3_checkpoint": {
+    "static_consistency": "declared syntax and references checked",
+    "request_scope_paths": 61,
+    "transition_ids": 34,
+    "invariants": 27,
+    "independent_acceptance": false,
+    "unresolved": [
+      "formal exhaustive reachability",
+      "RFC normative verification and implementation vectors",
+      "Batch 4 MEDIUM findings"
+    ]
+  },
+  "batch4_checkpoint": {
+    "status": "CORRECTION PROPOSED",
+    "independent_acceptance": false,
+    "medium_findings": [
+      "UEC-MED-01",
+      "UEC-MED-02",
+      "UEC-MED-03",
+      "UEC-MED-04"
+    ],
+    "limits": [
+      "No runtime durability or qualification evidence",
+      "Hash chain does not resist privileged full-chain replacement without external checkpoint",
+      "Remote credential-provider revocation is unsupported pending separately qualified protocol",
+      "RFC 8785 normative verification and digest vectors remain pending"
+    ]
+  },
+  "batch5_checkpoint": {
+    "status": "SCENARIOS_AND_IMPLEMENTATION_SPECIFIED_NOT_IMPLEMENTED",
+    "scenario_count": 38,
+    "scenario_status": {
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "invariants_covered": 27,
+    "transitions_covered": 34,
+    "grant_scope_paths_covered": 61,
+    "failure_matrix_rows_observed": 25,
+    "failure_matrix_rows_expected": 25,
+    "independent_acceptance": false,
+    "limitations": [
+      "RFC 8785 vectors pending",
+      "no runtime qualification",
+      "no exhaustive formal reachability"
+    ],
+    "failure_matrix_reconciliation": "25 actual rows cover all required Batch 4 failure classes; related classes are combined in identified rows; stale invariant range corrected to INV-01–INV-27."
+  }
+}

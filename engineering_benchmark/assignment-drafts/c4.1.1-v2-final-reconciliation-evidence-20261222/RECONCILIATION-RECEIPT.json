@@ -1,0 +1,92 @@
+{
+  "assignment": "C4.1.1 V2 final design reconciliation",
+  "status": "RECONCILED_ALL_REQUIRED_FAILURE_CLASSES_COVERED",
+  "created_utc": "2026-12-22T05:22:08.372498+00:00",
+  "v2_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221",
+  "root_cause": "The 26-row figure was a stale reported target in Batch 4 receipt/report and Batch 5 traceability placeholder; the matrix itself consistently contained 25 substantive rows. The placeholder was mistaken for an actual matrix row.",
+  "coverage_analysis": {
+    "actual_matrix_rows": 25,
+    "required_failure_classes": {
+      "duplicate request/replay and cross-project lookup": "covered by first three rows",
+      "concurrent grant consumption and post-consumption crash": "covered",
+      "allocation/preparation/dispatch/termination acknowledgement loss": "covered",
+      "broker restart active/unknown worker and host restart/power loss": "covered, last grouped",
+      "capability invalidation across lifecycle": "covered by three capability rows",
+      "duplicate/late completion and event conflict/missing event": "covered, related cases grouped",
+      "evidence interruption/hash mismatch/disk exhaustion": "covered",
+      "credential exposure/quarantine authorization/irreconcilable identity": "covered"
+    },
+    "combined_rows": "Event sequence conflict/fork combines related event-chain failure classes; host restart or power loss combines two related environmental failure classes.",
+    "missing_required_class_found": false
+  },
+  "corrections": {
+    "matrix": "Changed stale invariant range to INV-01–INV-27 and documented 25 rows and mapping.",
+    "traceability": "Removed synthetic empty FM26 placeholder; all 25 real rows mapped.",
+    "static_report": "Replaced discrepancy with coverage reconciliation.",
+    "closure": "Expected/observed row count set to 25; no uncovered FM26.",
+    "readme": "Updated checkpoint and matrix status."
+  },
+  "preservation": [
+    {
+      "original_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FAILURE-RECOVERY-MATRIX-V2.md",
+      "original_sha256": "0bfe465174aa7fd016915f9586f693feea2d7ce349adbf8c1e001f3d3738caea",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FAILURE-RECOVERY-MATRIX-V2.md.original",
+      "preserved_sha256": "0bfe465174aa7fd016915f9586f693feea2d7ce349adbf8c1e001f3d3738caea",
+      "preserved_bytes_match": true
+    },
+    {
+      "original_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FINDING-SCENARIO-TRACEABILITY.json",
+      "original_sha256": "1ce6734d81dbe4ee0acbe7181480b8e8b4415724065054d7767c558fe2f509ae",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FINDING-SCENARIO-TRACEABILITY.json.original",
+      "preserved_sha256": "1ce6734d81dbe4ee0acbe7181480b8e8b4415724065054d7767c558fe2f509ae",
+      "preserved_bytes_match": true
+    },
+    {
+      "original_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATIC-CONSISTENCY-REPORT.md",
+      "original_sha256": "de2b02e889556c60861663b2af28f6c848e911a682a7aa52c3f26f484491ac66",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/STATIC-CONSISTENCY-REPORT.md.original",
+      "preserved_sha256": "de2b02e889556c60861663b2af28f6c848e911a682a7aa52c3f26f484491ac66",
+      "preserved_bytes_match": true
+    },
+    {
+      "original_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "original_sha256": "06ecbf7c7787b5bebada4e9efac746236d41ea625f61872d6403668032ab7c9d",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "preserved_sha256": "06ecbf7c7787b5bebada4e9efac746236d41ea625f61872d6403668032ab7c9d",
+      "preserved_bytes_match": true
+    },
+    {
+      "original_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "original_sha256": "da05e4bc0d2181935d63e5116cfa1328cadf377b328becc00bce077c34ce2b3d",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/README.md.original",
+      "preserved_sha256": "da05e4bc0d2181935d63e5116cfa1328cadf377b328becc00bce077c34ce2b3d",
+      "preserved_bytes_match": true
+    }
+  ],
+  "updated_artifacts": {
+    "FAILURE-RECOVERY-MATRIX-V2.md": {
+      "sha256": "5ffaa3cc60b250e9fa6d6cfe37b68e52e5369652090adab2192a00d333318de5",
+      "size": 9266
+    },
+    "FINDING-SCENARIO-TRACEABILITY.json": {
+      "sha256": "ac54890ebfe270bb31f73042b8990a949e0910e2720371917b814bfb573a6e05",
+      "size": 38167
+    },
+    "STATIC-CONSISTENCY-REPORT.md": {
+      "sha256": "839e269c225bb17a0c4a2da364fd51724e8c3422d96d92b78e5f712bb44eb221",
+      "size": 5580
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "sha256": "037a4a25408f8037453a2f2140ebfa182c5dea888de31fc4ee8656ea8c08d66c",
+      "size": 6213
+    },
+    "README.md": {
+      "sha256": "5134d060564ea15a09c0d4852ce6d7e8d7db93530390f56a3e38be79e35bc375",
+      "size": 5606
+    }
+  },
+  "limitations": [
+    "The row-to-invariant mapping is via scenarios; this review does not claim exhaustive formal reachability.",
+    "No runtime tests or qualification were performed."
+  ]
+}

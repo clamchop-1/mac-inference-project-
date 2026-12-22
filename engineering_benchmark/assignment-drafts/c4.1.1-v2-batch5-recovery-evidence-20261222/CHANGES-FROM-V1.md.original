@@ -1,0 +1,14 @@
+# Changes from V1
+
+V1 and its review are unchanged. V2 closes design issues through explicit protocol, field inventory, state dimensions and transition authority.
+
+- HIGH-01: every external prepare, dispatch, cancel/terminate and disposal has durable operation intent before invocation, operation ID, idempotency key, tri-state result, ack, and reconciliation rule. Authorization and cancellation ordering use one per-attempt sequencer.
+- HIGH-02: grant scope is a digest of a complete typed immutable snapshot described in `GRANT-SCOPE-FIELDS.json`; canonical JSON encoding and digest domain are defined in `CANONICAL-ENCODING.md`.
+- HIGH-03: lifecycle, authorization, operation, execution, worker, containment, evidence and QA dimensions are separate; `STATE-TRANSITIONS.json` is authoritative and all prose defers to it.
+- MED-01: idempotency keys are tenant/principal scoped; conflicting content rejects; uniqueness is transactional.
+- MED-02: events have attempt-scoped IDs/sequences, hash links, durable ack semantics and explicit fork/gap/rollback limits.
+- MED-03: capability claims bind implementation/config/image/policy/platform and evidence scope/validity; config change invalidates qualification.
+- MED-04: quarantine release/disposal authority, evidence and permanent-retirement criteria are explicit.
+- LOW-01: first prototype is simulated only; native workload/VM qualification remains later.
+
+V2 is a design proposal. Static consistency does not close findings independently; a separate reviewer must assess these corrections.

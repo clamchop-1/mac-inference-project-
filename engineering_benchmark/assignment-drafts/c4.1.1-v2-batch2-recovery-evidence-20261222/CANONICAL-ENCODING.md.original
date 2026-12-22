@@ -1,0 +1,13 @@
+# Canonical grant encoding
+
+V2 proposes RFC 8785 JSON Canonicalization Scheme (JCS), UTF-8 bytes, then SHA-256 with domain separation. Normative candidate reference: RFC 8785, JSON Canonicalization Scheme. External reference text was not retrieved in this assignment; a later standards review must verify compatibility before implementation.
+
+Digest input is an object `{ "domain": "inspectaitrial.execution-grant-scope.v1", "scope": <fully materialized scope> }`. Compute `SHA-256(UTF8(JCS(object)))`. Store algorithm/domain version with digest. This is a design rule, not implemented code.
+
+Reject duplicate object keys before parsing into a map; reject invalid UTF-8, lone surrogates, unknown fields, non-finite numbers, floating-point values in scope, out-of-range integers, and missing required fields. All limits are nonnegative bounded integers in base-10 JSON number grammar. Times are UTC RFC3339 with exactly millisecond precision, `Z`; no local offsets. Null is allowed only where schema explicitly permits it and is distinct from missing. Defaults are materialized by a versioned admission schema before approval; no implicit defaults at verification. Strings are not Unicode-normalized: exact Unicode scalar sequence is bound. Path normalization is not silently performed; admission rejects noncanonical paths. Arrays preserve order unless a specific field declares set semantics; set fields are sorted by UTF-8 byte order before approval and then treated as ordered arrays.
+
+Objects use JCS key ordering/escaping/number serialization. Contract scope avoids floating point and limits integer sizes to interoperable safe integer bounds. If future values exceed JCS interoperable integer range, encode as canonical decimal strings in a new schema version. Digest algorithm is SHA-256. Any schema/digest change increments digest specification version and requires new grant.
+
+All security-sensitive scope values are covered directly by `GRANT-SCOPE-FIELDS.json`; no fields are assigned later or excluded in V1. Backend runtime attestation may add observed values but cannot weaken or replace approved values.
+
+Examples (illustrative canonical equality): two objects with the same fields and values but different source key order have the same JCS bytes/digest. Reordered `argv`, changed backend ID, worker image digest, omitted versus explicit `credential_scope_id: null`, changed limit, or changed input digest produce different scope bytes/digest. An explicit null is accepted only for that field and is not equivalent to omission. Unicode composed/decomposed text remains distinct and therefore yields distinct digest.

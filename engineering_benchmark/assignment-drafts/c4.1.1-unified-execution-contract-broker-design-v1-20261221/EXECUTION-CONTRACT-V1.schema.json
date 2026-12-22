@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inspectaitrial:c4.1.1:execution-contract:v1",
+  "title": "Declarative execution request design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "request_id", "attempt_id", "idempotency_key", "project_id", "agent", "parent", "backend_id", "bindings", "authorization", "limits", "required_capabilities"],
+  "properties": {
+    "contract_version": {"const": 1},
+    "request_id": {"type": "string", "format": "uuid"},
+    "attempt_id": {"type": "string", "format": "uuid"},
+    "idempotency_key": {"type": "string", "minLength": 16},
+    "project_id": {"type": "string", "minLength": 1},
+    "agent": {"type": "object", "required": ["id", "role"], "properties": {"id": {"type": "string"}, "role": {"type": "string"}}, "additionalProperties": false},
+    "parent": {"type": "object", "required": ["task_id", "session_id", "sequence"], "properties": {"task_id": {"type": "string"}, "session_id": {"type": "string"}, "sequence": {"type": "integer", "minimum": 0}}, "additionalProperties": false},
+    "backend_id": {"type": "string"},
+    "bindings": {"type": "object", "required": ["source_digest", "input_manifest_digest", "argv", "executable_digest", "environment_allowlist", "cwd", "writable_scopes", "worker_image_digest", "isolation_policy_digest"], "properties": {"source_digest": {"$ref": "#/$defs/digest"}, "input_manifest_digest": {"$ref": "#/$defs/digest"}, "argv": {"type": "array", "items": {"type": "string"}}, "executable_digest": {"$ref": "#/$defs/digest"}, "environment_allowlist": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}, "cwd": {"type": "string"}, "writable_scopes": {"type": "array", "items": {"type": "string"}}, "worker_image_digest": {"$ref": "#/$defs/digest"}, "isolation_policy_digest": {"$ref": "#/$defs/digest"}, "skill_versions": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "authorization": {"type": "object", "required": ["grant_id", "scope_digest", "expires_at", "single_use"], "properties": {"grant_id": {"type": "string"}, "scope_digest": {"$ref": "#/$defs/digest"}, "expires_at": {"type": "string", "format": "date-time"}, "single_use": {"const": true}}, "additionalProperties": false},
+    "limits": {"type": "object", "required": ["wall_seconds", "cpu_seconds", "memory_bytes", "process_count", "disk_bytes", "file_bytes", "output_bytes", "network_policy", "concurrency"], "properties": {"wall_seconds": {"type": "number", "exclusiveMinimum": 0}, "cpu_seconds": {"type": "number", "exclusiveMinimum": 0}, "memory_bytes": {"type": "integer", "minimum": 1}, "process_count": {"type": "integer", "minimum": 1}, "disk_bytes": {"type": "integer", "minimum": 1}, "file_bytes": {"type": "integer", "minimum": 1}, "output_bytes": {"type": "integer", "minimum": 1}, "network_policy": {"type": "string"}, "concurrency": {"type": "integer", "minimum": 1}, "execution_budget_id": {"type": "string"}, "inference_budget_id": {"type": "string"}}, "additionalProperties": false},
+    "required_capabilities": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

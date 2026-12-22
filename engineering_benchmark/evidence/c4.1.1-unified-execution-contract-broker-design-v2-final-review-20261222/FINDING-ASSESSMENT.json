@@ -1,0 +1,217 @@
+{
+  "review_id": "C4.1.1-V2-FINAL-ROLE-SEPARATED-REVIEW-20261222",
+  "frozen_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+  "reviewer_independence": "same agent/model in separated reviewer role; organizational and technical independence not established",
+  "overall_disposition": "DESIGN READY FOR SIMULATED PROTOTYPE",
+  "final_independent_acceptance": "PENDING",
+  "findings": [
+    {
+      "id": "UEC-HIGH-01",
+      "severity": "HIGH",
+      "original_defect": "Authorization consumption, preparation/dispatch side effects, cancellation and recovery ordering contradicted or left ambiguous.",
+      "corrected_artifacts": [
+        "EXTERNAL-OPERATION-PROTOCOL.md",
+        "STATE-TRANSITIONS.json",
+        "BROKER-STATE-MACHINE-V2.md",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "DESIGN-CONFORMANCE-SCENARIOS.json"
+      ],
+      "requirements": [
+        "Durable intent precedes each external side effect",
+        "Unknown is distinct from definite nonperformance/performance",
+        "No automatic replay of ambiguous dispatch",
+        "Serialized authorization/revocation/cancellation ordering"
+      ],
+      "scenarios": [
+        "SC-017",
+        "SC-018",
+        "SC-019",
+        "SC-020",
+        "SC-021",
+        "SC-022",
+        "SC-023"
+      ],
+      "observations": "The protocol and transition model provide explicit operation identities, durable intent, outcome/acknowledgement distinctions, and quarantine on ambiguity. Scenario mapping covers before-intent, unknown, definite nonperformance, ack loss, and races.",
+      "remaining_contradictions": [],
+      "implementation_verification": "Need simulator fault injection to demonstrate each boundary; local DB cannot atomically control an external operation.",
+      "proposed_design_disposition": "CORRECTION PROPOSED; technically coherent for simulated prototype."
+    },
+    {
+      "id": "UEC-HIGH-02",
+      "severity": "HIGH",
+      "original_defect": "Grant digest field coverage and canonical encoding/authentication semantics were incomplete.",
+      "corrected_artifacts": [
+        "GRANT-SCOPE-FIELDS.json",
+        "CANONICAL-ENCODING.md",
+        "EXECUTION-CONTRACT-V2.md",
+        "EXECUTION-CONTRACT-V2.schema.json"
+      ],
+      "requirements": [
+        "61 request paths bound",
+        "Grant authentication distinct from content digest",
+        "Strict encoding/mutation/default/unknown-field behavior",
+        "Backend, image, policy, arguments, inputs and limits bound"
+      ],
+      "scenarios": [
+        "SC-002",
+        "SC-005",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-036"
+      ],
+      "observations": "Scope inventory has 61 paths and declarative mutation/ambiguity cases. Digest does not confer issuer authority. RFC 8785 is proposed, not claimed as verified.",
+      "remaining_contradictions": [
+        "Normative RFC 8785 requirements have not been independently checked; no known-answer vectors exist."
+      ],
+      "implementation_verification": "P0 must verify RFC 8785 Sections 3–6 and Appendix B against authoritative text, specify parser constraints, and independently review known-answer vectors before accepting canonical behavior.",
+      "proposed_design_disposition": "CORRECTION PROPOSED; P0 canonicalization prerequisite remains."
+    },
+    {
+      "id": "UEC-HIGH-03",
+      "severity": "HIGH",
+      "original_defect": "Lifecycle, outcome, worker, containment, evidence and QA vocabularies were missing or conflated.",
+      "corrected_artifacts": [
+        "STATE-DIMENSIONS.json",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "BROKER-STATE-MACHINE-V2.md"
+      ],
+      "requirements": [
+        "Orthogonal durable facts",
+        "27 invariants",
+        "34 transitions",
+        "Unknown/terminal/quarantine distinctions",
+        "QA separated from execution/evidence"
+      ],
+      "scenarios": [
+        "All 38 scenarios; mapped inventory covers all 27 invariants and 34 transitions"
+      ],
+      "observations": "Declared scenario states use valid dimension values; referenced transition and invariant IDs resolve. The transition graph is structurally consistent.",
+      "remaining_contradictions": [
+        "No exhaustive reachability proof; some scenarios use composite latest-operation summaries rather than full per-operation expected records."
+      ],
+      "implementation_verification": "Prototype must assert complete operation/event records and reject prohibited combinations; an independent reviewer should assess reachable terminal paths.",
+      "proposed_design_disposition": "CORRECTION PROPOSED; no blocker to synthetic implementation."
+    },
+    {
+      "id": "UEC-MED-01",
+      "severity": "MEDIUM",
+      "original_defect": "Concurrent idempotency uniqueness and tenant scoping were incomplete.",
+      "corrected_artifacts": [
+        "EXECUTION-CONTRACT-V2.md",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json",
+        "DESIGN-CONFORMANCE-SCENARIOS.json"
+      ],
+      "requirements": [
+        "Tenant-scoped uniqueness",
+        "Authenticate before existing-result lookup",
+        "Opaque cross-project conflict",
+        "Consumed-grant history retained after payload retention"
+      ],
+      "scenarios": [
+        "SC-006",
+        "SC-007",
+        "SC-011",
+        "SC-012",
+        "SC-013",
+        "SC-015"
+      ],
+      "observations": "Design specifies scopes and denial behavior. Scenario set covers identical replay, changed content, cross-project lookup and retention tombstone.",
+      "remaining_contradictions": [],
+      "implementation_verification": "Concurrency uniqueness and non-disclosure need database-backed tests.",
+      "proposed_design_disposition": "CORRECTION PROPOSED; implementation verification pending."
+    },
+    {
+      "id": "UEC-MED-02",
+      "severity": "MEDIUM",
+      "original_defect": "Evidence/event chain clock, fork, partial publication and tamper limitations were underdefined.",
+      "corrected_artifacts": [
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "FAILURE-RECOVERY-MATRIX-V2.md"
+      ],
+      "requirements": [
+        "Separate occurrence, receipt, durable order and publication time",
+        "Handle duplicate/gap/fork/late events",
+        "Hash chain limits stated",
+        "Partial evidence cannot become complete or trigger replay"
+      ],
+      "scenarios": [
+        "SC-024",
+        "SC-025",
+        "SC-026",
+        "SC-028",
+        "SC-037"
+      ],
+      "observations": "Append-only sequence and hash-chain semantics, publication recovery, and privileged replacement limits are described.",
+      "remaining_contradictions": [
+        "No protected external checkpoint, key infrastructure, or real storage durability evidence."
+      ],
+      "implementation_verification": "Synthetic sequence/fork/recovery behavior is testable; real durability and anti-rollback require later qualification.",
+      "proposed_design_disposition": "CORRECTION PROPOSED; no production integrity claim."
+    },
+    {
+      "id": "UEC-MED-03",
+      "severity": "MEDIUM",
+      "original_defect": "Capability claims lacked stable qualification identity and lifecycle.",
+      "corrected_artifacts": [
+        "BACKEND-CAPABILITIES.schema.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "GRANT-SCOPE-FIELDS.json"
+      ],
+      "requirements": [
+        "Bind backend/config/image/policy/platform/evidence/scope",
+        "Separate result status from validity",
+        "Fail closed when applicability unknown",
+        "Simulated cannot qualify real"
+      ],
+      "scenarios": [
+        "SC-029",
+        "SC-030",
+        "SC-035"
+      ],
+      "observations": "Identity and lifecycle axes are explicit; invalidation does not block narrow containment actions.",
+      "remaining_contradictions": [],
+      "implementation_verification": "Qualification lifecycle and downgrade rejection need simulated tests; actual backend capability remains unqualified.",
+      "proposed_design_disposition": "CORRECTION PROPOSED."
+    },
+    {
+      "id": "UEC-MED-04",
+      "severity": "MEDIUM",
+      "original_defect": "Quarantine release/disposal authority and evidence criteria were insufficient.",
+      "corrected_artifacts": [
+        "STATE-TRANSITIONS.json",
+        "STATE-INVARIANTS.md",
+        "BROKER-STATE-MACHINE-V2.md",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "THREAT-MODEL-V2.md"
+      ],
+      "requirements": [
+        "Independent release authority",
+        "Separate reconciliation/containment/stop/disposal/resource/QA outcomes",
+        "Unknown worker remains tracked",
+        "Permanent retirement allowed"
+      ],
+      "scenarios": [
+        "SC-031",
+        "SC-032",
+        "SC-033",
+        "SC-034"
+      ],
+      "observations": "Agent cannot self-release; unknown worker and credential state retain quarantine/resource holds; disposal is not inferred from revoke request.",
+      "remaining_contradictions": [
+        "Remote credential-provider revocation is unsupported pending a qualified protocol."
+      ],
+      "implementation_verification": "Simulator can test authorization policy only, not external revocation or worker termination.",
+      "proposed_design_disposition": "CORRECTION PROPOSED."
+    }
+  ],
+  "nonblocking_review_notes": [
+    "Many scenarios have empty ordered_input_events where no ordered event is needed; implementation fixtures should encode an explicit no-event case rather than infer omission.",
+    "Some scenario oracles repeat a broad comparison phrase. Before implementation, translate each into field-level assertions from its expected-state fields; no new architecture is required.",
+    "Some scenarios summarize latest external operation rather than giving a complete expected map of all operation IDs; P3/P4 tests should assert each operation record."
+  ]
+}

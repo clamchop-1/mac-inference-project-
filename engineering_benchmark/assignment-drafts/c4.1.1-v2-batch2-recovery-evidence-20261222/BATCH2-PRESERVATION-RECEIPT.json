@@ -1,0 +1,87 @@
+{
+  "batch": "C4.1.1 V2 Batch 2",
+  "preserved": [
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/GRANT-SCOPE-FIELDS.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/GRANT-SCOPE-FIELDS.json.original",
+      "size": 3297,
+      "sha256": "e1313be4deed586d6262dd179b535050958364b8c8728413ba76bcbe0320c893",
+      "mtime_ns": 1797907619292015675
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANONICAL-ENCODING.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/CANONICAL-ENCODING.md.original",
+      "size": 2632,
+      "sha256": "d70877fd1e859f2eb7ca983572bc53382a7726a7d37031942aa341c18ef451a7",
+      "mtime_ns": 1797907619329932779
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size": 4339,
+      "sha256": "2fa47dffc54d119d9e73f4abdc5b0733d78ff136f528937abb515d63d4fa52f0",
+      "mtime_ns": 1797907723239881112
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "size": 1658,
+      "sha256": "939fdba36e2fc29505aa897562ae9c6153c107ef70d57597b7e8cbcef657eb98",
+      "mtime_ns": 1797907723220824769
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size": 1479,
+      "sha256": "ca6c9f35e8f000f434c2729fdb3dca83e3c348ef023c21bbeb8b4594e37cd065",
+      "mtime_ns": 1797907678027423010
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/README.md.original",
+      "size": 2115,
+      "sha256": "dd67738a81315395d0e6a65ae84dea8f46bd995029a3c4b4399bf18f9415620f",
+      "mtime_ns": 1797908631539881407
+    }
+  ],
+  "status": "ORIGINALS_PRESERVED_AND_BATCH2_CORRECTIONS_RECORDED",
+  "current_corrected_artifacts": {
+    "GRANT-SCOPE-FIELDS.json": {
+      "size": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b"
+    },
+    "CANONICAL-ENCODING.md": {
+      "size": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078"
+    },
+    "EXECUTION-CONTRACT-V2.schema.json": {
+      "size": 9104,
+      "sha256": "0c1d1f34706121c9114f427d1d8dfd2e9e286a80a24a3b8dcc77bfd3c6f890e7"
+    },
+    "EXECUTION-CONTRACT-V2.md": {
+      "size": 4415,
+      "sha256": "1ca743eb55fd377edc5ec97d55e9e7b9b3c1326eecd58fd47c8fbe70f3d8a45f"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "size": 2494,
+      "sha256": "8a677eee02d87d7b015c53cf0e2acfb780d53a5ce5510c4b8e8b7215ec02624a"
+    },
+    "README.md": {
+      "size": 3016,
+      "sha256": "be15f4917f04dc50922bada907121f4fb594940e5532b204b73184c2888bbed7"
+    }
+  },
+  "proposed_new_artifact": "None; existing canonical encoding and contract documents carry the binding specification.",
+  "static_validation": {
+    "all_json_parses": true,
+    "schema_to_scope_paths": "all request paths represented; 61 unique inventory paths",
+    "exact_capability_cross_array_rule": "documented semantic validation",
+    "preserved_originals_verified": true,
+    "independent_acceptance": false
+  },
+  "limitations": [
+    "RFC 8785 normative text not locally verified",
+    "cross-implementation digest vectors pending implementation conformance stage",
+    "Batch 3 must reconcile capability qualification identity schema and multidimensional transition/operation records"
+  ]
+}

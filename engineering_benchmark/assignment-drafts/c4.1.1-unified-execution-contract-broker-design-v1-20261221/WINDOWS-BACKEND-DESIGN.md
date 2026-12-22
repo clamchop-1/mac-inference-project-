@@ -1,0 +1,7 @@
+# Windows backend design
+
+Windows Broker remains the Windows execution authority. The Mac control plane sends a contract request over an authenticated, explicitly scoped API; it does not get a remote shell or Windows host credentials. Windows Broker independently validates project/agent grant, exact executable/argv, worker/image identity, limits and policy. A backend adapter maps the contract to Windows process identity, ACLs, job objects and/or Hyper-V only where evidence establishes the semantics. Job objects or process trees alone are not assumed to contain hostile descendants; VM isolation is a candidate stronger boundary.
+
+Windows-specific inputs include signed executable identity, canonical volume/file identity, ACL and reparse-point handling, user/token SID, job/VM handle, CPU/memory/process/disk controls, network policy, and durable broker state. Evidence uses the same logical schema but records native status codes and platform observations. Cancellation and restart recovery are backend-specific.
+
+The current Windows implementation cannot be inspected from this Mac workspace. No current production capability is inferred from historical mirrors or notes. Before adapter design, request the Windows-side inventory in OPEN-DECISIONS.md. Mac inference, orchestration, memory and Mac worker scheduling remain operable when Windows is powered off; Windows-target jobs report unavailable/queue by explicit policy.

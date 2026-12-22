@@ -1,0 +1,23 @@
+# Execution contract V2 — grant binding correction
+
+This is a nonproduction declarative design. `EXECUTION-CONTRACT-V2.schema.json` defines syntax and types; `GRANT-SCOPE-FIELDS.json` defines exact request-to-scope coverage; `CANONICAL-ENCODING.md` defines the proposed digest construction. The V1 review remains authoritative for findings. Batch 1 operation ordering remains in `EXTERNAL-OPERATION-PROTOCOL.md` and is not changed here.
+
+## Distinct identities and authority
+
+Request content identity is the digest of the validated immutable scope projection. Authorization scope identity is that same digest under its versioned domain. Grant identity names a grant record. Issuer identity is authenticated separately. Grant integrity and applicability are verified by the trusted execution authority, not inferred from SHA-256. Attempt identity is directly bound to the scope. Each external operation has its own attempt-scoped unique operation identity and durable intent. Backend identity/configuration and worker image/policy are scope-bound; worker ID may be assigned later only under the pinned backend and constraints.
+
+The initial simulated prototype may verify grants from a trusted local authorization repository with exclusive write authority held by the execution authority. It must validate issuer registration, project/principal/agent applicability, scope digest, expiry, revocation epoch and single-use status within the serialized consumption transaction. A digest alone is never a grant. Models cannot create or mutate trusted grants. Local repository trust does not imply secure remote authorization; cross-computer grants require separately designed and reviewed authenticated issuer envelopes, key lifecycle, transport and replay protections.
+
+## Binding and execution
+
+Every schema request field is mapped in `GRANT-SCOPE-FIELDS.json`. Exact argument ordering, interpreter, source and input manifest, backend/configuration, worker image, isolation policy, capabilities and qualification binding, output constraints, environment allowlist, writable scope, network/credential scope, limits, budgets, task, policy and skill versions are bound. Capability qualification records must contain exactly one unique record for each required capability and no extras. Each must refer to the exact backend/configuration/image/policy/platform qualification; a proposed or changed qualification cannot silently satisfy a grant. This cross-array equality is a semantic validation rule in addition to JSON Schema structural validation.
+
+Strict validation precedes default materialization (there are no implicit defaults in this version), projection construction, canonicalization, domain separation and digest calculation. The authority authenticates the grant envelope binding that digest to its issuer, expiry, revocation state and single-use rule. Admission recomputes the digest from retained immutable request bytes and consumes the grant transactionally as Batch 1 specifies. External operations must continue to satisfy those same immutable constraints. The exact retained admitted request is used for dispatch; later prompts, mutable registry labels or reconstructed values cannot replace it.
+
+Mutation of any bound field invalidates grant applicability and requires a new grant. This includes command/argument, interpreter, source/input, paths, environment, backend/configuration, worker image, policy, capability qualification, resource, network, credential scope, task/skill identity and limits. Expiry mutation invalidates envelope authentication. A late worker ID or operation ID adds no authority. If late worker assignment cannot prove all pinned constraints, do not prepare; record failure or quarantine as required by Batch 1.
+
+Raw credential secrets are never placed in scope, manifests or ordinary evidence. Only credential references and permitted scopes are bound. Inference and execution budgets remain distinct. No model or agent calls a backend directly.
+
+## Compatibility boundary
+
+The canonical encoding is proposed as RFC 8785 JCS under the restricted value domain in `CANONICAL-ENCODING.md`. Normative standards verification and digest test vectors remain pending. The schema changes here add structured capability qualification bindings and output destination constraints; external operation record schemas and the full multidimensional state reconciliation remain Batch 3 work.

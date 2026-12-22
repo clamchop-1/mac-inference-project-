@@ -1,0 +1,29 @@
+{
+  "batch": "C4.1.1 V2 Batch 5",
+  "status": "ORIGINALS_PRESERVED",
+  "preserved": [
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/README.md.original",
+      "size": 4187,
+      "sha256": "1ca010ad0c20d3536d244577240bbe58beb339edcfe8d5f55b6d91c624ee0af9",
+      "mtime_ns": 1797910927341057031
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size": 4611,
+      "sha256": "e4fbd4ed6cee3c12039bd212046e38a6ca627cd3a47d706624a16a64966cc83c",
+      "mtime_ns": 1797910814968518367
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/CHANGES-FROM-V1.md.original",
+      "size": 1544,
+      "sha256": "2b3115a618b39e7f5ac5f4663cddc10f1bba73e99aa9f7b262f9bccc011b80bb",
+      "mtime_ns": 1797907619252568185
+    }
+  ],
+  "new_artifacts": [],
+  "limitations": []
+}

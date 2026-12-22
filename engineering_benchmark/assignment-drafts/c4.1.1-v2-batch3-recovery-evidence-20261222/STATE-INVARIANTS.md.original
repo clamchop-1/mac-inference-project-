@@ -1,0 +1,16 @@
+# State dimensions and invariants
+
+`STATE-DIMENSIONS.json` is normative vocabulary. Lifecycle and facts are independent dimensions, never one Boolean success.
+
+- **Lifecycle:** request/attempt progression, including quarantine and disposal.
+- **Authorization:** grant disposition; consumption is irreversible. `CONSUMED_NOT_DISPATCHED` and `CONSUMED_DISPATCH_UNKNOWN` refine consumed records, not reusable states.
+- **External operation:** intent, ack, definite failure, unknown, reconciled performed/not performed.
+- **Execution:** not started/running and terminal fact; unknown is explicit.
+- **Worker:** backend lifecycle, including unknown and quarantined.
+- **Containment:** scoped verified, violation, unknown or unsupported. Scope and evidence required for verified.
+- **Evidence:** absent, partial, complete, sealed, invalid. Seal is storage protocol completion, not correctness.
+- **QA:** separate independent disposition.
+
+Prohibited: success with absent evidence; timeout implying stop; sealed implying acceptance; unknown containment with reusable worker; consumed grant becoming valid; disposed worker reused; unknown operation retried without qualified exact-key protocol; accepted QA without sealed evidence and independent reconciliation. An unknown fact drives lifecycle QUARANTINED and worker QUARANTINED/UNKNOWN until authorized reconciliation.
+
+Every backend event has backend epoch, operation ID, event ID and sequence. A duplicate ID/same digest is idempotent; conflicting duplicate is quarantined. Sequence gap marks evidence partial/incomplete. Late lower-sequence events append as observations; they do not rewrite prior state. State-transition evaluator consumes `STATE-TRANSITIONS.json`; documentation may clarify rationale but may not invent transitions.

@@ -1,0 +1,100 @@
+{
+  "source_review": "C4.1.1-UNIFIED-EXECUTION-DESIGN-IR-V1-20261221",
+  "statuses": [
+    {
+      "id": "UEC-HIGH-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXTERNAL-OPERATION-PROTOCOL.md",
+        "STATE-TRANSITIONS.json",
+        "STATE-DIMENSIONS.json"
+      ],
+      "static": "intent precedes each side-effect operation; three-way result and race ordering specified; independent review still required"
+    },
+    {
+      "id": "UEC-HIGH-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "GRANT-SCOPE-FIELDS.json",
+        "CANONICAL-ENCODING.md",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EXECUTION-CONTRACT-V2.md"
+      ],
+      "static": "Request schema field coverage mapped; grant envelope separated from scope projection; strict encoding and mutation rules specified. RFC 8785 normative verification and implementation vectors pending; independent review required; not independently closed."
+    },
+    {
+      "id": "UEC-HIGH-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "STATE-DIMENSIONS.json",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "BROKER-STATE-MACHINE-V2.md"
+      ],
+      "static": "Static JSON/reference checks: 31 unique transition IDs, all 25 invariant IDs referenced, transition references resolve, request schema paths remain mapped. Design-level terminal paths documented; no exhaustive formal reachability proof; independent review required."
+    },
+    {
+      "id": "UEC-MED-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXECUTION-CONTRACT-V2.md",
+        "BROKER-STATE-MACHINE-V2.md"
+      ]
+    },
+    {
+      "id": "UEC-MED-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EVIDENCE-AND-RECOVERY-V2.md"
+      ]
+    },
+    {
+      "id": "UEC-MED-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "BACKEND-CAPABILITIES.schema.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "GRANT-SCOPE-FIELDS.json"
+      ],
+      "static": "Capability status and identity schema proposed and aligned by named digests; qualification lifecycle remains for later review."
+    },
+    {
+      "id": "UEC-MED-04",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "STATE-TRANSITIONS.json",
+        "EVIDENCE-AND-RECOVERY-V2.md"
+      ]
+    },
+    {
+      "id": "UEC-LOW-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "QUALIFICATION-ROADMAP-V2.md",
+        "SIMULATED-PROTOTYPE-SPECIFICATION.md"
+      ]
+    }
+  ],
+  "batch2_checkpoint": {
+    "identity_consistency": "static checks pending final readback",
+    "independent_acceptance": false,
+    "unresolved": [
+      "RFC 8785 normative text not locally verified",
+      "capability qualification schema must reconcile with backend capability schema",
+      "full state dimensions and external operation records deferred to Batch 3"
+    ]
+  },
+  "batch3_checkpoint": {
+    "static_consistency": "verified for declared syntax and references only",
+    "request_scope_paths": 61,
+    "transition_ids": 31,
+    "invariants": 25,
+    "independent_acceptance": false,
+    "unresolved": [
+      "formal exhaustive reachability",
+      "RFC normative verification and implementation vectors",
+      "Batch 4 MEDIUM findings"
+    ]
+  }
+}

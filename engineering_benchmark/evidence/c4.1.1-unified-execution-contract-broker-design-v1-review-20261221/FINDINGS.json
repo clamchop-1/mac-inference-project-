@@ -1,0 +1,19 @@
+{
+  "review_id":"C4.1.1-UNIFIED-EXECUTION-DESIGN-IR-V1-20261221",
+  "disposition":"CORRECTIONS REQUIRED",
+  "package_manifest_sha256":"0e8d74828e544f46ad962bc589c28f9bacdf19e2cde7651a80fe3522b8ea119d",
+  "findings":[
+    {"id":"UEC-HIGH-01","severity":"HIGH","blocking":true,"title":"Authorization consumption and dispatch ordering is contradictory","refs":["BROKER-STATE-MACHINE.md","STATE-TRANSITIONS.json","EXECUTION-CONTRACT-V1.md"],"required":"Define prepare and dispatch intent/ack/unknown states, side-effect boundaries, linearization points, and cancellation/revocation races; no replay after ambiguity."},
+    {"id":"UEC-HIGH-02","severity":"HIGH","blocking":true,"title":"Authorization scope digest does not have a normative binding definition","refs":["EXECUTION-CONTRACT-V1.schema.json","EXECUTION-CONTRACT-V1.md"],"required":"Specify canonical digest coverage, grant issuer/principal, revocation/version semantics, backend and limits pinning, environment/runtime/task bindings, strict validation."},
+    {"id":"UEC-HIGH-03","severity":"HIGH","blocking":true,"title":"Lifecycle state, terminal outcome, evidence and QA vocabularies conflict or are absent from machine schema","refs":["BROKER-STATE-MACHINE.md","STATE-TRANSITIONS.json","EXECUTION-CONTRACT-V1.md"],"required":"Define orthogonal lifecycle/outcome/evidence/authorization/containment/QA dimensions and one canonical transition graph including unknown, incomplete and disposal states."},
+    {"id":"UEC-MED-01","severity":"MEDIUM","blocking":false,"title":"Concurrent idempotency uniqueness and tenant scoping incomplete"},
+    {"id":"UEC-MED-02","severity":"MEDIUM","blocking":false,"title":"Evidence chain sealing and fork/clock/key semantics incomplete"},
+    {"id":"UEC-MED-03","severity":"MEDIUM","blocking":false,"title":"Capability schema needs fixed registry and qualification identity semantics"},
+    {"id":"UEC-MED-04","severity":"MEDIUM","blocking":false,"title":"Quarantine resolution/disposal authority and criteria incomplete"},
+    {"id":"UEC-LOW-01","severity":"LOW","blocking":false,"title":"Roadmap native workload gate should follow a wholly simulated first prototype"}
+  ],
+  "runtime_evidence_required_for_design_review":false,
+  "prototype_authorized":false,
+  "stage_b":"HOLD_NOT_EXECUTED",
+  "candidate_learning":"CANDIDATE"
+}

@@ -1,0 +1,19 @@
+# Broker state model V2
+
+Normative states and transitions are defined only in `STATE-DIMENSIONS.json` and `STATE-TRANSITIONS.json`. This prose describes ordering and recovery and adds no transitions.
+
+## Admission transaction
+
+Strict request validation and read-only capability discovery precede admission. The broker reserves logical budget and starts a serializable transaction that locks the grant/revocation record. It verifies exact issuer, principal, project, canonical scope digest, expiry and revocation epoch; verifies grant is unconsumed; inserts tenant-scoped idempotency tuple and attempt; atomically marks grant consumed and appends `ADMITTED`; then commits. Commit is the consumption linearization point. No external worker allocation or preparation occurs before that commit. A consumed grant never becomes available again.
+
+## External side effects
+
+Allocation, preparation, dispatch, termination and disposal each require a durable intent event committed before the backend call. Each intent binds attempt, unique operation ID, backend epoch, configuration, payload digest and qualified idempotency key. Acknowledgement must echo those identities. Outcome is definitely not performed, definitely performed, or unknown. Lost ack triggers query by exact operation identity. Unknown is never absent and never success. Retry only if exact-key idempotency and query are VERIFIED for that backend identity; otherwise quarantine.
+
+Preparation acknowledgement loss: attempt remains preparing/unknown until backend query confirms a worker handle and identity. No second allocation/prepare is issued while uncertain. Dispatch acknowledgement loss: no second dispatch. A confirmed performed operation attaches the known execution; confirmed not-performed may permit a new intent after current authority and cancellation check; unknown yields consumed-dispatch-unknown, execution unknown, quarantine.
+
+## Serialization and recovery
+
+One transactional per-attempt sequence orders cancellation, timeout, dispatch intent and observations. Cancel before dispatch-intent commit forbids dispatch. Cancel after intent requests termination and cannot retract the operation. Revocation first rejects consume; consume first burns the grant and later revocation requests cancellation. Completion facts arriving late are appended and reconciled; they do not erase cancellation or roll back higher sequence. Duplicate same ID/digest is a no-op; conflicting duplicate, gap, or contradictory terminal observation quarantines.
+
+Broker restart reads committed events and unresolved operation intents, then queries exact backend IDs. It does not replay ambiguous operations. SQLite/local state cannot atomically launch or stop a backend. Missing handles, unknown termination, invalid evidence or unavailable backend means quarantine and no reuse. Release requires an authorized operator and independent reconciler; an agent’s own explanation is insufficient. Permanent retirement applies when identity/evidence cannot be reconciled or a boundary violation is observed. No deterministic host/hypervisor termination guarantee is claimed.

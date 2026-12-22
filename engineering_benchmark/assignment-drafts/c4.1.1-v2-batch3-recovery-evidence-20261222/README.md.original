@@ -1,0 +1,27 @@
+# Unified Execution Contract and Broker Lifecycle Design V2
+
+Status: nonproduction design successor. No implementation, workload, VM operation or qualification is authorized. V1 and its review remain unchanged.
+
+## Normative artifact roles
+
+`STATE-TRANSITIONS.json` is the sole transition authority. `STATE-DIMENSIONS.json` defines state dimensions. `GRANT-SCOPE-FIELDS.json` defines request-to-scope coverage. `CANONICAL-ENCODING.md` defines the proposed canonical digest construction. `EXTERNAL-OPERATION-PROTOCOL.md` defines durable intent, tri-state outcomes and reconciliation. Supporting prose must not add transitions or weaken binding rules.
+
+## Progress checkpoint — Batch 2
+
+Verified Batch 1 identities and recovery receipt before work. Preserved the original bytes of all six existing Batch 2 targets in `assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/`; the initial README bytes are retained there. The preservation receipt records original and current artifact hashes.
+
+Batch 2 corrections: complete schema field coverage inventory; proposed restricted JCS/RFC 8785 encoding with explicit domain separation; distinction between scope digest and authenticated grant envelope; strict parsing/default/mutation rules; capability qualification and output destination fields added to the request schema; contract prose reconciled. No executable digest vectors were fabricated. RFC text remains unverified locally and independent review is required. HIGH-02 remains CORRECTION PROPOSED, not independently closed.
+
+Current artifact hashes:
+
+- `GRANT-SCOPE-FIELDS.json`: `80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b`
+- `CANONICAL-ENCODING.md`: `ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078`
+- `EXECUTION-CONTRACT-V2.schema.json`: `0c1d1f34706121c9114f427d1d8dfd2e9e286a80a24a3b8dcc77bfd3c6f890e7`
+- `EXECUTION-CONTRACT-V2.md`: `1ca743eb55fd377edc5ec97d55e9e7b9b3c1326eecd58fd47c8fbe70f3d8a45f`
+- `REVIEW-FINDING-CLOSURE.json`: `8a677eee02d87d7b015c53cf0e2acfb780d53a5ce5510c4b8e8b7215ec02624a`
+
+Pending final readback and hashes for README and contract prose; schema-to-inventory coverage validation; preservation receipt verification. Batch 3 remains: multidimensional state and transition reconciliation, external-operation record definitions, and capability qualification model alignment. Full conformance scenarios, MEDIUM findings, manifest freeze and checkpoint inventory remain later work.
+
+Open limitations: RFC 8785 normative verification and cross-implementation vectors; capability qualification semantics must align with the backend capability schema; full state and external-operation schema reconciliation is deferred to Batch 3. No finding is independently closed.
+
+Preserved dispositions: Stage A fixed AD01–AD10 only accepted and authorization consumed; Stage B HOLD / NOT EXECUTED and authorization UNISSUED / UNCONSUMED; Phase 4D.1B and Track B NOT ACCEPTED; Phase 4D.2 and live benchmark inference HELD; candidate skills CANDIDATE.

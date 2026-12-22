@@ -1,0 +1,16 @@
+{
+  "recovery_id":"C4.1.1-V2-BATCH1-RECOVERY-20261222",
+  "authorization":"user assignment C4.1.1 V2 Authorized Recovery and Bounded Design Correction Batch 1",
+  "intended_v2_directory":"/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221",
+  "misplaced_original":{"path":"/Users/clamchop/Workspaces/AgentEval/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md","type":"regular","size_bytes":1680,"mtime_ns":1797907723294390911,"sha256":"418bde9c0df6bb65536f3a2ae9279ca9371e067508f058e8c2ff82ca13f909ae","retained":true},
+  "recovered_copy":{"path":"/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md","type":"regular","size_bytes":1680,"sha256":"418bde9c0df6bb65536f3a2ae9279ca9371e067508f058e8c2ff82ca13f909ae","source_rechecked_unchanged":true,"exclusive_create":true},
+  "preserved_original_drafts":[
+    {"name":"EXTERNAL-OPERATION-PROTOCOL.md","path":"/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/EXTERNAL-OPERATION-PROTOCOL.md","size_bytes":3831,"sha256":"205cef95256d7d51e78feb03d3ce76df9395e0ad5a44b6fbd7a70e5abeede312","verified_copy":true},
+    {"name":"BROKER-STATE-MACHINE-V2.md","path":"/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md","size_bytes":1680,"sha256":"418bde9c0df6bb65536f3a2ae9279ca9371e067508f058e8c2ff82ca13f909ae","verified_copy":true},
+    {"name":"STATE-TRANSITIONS.json","path":"/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/STATE-TRANSITIONS.json","size_bytes":6936,"sha256":"f65ff1516c2a0f57e46db0d5c603fa532fc2cbb0660d0102d206726c5e719ba4","verified_copy":true}
+  ],
+  "completed_operations":["source path lstat and parent symlink checks","destination absence and authorized containment verified","exclusive byte-for-byte recovery copy","source and destination hash/size recheck","three original drafts preserved before corrections","three bounded design replacements read back and hashed"],
+  "verification":{"source_destination_hash_match":true,"source_unchanged":true,"preserved_drafts_match_pre_edit_identities":true,"written_documents_regular_and_readable":true,"state_transitions_json_parses":true},
+  "remaining_unexpected_paths":["misplaced original remains at its original path by instruction"],
+  "limitations":["no V2 content manifest exists yet","no V1 HIGH finding is independently closed","full V2 cross-artifact validation remains pending","misplaced original cleanup is not authorized"]
+}

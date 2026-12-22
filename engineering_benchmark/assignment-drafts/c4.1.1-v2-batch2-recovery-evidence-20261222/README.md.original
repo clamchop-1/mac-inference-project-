@@ -1,0 +1,19 @@
+# Unified Execution Contract and Broker Lifecycle Design V2
+
+Status: nonproduction design successor. No broker implementation, workload, VM or qualification action is authorized. V1 and its review remain unchanged.
+
+## Authority
+
+`STATE-TRANSITIONS.json` is the sole normative transition table; `STATE-DIMENSIONS.json` defines status dimensions; `GRANT-SCOPE-FIELDS.json` is the grant-field coverage authority. `EXTERNAL-OPERATION-PROTOCOL.md` defines intent/ack/tri-state/reconciliation semantics. Prose must not add transitions.
+
+## Progress checkpoint — Batch 1
+
+Completed: verified V1/review manifests and authoritative findings; recovered misplaced `BROKER-STATE-MACHINE-V2.md` by exclusive byte copy and preserved original; preserved the three pre-edit drafts under `assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/`; revised external operation protocol, broker state prose and canonical transitions. Recovery receipt is in that evidence directory.
+
+Current corrected identities: `EXTERNAL-OPERATION-PROTOCOL.md` SHA-256 `7d01f8b07499459c02c12e9bbdd78cdff2281b7712ec9e985e66d8879a3b1851`; `BROKER-STATE-MACHINE-V2.md` `7f0c2cb9cb2e5072fb6604514368ad88e739e74ec23ee455a717b37431312adb`; `STATE-TRANSITIONS.json` `1c924863d5b4b1bfcfe49244bf159b288da615a89599b7b492f544824333569a`.
+
+Pending: reconcile transition names with dimensions/invariants; full static cross-artifact checks; complete remaining V2 artifacts and conformance scenarios; final design manifest; complete checkpoint inventory.
+
+Open dependencies: current schema does not include allocation/prepare/dispatch intent operation fields; state dimensions do not include all new transition lifecycle names; `REVIEW-FINDING-CLOSURE.json` still describes HIGH findings as correction proposed. These are recorded for later batches; no finding is independently closed.
+
+Preserved project status: Stage A fixed AD01–AD10 only accepted, authorization consumed. Stage B HOLD / NOT EXECUTED; authorization UNISSUED / UNCONSUMED. Phase 4D.1B and Track B NOT ACCEPTED; Phase 4D.2 and live benchmark inference HELD; candidate skills CANDIDATE.

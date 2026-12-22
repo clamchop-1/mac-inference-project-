@@ -1,0 +1,140 @@
+{
+  "batch": "C4.1.1 V2 Batch 4",
+  "status": "BATCH4_COMPLETE_STATIC_DESIGN_CORRECTIONS_PROPOSED",
+  "preserved": [
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "size": 4415,
+      "sha256": "1ca743eb55fd377edc5ec97d55e9e7b9b3c1326eecd58fd47c8fbe70f3d8a45f",
+      "mtime_ns": 1797909175426152547
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size": 14112,
+      "sha256": "0a9813bebb727444d0a78ae3f1765dbb3ca9f125e63ffccf76d829b122076618",
+      "mtime_ns": 1797910100966608223
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BACKEND-CAPABILITIES.schema.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BACKEND-CAPABILITIES.schema.json.original",
+      "size": 5646,
+      "sha256": "3b89261023c614e9728bd4fe493bdc8ed310daab9c80397a519c90caab7975aa",
+      "mtime_ns": 1797909834161367408
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-DIMENSIONS.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "size": 10080,
+      "sha256": "a22c5f8d83b5a24bb2b4b7fd4c381151f8a5a6b5ab2a4741a6cebaa496e54984",
+      "mtime_ns": 1797909918028277692
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-INVARIANTS.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "size": 5891,
+      "sha256": "b9f174f32adfe4212bdd8090051830b8cd62c132c50be0ce754c952253482c04",
+      "mtime_ns": 1797909859327110534
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-TRANSITIONS.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "size": 32506,
+      "sha256": "346ae4537e1a48cc04080de442a3db2fd2991032fe16ffc0538ef74de0f1b821",
+      "mtime_ns": 1797909918029585408
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "size": 4812,
+      "sha256": "46b7b6c13ddf9aabd8c3b173608fe6b4877b79e0d8c03cf9e44a8f601e4b7c0c",
+      "mtime_ns": 1797909699029368939
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size": 3395,
+      "sha256": "af2c488728a29f3d788afba2c24bb639b038d362d36fd7ddc546901d327758ed",
+      "mtime_ns": 1797909982882867757
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/README.md.original",
+      "size": 4025,
+      "sha256": "15b6c927dc9ecd7f71e0ef572e3e0428e027c45f34a0ad44c8069781a760edca",
+      "mtime_ns": 1797910107443349334
+    }
+  ],
+  "new_artifacts": [],
+  "checks": {
+    "preserved_originals_match": true,
+    "json_parse": true,
+    "transition_ids": 34,
+    "transition_ids_unique": true,
+    "invariant_rows": 27,
+    "transition_invariant_references_resolve": true,
+    "event_transition_enum_matches": true,
+    "request_scope_paths": 61,
+    "failure_matrix_scenarios": 26,
+    "independent_acceptance": false,
+    "runtime_qualification": false,
+    "exhaustive_reachability": false
+  },
+  "preservation_verified": true,
+  "current_artifacts": {
+    "EXECUTION-CONTRACT-V2.md": {
+      "size": 4930,
+      "sha256": "42856c60220c6461bb0061b0d7d886326e661aeac274facb55900f882f16fde1"
+    },
+    "EXECUTION-CONTRACT-V2.schema.json": {
+      "size": 17972,
+      "sha256": "2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065"
+    },
+    "BACKEND-CAPABILITIES.schema.json": {
+      "size": 7678,
+      "sha256": "baa3d5459804c2157d7c735b53953ceddca8d1e19bfd3acc3f4b1e9d9ec70416"
+    },
+    "STATE-DIMENSIONS.json": {
+      "size": 10607,
+      "sha256": "a52737e0a3fa8676370581476aa0fdd9e5e889a85aff03dcc8767afe120f754c"
+    },
+    "STATE-INVARIANTS.md": {
+      "size": 6615,
+      "sha256": "332e550ed61202a12e0dd78572b3d0ac1bf8aa7646591d178c582aec7c3f247b"
+    },
+    "STATE-TRANSITIONS.json": {
+      "size": 35834,
+      "sha256": "44438fb75f8b4d5858dbd9d3002bbbf9c4377ca8ceffb7ff5adb3079c4e721c6"
+    },
+    "BROKER-STATE-MACHINE-V2.md": {
+      "size": 8395,
+      "sha256": "1e834d981fb01b97d188d04086ecc9ca356eda011a40f9d97d834ef1e3a74aaa"
+    },
+    "EVIDENCE-AND-RECOVERY-V2.md": {
+      "size": 10598,
+      "sha256": "1ab0065327749054c6afdefade0b4e80ec114f06cd448e16f08cb9017da3ea61"
+    },
+    "FAILURE-RECOVERY-MATRIX-V2.md": {
+      "size": 9058,
+      "sha256": "0bfe465174aa7fd016915f9586f693feea2d7ce349adbf8c1e001f3d3738caea"
+    },
+    "THREAT-MODEL-V2.md": {
+      "size": 9316,
+      "sha256": "155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "size": 4611,
+      "sha256": "e4fbd4ed6cee3c12039bd212046e38a6ca627cd3a47d706624a16a64966cc83c"
+    },
+    "README.md": {
+      "size": 4187,
+      "sha256": "1ca010ad0c20d3536d244577240bbe58beb339edcfe8d5f55b6d91c624ee0af9"
+    }
+  },
+  "unchanged_dependencies": {
+    "EXTERNAL-OPERATION-PROTOCOL.md": "7d01f8b07499459c02c12e9bbdd78cdff2281b7712ec9e985e66d8879a3b1851",
+    "GRANT-SCOPE-FIELDS.json": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+    "CANONICAL-ENCODING.md": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078"
+  }
+}

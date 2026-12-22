@@ -1,0 +1,162 @@
+{
+  "repository": "clamchop-1/mac-inference-project-",
+  "branch": "main",
+  "current_remote_head": "566ba419e80a89f8d0c6e6d71922a2f54f93397c",
+  "expected_parent_commit": "566ba419e80a89f8d0c6e6d71922a2f54f93397c",
+  "proposed_commit_message": "Add unified execution broker design and independent review",
+  "scope_note": "Only the 19 design package files and seven review evidence files listed here.",
+  "sensitive_review": "No credentials intentionally included; package and review contain design material only.",
+  "outside_scope": "all other project and home files, frozen engineering artifacts, VM images, runtime logs, credentials, backup data.",
+  "files": [
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/ARCHITECTURE.md",
+      "size_bytes": 3035,
+      "sha256": "a0a5af389499ac2d9ca311f2c71d8e7b54388f02859b1dc89557485f0c4f6509",
+      "git_blob_sha1": "69ddd5153ccb093da23e1cf8d493f02f638a0a8c"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BACKEND-CAPABILITIES.schema.json",
+      "size_bytes": 1059,
+      "sha256": "a33f246d7f217a92c42f75a5e5de82a88ecd9f9cf11481ff36191ef1f6c0e908",
+      "git_blob_sha1": "248b39365ac90a6ce32170755a1019edbb2cca31"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BROKER-STATE-MACHINE.md",
+      "size_bytes": 2890,
+      "sha256": "848d4e0b116dc283d2bd48f64e54bc81de7f93035f88f1ff5d6d807f33e00c45",
+      "git_blob_sha1": "5a423822fbb95d4951251a3b377a1d88cea3b694"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/CANDIDATE-LESSONS.md",
+      "size_bytes": 1486,
+      "sha256": "5e78d606b05a9b35efec693d191c7ae0b531267694e1c2ce5431234ffd7d8136",
+      "git_blob_sha1": "8d63f06475526e3e93ea4558a47f08973d27021f"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/COMPONENT-REUSE-AUDIT.md",
+      "size_bytes": 2435,
+      "sha256": "7b3e1c78ca26d42db06535625e2192505f4527ce8a6a69ee644d57adbfc3ac0b",
+      "git_blob_sha1": "be66abe71ba68d640221ed9dedb6964480d5a2ac"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/DESIGN-MANIFEST.sha256",
+      "size_bytes": 1605,
+      "sha256": "0e8d74828e544f46ad962bc589c28f9bacdf19e2cde7651a80fe3522b8ea119d",
+      "git_blob_sha1": "7e5d61a0f8ad58f741929d61781795080a074b11"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EVIDENCE-AND-RECOVERY.md",
+      "size_bytes": 1696,
+      "sha256": "42717fa4cdc3b8938a549e949879cb41a0bed5544452eca860e0bf65b253a89c",
+      "git_blob_sha1": "025a042dd2b66fd708db5bae0bd6b2153acb7949"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.md",
+      "size_bytes": 2728,
+      "sha256": "50347290a58409b675bf86c43a9d95ee031088b2964e09dfdba15e117522ee13",
+      "git_blob_sha1": "69e753f516f447fa59c6251bd9b4c524e423982e"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.schema.json",
+      "size_bytes": 3262,
+      "sha256": "d606166090c17bc969692a3290ea0240cbd90a24143c8387f2b542077bbe0368",
+      "git_blob_sha1": "78a923f61723e8fcb6684eff4580d23b3f157e50"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/FAILURE-RECOVERY-MATRIX.md",
+      "size_bytes": 2165,
+      "sha256": "0679d340b842c73a1cfbbeb3d25512922d6475bd8146ff0cf93292cd8ccd30cf",
+      "git_blob_sha1": "799f5d12108672328db5748932e690b21e89c947"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MAC-BACKEND-DESIGN.md",
+      "size_bytes": 2529,
+      "sha256": "34bfb7ce8ac983cb485481d69cebd7cf095e1dc8ea3cac3a892cf1b90f7685ff",
+      "git_blob_sha1": "7eda4bdf9038bfeed854fa881cfea93f1d417bd8"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MULTI-AGENT-INTEGRATION.md",
+      "size_bytes": 1711,
+      "sha256": "23330ad820469630649ff60b19111d8a036321e27c787fdb386595f6aa690cb6",
+      "git_blob_sha1": "0a11ab25df19d6263aea4831ddceccee98ff02c6"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/OPEN-DECISIONS.md",
+      "size_bytes": 2160,
+      "sha256": "c33966b34bd79b1f694b0cf057ffa4b711102c208a9104a558ec298e6275c2e9",
+      "git_blob_sha1": "93fdddabb0cc54204ebf5d43f14d5330038adc7a"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/QUALIFICATION-ROADMAP.md",
+      "size_bytes": 2880,
+      "sha256": "1ad068b2afeacab80a09e5e0b9c4afa249d1129cb8368ab4f8e3d94ad02b6147",
+      "git_blob_sha1": "643e8b17c3adf686ddacaff9f273fa89eebb4dea"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/README.md",
+      "size_bytes": 2360,
+      "sha256": "9302369f56b75b9f9bde0fb4ac2167fcbb04b2820d3e30d81606883fe114a750",
+      "git_blob_sha1": "5a0740a29925a23aa92e4222eb1adf8b125dac01"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/REVIEW-CHECKLIST.md",
+      "size_bytes": 1485,
+      "sha256": "75b22bb03426a9b0d257c3e008729b0739931a719dc56cd92f146a77da2c0fda",
+      "git_blob_sha1": "a1cc775beb0affead1788308f44242f9d299f9ea"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/STATE-TRANSITIONS.json",
+      "size_bytes": 3415,
+      "sha256": "a050cedf99b93b8876ffafa4528ef346538e595b6dc7fc4689401bc43e6bd2cd",
+      "git_blob_sha1": "6ccb203dbb09def9a811a7cd5147259cec34a05a"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/THREAT-MODEL.md",
+      "size_bytes": 2305,
+      "sha256": "2c906697e9c25a2257e4e8d8f0395e7d6416a0c2a8df51b8a5522f946040ffc7",
+      "git_blob_sha1": "9d19d06bd297a36a5dda83684bc97fe80a801660"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/WINDOWS-BACKEND-DESIGN.md",
+      "size_bytes": 1433,
+      "sha256": "395b54f926db2e16eb910905903633b44c020296465c14314ea6bb64e85c072f",
+      "git_blob_sha1": "f2ab3527513de8200761c2ef9c4c5565f80e7237"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/CONTRACT-CONSISTENCY-REVIEW.md",
+      "size_bytes": 1549,
+      "sha256": "67be6c510fcc97b86fe8d937db92e9f01ac8b76ab8471d6b9905c3e81ba4fef9",
+      "git_blob_sha1": "81f59fe7daa5bb4897ed56e9b03d61e8c52955a9"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FAILURE-SCENARIO-REVIEW.md",
+      "size_bytes": 2650,
+      "sha256": "22d4cade1c2f9f4477ff3f6eeab59af3026b84d2e310307e73ef097baec384b6",
+      "git_blob_sha1": "027e52999ceb451847934ca23dcad1b648e34453"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FINDINGS.json",
+      "size_bytes": 2325,
+      "sha256": "0b2ece18ba7a313c1dcb640257586d5fc363870b5df63632650618284974eb55",
+      "git_blob_sha1": "cd4569ae63444805cc2ec0122a3d4fe0f5261619"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/IMPLEMENTATION-READINESS.md",
+      "size_bytes": 2544,
+      "sha256": "b1666fae95a0750acdbf1d47c5fe1fc11223f878a8eda5c41da9ab47ab511e07",
+      "git_blob_sha1": "35d1a64bb6f95cd63f48a835e92a2b1b2081181d"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/INDEPENDENT-DESIGN-REVIEW.md",
+      "size_bytes": 7394,
+      "sha256": "9d2213046527e42e8c8762c8a88421292587ab35c29bbaafd515ccf61a6780fe",
+      "git_blob_sha1": "492f402bb9b2d2baba43f6596cfe326b43bd4828"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/PROPOSED-NEXT-ASSIGNMENT.md",
+      "size_bytes": 1398,
+      "sha256": "416bfb0af8f13531365f07823f8ca3e797723aabcf864b2de9d40de12f573113",
+      "git_blob_sha1": "1922e20b52ba3f91b03ad5f199fe71768fcd9314"
+    }
+  ]
+}

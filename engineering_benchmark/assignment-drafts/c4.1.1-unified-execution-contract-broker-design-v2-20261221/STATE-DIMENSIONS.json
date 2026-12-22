@@ -1,0 +1,384 @@
+{
+  "version": 3,
+  "authority": "Canonical dimension names and record-local state domains. STATE-TRANSITIONS.json is the sole transition authority; this file defines dimensions, combinations, and terminal classifications.",
+  "dimensions": {
+    "request_lifecycle": [
+      "RECEIVED",
+      "VALIDATED",
+      "REJECTED",
+      "ADMITTED"
+    ],
+    "attempt_lifecycle": [
+      "CREATED",
+      "RESERVED",
+      "ALLOCATING",
+      "PREPARING",
+      "READY",
+      "DISPATCHING",
+      "RUNNING",
+      "STOPPING",
+      "COLLECTING",
+      "RECONCILING",
+      "QUARANTINED",
+      "CLOSING",
+      "CLOSED"
+    ],
+    "grant_validity": [
+      "UNISSUED",
+      "VALID",
+      "EXPIRED",
+      "REVOKED"
+    ],
+    "grant_consumption": [
+      "NOT_CONSUMED",
+      "CONSUMED"
+    ],
+    "operation_type": [
+      "ALLOCATE",
+      "PREPARE",
+      "DISPATCH",
+      "TERMINATE",
+      "DISPOSE"
+    ],
+    "operation_record_status": [
+      "INTENT_DURABLE",
+      "CALL_ATTEMPT_RECORDED",
+      "ACK_RECEIVED",
+      "OUTCOME_OBSERVED",
+      "UNKNOWN",
+      "RECONCILED"
+    ],
+    "external_outcome": [
+      "NOT_ATTEMPTED",
+      "DEFINITELY_NOT_PERFORMED",
+      "DEFINITELY_PERFORMED",
+      "UNKNOWN"
+    ],
+    "reconciliation_status": [
+      "NOT_REQUIRED",
+      "PENDING",
+      "RECONCILED_NOT_PERFORMED",
+      "RECONCILED_PERFORMED",
+      "UNRESOLVED_QUARANTINE"
+    ],
+    "execution_observation": [
+      "NOT_STARTED",
+      "RUNNING",
+      "SUCCEEDED",
+      "FAILED",
+      "CANCELLED",
+      "TIMED_OUT",
+      "INCOMPLETE",
+      "UNKNOWN"
+    ],
+    "broker_disposition": [
+      "NONE",
+      "CANCEL_REQUESTED",
+      "CANCEL_CONFIRMED",
+      "TIMEOUT_DECLARED",
+      "TERMINATION_REQUESTED",
+      "TERMINATION_CONFIRMED"
+    ],
+    "worker_lifecycle": [
+      "UNALLOCATED",
+      "ALLOCATING",
+      "ALLOCATED",
+      "PREPARING",
+      "PREPARED",
+      "ACTIVE",
+      "STOPPING",
+      "STOPPED",
+      "QUARANTINED",
+      "DISPOSING",
+      "DISPOSED",
+      "UNKNOWN"
+    ],
+    "containment_status": [
+      "NOT_ASSESSED",
+      "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+      "VIOLATION_OBSERVED",
+      "UNKNOWN",
+      "UNSUPPORTED"
+    ],
+    "evidence_availability": [
+      "ABSENT",
+      "PARTIAL",
+      "AVAILABLE"
+    ],
+    "evidence_completeness": [
+      "NOT_ASSESSED",
+      "COMPLETE",
+      "INCOMPLETE"
+    ],
+    "evidence_integrity": [
+      "NOT_ASSESSED",
+      "VALID",
+      "INVALID",
+      "UNKNOWN"
+    ],
+    "evidence_seal": [
+      "UNSEALED",
+      "SEALED"
+    ],
+    "evidence_validation": [
+      "NOT_VALIDATED",
+      "VALIDATED",
+      "REJECTED",
+      "INCONCLUSIVE"
+    ],
+    "qa_status": [
+      "NOT_REVIEWED",
+      "PENDING",
+      "ACCEPTED",
+      "REJECTED",
+      "INCONCLUSIVE"
+    ],
+    "resource_eligibility": [
+      "HELD",
+      "RELEASE_ELIGIBLE",
+      "RELEASED"
+    ],
+    "credential_scope_status": [
+      "NOT_APPLICABLE",
+      "ACTIVE",
+      "REVOCATION_REQUESTED",
+      "REVOKED",
+      "UNKNOWN"
+    ]
+  },
+  "operation_record_scope": "Each operation_id has its own status, outcome, reconciliation, payload digest, backend epoch, and evidence. Attempt state is never a substitute for operation-local facts.",
+  "compatible_fact_rules": [
+    "grant_validity=REVOKED may coexist with grant_consumption=CONSUMED; consumption is immutable.",
+    "grant_validity=EXPIRED may coexist with grant_consumption=CONSUMED; consumption is immutable.",
+    "broker_disposition=TIMEOUT_DECLARED may coexist with execution_observation=RUNNING or UNKNOWN.",
+    "broker_disposition=CANCEL_REQUESTED may coexist with execution_observation=RUNNING or UNKNOWN.",
+    "evidence_seal=SEALED may coexist with evidence_completeness=INCOMPLETE or evidence_integrity=INVALID.",
+    "execution_observation=SUCCEEDED may coexist with containment_status=UNKNOWN and qa_status=PENDING or INCONCLUSIVE.",
+    "An attempt may have terminal execution_observation while attempt_lifecycle=QUARANTINED or RECONCILING.",
+    "credential_scope_status=REVOKED does not imply worker stopped, credentials erased, or containment verified."
+  ],
+  "allowed_combinations": [
+    {
+      "id": "C-INITIAL",
+      "when": {
+        "request_lifecycle": "RECEIVED",
+        "attempt_lifecycle": "CREATED",
+        "grant_consumption": "NOT_CONSUMED",
+        "execution_observation": "NOT_STARTED",
+        "worker_lifecycle": "UNALLOCATED",
+        "resource_eligibility": "HELD"
+      }
+    },
+    {
+      "id": "C-CONSUMED-PRE-DISPATCH",
+      "when": {
+        "grant_consumption": "CONSUMED",
+        "execution_observation": "NOT_STARTED",
+        "attempt_lifecycle": "RESERVED|ALLOCATING|PREPARING|READY|QUARANTINED"
+      }
+    },
+    {
+      "id": "C-UNKNOWN-EXTERNAL",
+      "when": {
+        "attempt_lifecycle": "QUARANTINED",
+        "execution_observation": "UNKNOWN",
+        "worker_lifecycle": "UNKNOWN|QUARANTINED",
+        "resource_eligibility": "HELD"
+      }
+    },
+    {
+      "id": "C-TIMEOUT-ACTIVE",
+      "when": {
+        "broker_disposition": "TIMEOUT_DECLARED",
+        "execution_observation": "RUNNING|UNKNOWN",
+        "worker_lifecycle": "ACTIVE|STOPPING|UNKNOWN|QUARANTINED"
+      }
+    },
+    {
+      "id": "C-SEALED-INCOMPLETE",
+      "when": {
+        "evidence_seal": "SEALED",
+        "evidence_completeness": "INCOMPLETE|NOT_ASSESSED",
+        "qa_status": "NOT_REVIEWED|PENDING|INCONCLUSIVE"
+      }
+    },
+    {
+      "id": "C-EXECUTED-PENDING-QA",
+      "when": {
+        "execution_observation": "SUCCEEDED|FAILED|CANCELLED|TIMED_OUT",
+        "attempt_lifecycle": "RECONCILING|QUARANTINED|CLOSING|CLOSED",
+        "qa_status": "NOT_REVIEWED|PENDING|INCONCLUSIVE"
+      }
+    },
+    {
+      "id": "C-RELEASE-ELIGIBLE",
+      "when": {
+        "attempt_lifecycle": "CLOSED",
+        "resource_eligibility": "RELEASE_ELIGIBLE",
+        "all_external_operations_resolved": true,
+        "evidence_integrity": "VALID|INCONCLUSIVE"
+      }
+    }
+  ],
+  "prohibited_combinations": [
+    {
+      "id": "P-REUSE-UNKNOWN",
+      "when": {
+        "containment_status": "UNKNOWN|UNSUPPORTED",
+        "worker_lifecycle": "PREPARED|ACTIVE"
+      },
+      "reason": "No automatic reuse or dispatch while containment is unproven."
+    },
+    {
+      "id": "P-UNKNOWN-READY",
+      "when": {
+        "any_external_operation": "UNKNOWN",
+        "attempt_lifecycle": "READY|DISPATCHING"
+      },
+      "reason": "Uncertain side effect requires reconciliation or quarantine."
+    },
+    {
+      "id": "P-DISPOSED-ACTIVE",
+      "when": {
+        "worker_lifecycle": "DISPOSED",
+        "execution_observation": "RUNNING"
+      },
+      "reason": "Disposed worker cannot execute."
+    },
+    {
+      "id": "P-QA-WITHOUT-EVIDENCE",
+      "when": {
+        "qa_status": "ACCEPTED",
+        "evidence_seal": "UNSEALED"
+      },
+      "reason": "Acceptance requires sealed evidence and independent reconciliation."
+    },
+    {
+      "id": "P-CONSUMED-REUSABLE",
+      "when": {
+        "grant_consumption": "CONSUMED",
+        "grant_reusable": true
+      },
+      "reason": "Grant consumption is irreversible."
+    },
+    {
+      "id": "P-RELEASE-UNKNOWN",
+      "when": {
+        "resource_eligibility": "RELEASE_ELIGIBLE",
+        "any_external_operation": "UNKNOWN"
+      },
+      "reason": "Resource release requires all external operation outcomes resolved."
+    },
+    {
+      "id": "P-CLOSED-UNRESOLVED",
+      "when": {
+        "attempt_lifecycle": "CLOSED",
+        "any_external_operation": "UNKNOWN"
+      },
+      "reason": "An attempt cannot close successfully with unresolved external effects."
+    },
+    {
+      "id": "P-QA-INCOMPLETE",
+      "when": {
+        "qa_status": "ACCEPTED",
+        "evidence_completeness": "INCOMPLETE|NOT_ASSESSED"
+      },
+      "reason": "Acceptance requires complete evidence."
+    },
+    {
+      "id": "P-QA-INVALID",
+      "when": {
+        "qa_status": "ACCEPTED",
+        "evidence_integrity": "INVALID|UNKNOWN"
+      },
+      "reason": "Acceptance requires valid evidence integrity."
+    },
+    {
+      "id": "P-QA-UNVALIDATED",
+      "when": {
+        "qa_status": "ACCEPTED",
+        "evidence_validation": "NOT_VALIDATED|REJECTED|INCONCLUSIVE"
+      },
+      "reason": "Acceptance requires successful independent evidence validation."
+    },
+    {
+      "id": "P-CONTAINMENT-VIOLATION",
+      "when": {
+        "containment_status": "VIOLATION_OBSERVED",
+        "worker_lifecycle": "PREPARED|ACTIVE"
+      },
+      "reason": "Observed containment violation prevents use."
+    },
+    {
+      "id": "P-REVOKED-CRED-REUSE",
+      "when": {
+        "credential_scope_status": "UNKNOWN",
+        "worker_lifecycle": "PREPARED|ACTIVE"
+      },
+      "reason": "Credential revocation uncertainty blocks worker reuse and further workload dispatch."
+    }
+  ],
+  "terminal_classifications": {
+    "workload": [
+      "SUCCEEDED",
+      "FAILED",
+      "CANCELLED",
+      "TIMED_OUT",
+      "INCOMPLETE",
+      "UNKNOWN"
+    ],
+    "attempt": [
+      "CLOSED",
+      "QUARANTINED"
+    ],
+    "grant": [
+      "CONSUMED",
+      "EXPIRED",
+      "REVOKED",
+      "VALID_UNUSED"
+    ],
+    "worker": [
+      "STOPPED",
+      "QUARANTINED",
+      "DISPOSED",
+      "UNKNOWN"
+    ],
+    "containment": [
+      "VERIFIED_WITHIN_QUALIFIED_SCOPE",
+      "VIOLATION_OBSERVED",
+      "UNKNOWN",
+      "UNSUPPORTED"
+    ],
+    "evidence": [
+      "SEALED_VALID_COMPLETE",
+      "SEALED_INCOMPLETE",
+      "SEALED_INVALID",
+      "UNSEALED_PARTIAL"
+    ],
+    "qa": [
+      "ACCEPTED",
+      "REJECTED",
+      "INCONCLUSIVE",
+      "NOT_REVIEWED"
+    ],
+    "resource": [
+      "HELD",
+      "RELEASE_ELIGIBLE",
+      "RELEASED"
+    ]
+  },
+  "authority_map": {
+    "state_names": "STATE-DIMENSIONS.json",
+    "transitions": "STATE-TRANSITIONS.json",
+    "record_structures": "EXECUTION-CONTRACT-V2.schema.json",
+    "capabilities": "BACKEND-CAPABILITIES.schema.json",
+    "invariants": "STATE-INVARIANTS.md",
+    "recovery": "STATE-TRANSITIONS.json plus EXTERNAL-OPERATION-PROTOCOL.md"
+  },
+  "predicate_definitions": {
+    "all_external_operations_resolved": "Every required operation record for attempt has DEFINITELY_PERFORMED or DEFINITELY_NOT_PERFORMED plus a durable reconciliation outcome; no UNKNOWN or missing intent/result.",
+    "any_external_operation": "At least one operation record is UNKNOWN or lacks definitive reconciliation.",
+    "grant_reusable": "Always false after grant_consumption=CONSUMED.",
+    "worker_safe_for_release": "Worker is STOPPED or DISPOSED and no operation or containment fact is unknown; explicit policy may retain quarantine."
+  }
+}

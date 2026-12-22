@@ -1,0 +1,114 @@
+{
+  "batch": "C4.1.1 V2 Batch 3",
+  "status": "BATCH3_COMPLETE_STATIC_DESIGN_CHECKS_PASSED",
+  "preserved": [
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-DIMENSIONS.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "size": 2880,
+      "sha256": "bf7d61375baceb8580812bff9a9e1dd65a0bea7dbcdc1a9e17be50f3d63998d7",
+      "mtime_ns": 1797907677944945889
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-INVARIANTS.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "size": 1783,
+      "sha256": "104285b79892161bd249430843f7f28c0430b5f2b855a531b3131f3a665ad6e8",
+      "mtime_ns": 1797907723255050593
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-TRANSITIONS.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "size": 8045,
+      "sha256": "1c924863d5b4b1bfcfe49244bf159b288da615a89599b7b492f544824333569a",
+      "mtime_ns": 1797908586643436427
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "size": 3125,
+      "sha256": "7f0c2cb9cb2e5072fb6604514368ad88e739e74ec23ee455a717b37431312adb",
+      "mtime_ns": 1797908540000525730
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size": 9104,
+      "sha256": "0c1d1f34706121c9114f427d1d8dfd2e9e286a80a24a3b8dcc77bfd3c6f890e7",
+      "mtime_ns": 1797909169912462182
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size": 2494,
+      "sha256": "8a677eee02d87d7b015c53cf0e2acfb780d53a5ce5510c4b8e8b7215ec02624a",
+      "mtime_ns": 1797909103480452263
+    },
+    {
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "preserved_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/README.md.original",
+      "size": 3016,
+      "sha256": "be15f4917f04dc50922bada907121f4fb594940e5532b204b73184c2888bbed7",
+      "mtime_ns": 1797909183114995219
+    }
+  ],
+  "new_artifacts": [],
+  "limitations": [],
+  "preservation_verified": true,
+  "current_artifacts": {
+    "STATE-DIMENSIONS.json": {
+      "size": 10080,
+      "sha256": "a22c5f8d83b5a24bb2b4b7fd4c381151f8a5a6b5ab2a4741a6cebaa496e54984"
+    },
+    "STATE-INVARIANTS.md": {
+      "size": 5891,
+      "sha256": "b9f174f32adfe4212bdd8090051830b8cd62c132c50be0ce754c952253482c04"
+    },
+    "STATE-TRANSITIONS.json": {
+      "size": 32506,
+      "sha256": "346ae4537e1a48cc04080de442a3db2fd2991032fe16ffc0538ef74de0f1b821"
+    },
+    "BROKER-STATE-MACHINE-V2.md": {
+      "size": 4812,
+      "sha256": "46b7b6c13ddf9aabd8c3b173608fe6b4877b79e0d8c03cf9e44a8f601e4b7c0c"
+    },
+    "EXECUTION-CONTRACT-V2.schema.json": {
+      "size": 14112,
+      "sha256": "0a9813bebb727444d0a78ae3f1765dbb3ca9f125e63ffccf76d829b122076618"
+    },
+    "BACKEND-CAPABILITIES.schema.json": {
+      "size": 5646,
+      "sha256": "3b89261023c614e9728bd4fe493bdc8ed310daab9c80397a519c90caab7975aa"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "size": 3395,
+      "sha256": "af2c488728a29f3d788afba2c24bb639b038d362d36fd7ddc546901d327758ed"
+    },
+    "README.md": {
+      "size": 4025,
+      "sha256": "15b6c927dc9ecd7f71e0ef572e3e0428e027c45f34a0ad44c8069781a760edca"
+    }
+  },
+  "unchanged_dependencies": {
+    "EXTERNAL-OPERATION-PROTOCOL.md": "7d01f8b07499459c02c12e9bbdd78cdff2281b7712ec9e985e66d8879a3b1851",
+    "EXECUTION-CONTRACT-V2.md": "1ca743eb55fd377edc5ec97d55e9e7b9b3c1326eecd58fd47c8fbe70f3d8a45f",
+    "GRANT-SCOPE-FIELDS.json": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+    "CANONICAL-ENCODING.md": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078"
+  },
+  "checks": {
+    "preserved_originals_match": true,
+    "request_scope_paths": 61,
+    "transition_count": 31,
+    "invariant_count": 25,
+    "independent_review": false,
+    "all_json_artifacts_parse": true,
+    "transition_ids_unique": true,
+    "all_transition_invariants_resolve": true,
+    "all_25_invariants_have_rows": true,
+    "runtime_record_defs_present": true,
+    "operation_type_vocabularies_align": true,
+    "request_scope_paths_unchanged": 61,
+    "formal_exhaustive_reachability": false,
+    "all_current_hashes_recorded": true
+  }
+}

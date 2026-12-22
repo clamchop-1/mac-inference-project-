@@ -1,0 +1,23 @@
+{
+  "design_version": 1,
+  "durability_rule": "persist transition intent before external side effect; persist observation after; uncertain side effect becomes quarantine or dispatch_unknown",
+  "transitions": [
+    {"from":"REQUESTED","to":"REVIEW_PENDING","principal":"policy-service","preconditions":["schema_valid","principal_authenticated"],"idempotency":"same digest returns existing","failure":"reject request"},
+    {"from":"REVIEW_PENDING","to":"AUTHORIZED","principal":"operator_or_policy","preconditions":["exact_scope_reviewed","expiry_set"],"idempotency":"grant_id unique","failure":"remain pending"},
+    {"from":"AUTHORIZED","to":"ADMITTED","principal":"trusted_broker","preconditions":["capabilities_verified","resources_reserved","grant_unexpired","request_digest_equal"],"durable":["atomic_grant_consumption","attempt_record"],"failure":"consumed_not_dispatched; never replay"},
+    {"from":"ADMITTED","to":"PREPARING","principal":"trusted_broker","preconditions":["consumption_durable"],"idempotency":"attempt_id","failure":"quarantine if allocation uncertain"},
+    {"from":"PREPARING","to":"READY","principal":"backend","preconditions":["worker_identity_attested","inputs_bound","policy_loaded"],"failure":"quarantine"},
+    {"from":"READY","to":"DISPATCH_INTENT","principal":"trusted_broker","preconditions":["grant_consumed","worker_ready","exact_command_bound"],"durable":["dispatch_intent"],"failure":"dispatch_unknown if ack absent"},
+    {"from":"DISPATCH_INTENT","to":"RUNNING","principal":"backend","preconditions":["matching_attempt_ack"],"idempotency":"backend_handle unique","failure":"query handle; never blind redispatch"},
+    {"from":"RUNNING","to":"CANCELLING","principal":"operator_policy_or_timeout","preconditions":["attempt_active"],"durable":["cancel_reason","cancel_request"],"idempotency":"cancel event key","failure":"retain running/unknown and quarantine"},
+    {"from":"RUNNING","to":"WORKER_TERMINAL","principal":"backend","preconditions":["terminal_observation"],"failure":"quarantine if uncertain"},
+    {"from":"CANCELLING","to":"TERMINATING","principal":"backend","preconditions":["cancel_ack_or_escalation"],"failure":"quarantine"},
+    {"from":"TERMINATING","to":"WORKER_TERMINAL","principal":"backend","preconditions":["backend_specific_stop_observation"],"failure":"quarantine if host operation stalls"},
+    {"from":"WORKER_TERMINAL","to":"COLLECTING","principal":"broker","preconditions":["worker_state_observed"],"failure":"partial evidence + quarantine"},
+    {"from":"COLLECTING","to":"SEALED","principal":"evidence_service","preconditions":["manifest_complete","hashes_valid","durability_receipt"],"failure":"INCOMPLETE; preserve partial"},
+    {"from":"SEALED","to":"RECONCILING","principal":"independent_reconciler","preconditions":["sealed_evidence"],"failure":"remain sealed pending review"},
+    {"from":"RECONCILING","to":"ACCEPTED","principal":"independent_qa","preconditions":["all_scope_criteria_pass"],"failure":"REJECTED or INCOMPLETE"},
+    {"from":"RECONCILING","to":"QUARANTINED","principal":"reconciler_or_backend","preconditions":["uncertainty_or_integrity_gap"],"failure":"remain quarantined"}
+  ],
+  "forbidden_transitions":["DISPATCH_UNKNOWN->RUNNING without matching backend query","QUARANTINED->READY without explicit reconciliation","any->AUTHORIZED by model agent","WORKER_TERMINAL->ACCEPTED without sealing and independent QA"]
+}

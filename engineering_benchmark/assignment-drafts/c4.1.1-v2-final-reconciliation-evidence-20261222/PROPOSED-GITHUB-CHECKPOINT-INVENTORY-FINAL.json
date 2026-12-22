@@ -1,0 +1,821 @@
+{
+  "repository": "clamchop-1/mac-inference-project-",
+  "branch": "main",
+  "current_remote_head_verified": "566ba419e80a89f8d0c6e6d71922a2f54f93397c",
+  "remote_tree": "baa0d5d0a17a1d84833ce2b56f1ce7ae74cf81c5",
+  "proposed_commit_message": "Add unified execution broker V1 and V2 design, review and conformance specifications",
+  "publication": "authorized by latest user request; not yet written",
+  "scope_count_excluding_inventory": 99,
+  "scope_count_including_inventory": 100,
+  "self_scope": {
+    "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/PROPOSED-GITHUB-CHECKPOINT-INVENTORY-FINAL.json",
+    "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/PROPOSED-GITHUB-CHECKPOINT-INVENTORY-FINAL.json",
+    "included": true,
+    "self_hash_in_payload": false
+  },
+  "files": [
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/ARCHITECTURE.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/ARCHITECTURE.md",
+      "size_bytes": 3035,
+      "sha256": "a0a5af389499ac2d9ca311f2c71d8e7b54388f02859b1dc89557485f0c4f6509",
+      "git_blob_sha1": "69ddd5153ccb093da23e1cf8d493f02f638a0a8c",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BACKEND-CAPABILITIES.schema.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BACKEND-CAPABILITIES.schema.json",
+      "size_bytes": 1059,
+      "sha256": "a33f246d7f217a92c42f75a5e5de82a88ecd9f9cf11481ff36191ef1f6c0e908",
+      "git_blob_sha1": "248b39365ac90a6ce32170755a1019edbb2cca31",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BROKER-STATE-MACHINE.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/BROKER-STATE-MACHINE.md",
+      "size_bytes": 2890,
+      "sha256": "848d4e0b116dc283d2bd48f64e54bc81de7f93035f88f1ff5d6d807f33e00c45",
+      "git_blob_sha1": "5a423822fbb95d4951251a3b377a1d88cea3b694",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/CANDIDATE-LESSONS.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/CANDIDATE-LESSONS.md",
+      "size_bytes": 1486,
+      "sha256": "5e78d606b05a9b35efec693d191c7ae0b531267694e1c2ce5431234ffd7d8136",
+      "git_blob_sha1": "8d63f06475526e3e93ea4558a47f08973d27021f",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/COMPONENT-REUSE-AUDIT.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/COMPONENT-REUSE-AUDIT.md",
+      "size_bytes": 2435,
+      "sha256": "7b3e1c78ca26d42db06535625e2192505f4527ce8a6a69ee644d57adbfc3ac0b",
+      "git_blob_sha1": "be66abe71ba68d640221ed9dedb6964480d5a2ac",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/DESIGN-MANIFEST.sha256",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/DESIGN-MANIFEST.sha256",
+      "size_bytes": 1605,
+      "sha256": "0e8d74828e544f46ad962bc589c28f9bacdf19e2cde7651a80fe3522b8ea119d",
+      "git_blob_sha1": "7e5d61a0f8ad58f741929d61781795080a074b11",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EVIDENCE-AND-RECOVERY.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EVIDENCE-AND-RECOVERY.md",
+      "size_bytes": 1696,
+      "sha256": "42717fa4cdc3b8938a549e949879cb41a0bed5544452eca860e0bf65b253a89c",
+      "git_blob_sha1": "025a042dd2b66fd708db5bae0bd6b2153acb7949",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.md",
+      "size_bytes": 2728,
+      "sha256": "50347290a58409b675bf86c43a9d95ee031088b2964e09dfdba15e117522ee13",
+      "git_blob_sha1": "69e753f516f447fa59c6251bd9b4c524e423982e",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.schema.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/EXECUTION-CONTRACT-V1.schema.json",
+      "size_bytes": 3262,
+      "sha256": "d606166090c17bc969692a3290ea0240cbd90a24143c8387f2b542077bbe0368",
+      "git_blob_sha1": "78a923f61723e8fcb6684eff4580d23b3f157e50",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/FAILURE-RECOVERY-MATRIX.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/FAILURE-RECOVERY-MATRIX.md",
+      "size_bytes": 2165,
+      "sha256": "0679d340b842c73a1cfbbeb3d25512922d6475bd8146ff0cf93292cd8ccd30cf",
+      "git_blob_sha1": "799f5d12108672328db5748932e690b21e89c947",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MAC-BACKEND-DESIGN.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MAC-BACKEND-DESIGN.md",
+      "size_bytes": 2529,
+      "sha256": "34bfb7ce8ac983cb485481d69cebd7cf095e1dc8ea3cac3a892cf1b90f7685ff",
+      "git_blob_sha1": "7eda4bdf9038bfeed854fa881cfea93f1d417bd8",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MULTI-AGENT-INTEGRATION.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/MULTI-AGENT-INTEGRATION.md",
+      "size_bytes": 1711,
+      "sha256": "23330ad820469630649ff60b19111d8a036321e27c787fdb386595f6aa690cb6",
+      "git_blob_sha1": "0a11ab25df19d6263aea4831ddceccee98ff02c6",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/OPEN-DECISIONS.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/OPEN-DECISIONS.md",
+      "size_bytes": 2160,
+      "sha256": "c33966b34bd79b1f694b0cf057ffa4b711102c208a9104a558ec298e6275c2e9",
+      "git_blob_sha1": "93fdddabb0cc54204ebf5d43f14d5330038adc7a",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/QUALIFICATION-ROADMAP.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/QUALIFICATION-ROADMAP.md",
+      "size_bytes": 2880,
+      "sha256": "1ad068b2afeacab80a09e5e0b9c4afa249d1129cb8368ab4f8e3d94ad02b6147",
+      "git_blob_sha1": "643e8b17c3adf686ddacaff9f273fa89eebb4dea",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/README.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/README.md",
+      "size_bytes": 2360,
+      "sha256": "9302369f56b75b9f9bde0fb4ac2167fcbb04b2820d3e30d81606883fe114a750",
+      "git_blob_sha1": "5a0740a29925a23aa92e4222eb1adf8b125dac01",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/REVIEW-CHECKLIST.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/REVIEW-CHECKLIST.md",
+      "size_bytes": 1485,
+      "sha256": "75b22bb03426a9b0d257c3e008729b0739931a719dc56cd92f146a77da2c0fda",
+      "git_blob_sha1": "a1cc775beb0affead1788308f44242f9d299f9ea",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/STATE-TRANSITIONS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/STATE-TRANSITIONS.json",
+      "size_bytes": 3415,
+      "sha256": "a050cedf99b93b8876ffafa4528ef346538e595b6dc7fc4689401bc43e6bd2cd",
+      "git_blob_sha1": "6ccb203dbb09def9a811a7cd5147259cec34a05a",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/THREAT-MODEL.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/THREAT-MODEL.md",
+      "size_bytes": 2305,
+      "sha256": "2c906697e9c25a2257e4e8d8f0395e7d6416a0c2a8df51b8a5522f946040ffc7",
+      "git_blob_sha1": "9d19d06bd297a36a5dda83684bc97fe80a801660",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/WINDOWS-BACKEND-DESIGN.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v1-20261221/WINDOWS-BACKEND-DESIGN.md",
+      "size_bytes": 1433,
+      "sha256": "395b54f926db2e16eb910905903633b44c020296465c14314ea6bb64e85c072f",
+      "git_blob_sha1": "f2ab3527513de8200761c2ef9c4c5565f80e7237",
+      "inclusion_rationale": "Frozen V1 design baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/CONTRACT-CONSISTENCY-REVIEW.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/CONTRACT-CONSISTENCY-REVIEW.md",
+      "size_bytes": 1549,
+      "sha256": "67be6c510fcc97b86fe8d937db92e9f01ac8b76ab8471d6b9905c3e81ba4fef9",
+      "git_blob_sha1": "81f59fe7daa5bb4897ed56e9b03d61e8c52955a9",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FAILURE-SCENARIO-REVIEW.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FAILURE-SCENARIO-REVIEW.md",
+      "size_bytes": 2650,
+      "sha256": "22d4cade1c2f9f4477ff3f6eeab59af3026b84d2e310307e73ef097baec384b6",
+      "git_blob_sha1": "027e52999ceb451847934ca23dcad1b648e34453",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FINDINGS.json",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/FINDINGS.json",
+      "size_bytes": 2325,
+      "sha256": "0b2ece18ba7a313c1dcb640257586d5fc363870b5df63632650618284974eb55",
+      "git_blob_sha1": "cd4569ae63444805cc2ec0122a3d4fe0f5261619",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/GITHUB-CHECKPOINT-INVENTORY.json",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/GITHUB-CHECKPOINT-INVENTORY.json",
+      "size_bytes": 8907,
+      "sha256": "9c8110945e28b9ebaf2bde6ab1530dc1a27877c2ea1a76875a49d3bca8b0e576",
+      "git_blob_sha1": "1ab43283217bb1156b01f877f98d7cf7928b9746",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/IMPLEMENTATION-READINESS.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/IMPLEMENTATION-READINESS.md",
+      "size_bytes": 2544,
+      "sha256": "b1666fae95a0750acdbf1d47c5fe1fc11223f878a8eda5c41da9ab47ab511e07",
+      "git_blob_sha1": "35d1a64bb6f95cd63f48a835e92a2b1b2081181d",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/INDEPENDENT-DESIGN-REVIEW.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/INDEPENDENT-DESIGN-REVIEW.md",
+      "size_bytes": 7394,
+      "sha256": "9d2213046527e42e8c8762c8a88421292587ab35c29bbaafd515ccf61a6780fe",
+      "git_blob_sha1": "492f402bb9b2d2baba43f6596cfe326b43bd4828",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/PROPOSED-NEXT-ASSIGNMENT.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/PROPOSED-NEXT-ASSIGNMENT.md",
+      "size_bytes": 1398,
+      "sha256": "416bfb0af8f13531365f07823f8ca3e797723aabcf864b2de9d40de12f573113",
+      "git_blob_sha1": "1922e20b52ba3f91b03ad5f199fe71768fcd9314",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/REVIEW-MANIFEST.sha256",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v1-review-20261221/REVIEW-MANIFEST.sha256",
+      "size_bytes": 652,
+      "sha256": "1a2ca93f5f7afbe2aff14c7a7f9572e6410f7f7cb8f6d50c7a0f594d2227a276",
+      "git_blob_sha1": "7d2fb451234463d115f9a5bed74ecf75c5892b13",
+      "inclusion_rationale": "Frozen V1 independent review baseline and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BACKEND-CAPABILITIES.schema.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BACKEND-CAPABILITIES.schema.json",
+      "size_bytes": 7678,
+      "sha256": "baa3d5459804c2157d7c735b53953ceddca8d1e19bfd3acc3f4b1e9d9ec70416",
+      "git_blob_sha1": "ca220615f332c6bded4b97a42d4f5ee0a0a77e3d",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md",
+      "size_bytes": 8395,
+      "sha256": "1e834d981fb01b97d188d04086ecc9ca356eda011a40f9d97d834ef1e3a74aaa",
+      "git_blob_sha1": "536a9f05ee57331eff44f6b6aa9ba22cee7c6529",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANDIDATE-LESSONS-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANDIDATE-LESSONS-V2.md",
+      "size_bytes": 5638,
+      "sha256": "20d3698f02db207152f440bea9a575318c63b329a9212b58fc7d315029b86c80",
+      "git_blob_sha1": "ccb2ecca4fb48bc9466719a7b568619aad5158cb",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANONICAL-ENCODING.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANONICAL-ENCODING.md",
+      "size_bytes": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+      "git_blob_sha1": "067468a241f1d6e0445a1e9307656f73a3267e2e",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "size_bytes": 2084,
+      "sha256": "f6dc56d3a06014c2910690540ff3a65921e08d6529be8d8761d10c44f69b060a",
+      "git_blob_sha1": "cf785d0d57aca86a0a7060afc569308c049db956",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "size_bytes": 179525,
+      "sha256": "432ebbbd655dc464c9deccf8f06c33988d7872c2996a3f8d91f3e47ad202b490",
+      "git_blob_sha1": "05aee20426be267f8562cb74f526ce85cdba67e1",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-MANIFEST.sha256",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-MANIFEST.sha256",
+      "size_bytes": 2121,
+      "sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+      "git_blob_sha1": "d6cc66a2038df4d0122a4768abc02baf5052d57d",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EVIDENCE-AND-RECOVERY-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EVIDENCE-AND-RECOVERY-V2.md",
+      "size_bytes": 10598,
+      "sha256": "1ab0065327749054c6afdefade0b4e80ec114f06cd448e16f08cb9017da3ea61",
+      "git_blob_sha1": "c7af253c5eeae42bd4b39ef974604e341ebb1023",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "size_bytes": 4930,
+      "sha256": "42856c60220c6461bb0061b0d7d886326e661aeac274facb55900f882f16fde1",
+      "git_blob_sha1": "51650af1649b09d0a2374c4360d08ac7fea95bb9",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "size_bytes": 17972,
+      "sha256": "2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065",
+      "git_blob_sha1": "4ce77127205cd992a2d8c81b370fc3250a9bfa08",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXTERNAL-OPERATION-PROTOCOL.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXTERNAL-OPERATION-PROTOCOL.md",
+      "size_bytes": 6973,
+      "sha256": "7d01f8b07499459c02c12e9bbdd78cdff2281b7712ec9e985e66d8879a3b1851",
+      "git_blob_sha1": "30e0c956b1635fa0d68f4c36a9ff09cd2319078e",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FAILURE-RECOVERY-MATRIX-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FAILURE-RECOVERY-MATRIX-V2.md",
+      "size_bytes": 9266,
+      "sha256": "5ffaa3cc60b250e9fa6d6cfe37b68e52e5369652090adab2192a00d333318de5",
+      "git_blob_sha1": "7296febd37d7d82ce3b73dd6709f9bdf3cc74923",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FINDING-SCENARIO-TRACEABILITY.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FINDING-SCENARIO-TRACEABILITY.json",
+      "size_bytes": 38167,
+      "sha256": "ac54890ebfe270bb31f73042b8990a949e0910e2720371917b814bfb573a6e05",
+      "git_blob_sha1": "b8dd12387ce9a6004d5ec16a5e2446401c03a42e",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/GRANT-SCOPE-FIELDS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/GRANT-SCOPE-FIELDS.json",
+      "size_bytes": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+      "git_blob_sha1": "2cc89bb9808bc1166e4655ab71b3c0f41d1f5bc0",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/OPEN-DECISIONS-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/OPEN-DECISIONS-V2.md",
+      "size_bytes": 4868,
+      "sha256": "7e78aa6a72667b5f945104d2d65865fe6c1b4ea376c71b32ba9e4efc887289c6",
+      "git_blob_sha1": "6ebf5d5d8e419c2bb30375d248dc153ddf7b3683",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/QUALIFICATION-ROADMAP-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/QUALIFICATION-ROADMAP-V2.md",
+      "size_bytes": 5684,
+      "sha256": "5ffc4b8556b4be27495bfc10f89ea9ba7222cfd386245f22a67141f89a06203b",
+      "git_blob_sha1": "99482fba45f72ca80ddada4771f8b76724819c9e",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "size_bytes": 5606,
+      "sha256": "5134d060564ea15a09c0d4852ce6d7e8d7db93530390f56a3e38be79e35bc375",
+      "git_blob_sha1": "6ebd03015cd5714e5655e2eefd19cea1dd7e4078",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "size_bytes": 6213,
+      "sha256": "037a4a25408f8037453a2f2140ebfa182c5dea888de31fc4ee8656ea8c08d66c",
+      "git_blob_sha1": "c5f6f98048abcb89763345b4d45d78200e0bd3b1",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "size_bytes": 15208,
+      "sha256": "762ba68e02c544f22d0840e751c02be5c5b6bd453cb2f08e6d04e66161d81af1",
+      "git_blob_sha1": "8446456480932f8314bcb5dc93111f3cf1c051fb",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-DIMENSIONS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-DIMENSIONS.json",
+      "size_bytes": 10607,
+      "sha256": "a52737e0a3fa8676370581476aa0fdd9e5e889a85aff03dcc8767afe120f754c",
+      "git_blob_sha1": "b5c9f3b63ad3938a1743919e37b206417c2222ff",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-INVARIANTS.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-INVARIANTS.md",
+      "size_bytes": 6615,
+      "sha256": "332e550ed61202a12e0dd78572b3d0ac1bf8aa7646591d178c582aec7c3f247b",
+      "git_blob_sha1": "3f82a527c95ccf603b7969c39c658a2a5d856153",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-TRANSITIONS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-TRANSITIONS.json",
+      "size_bytes": 35834,
+      "sha256": "44438fb75f8b4d5858dbd9d3002bbbf9c4377ca8ceffb7ff5adb3079c4e721c6",
+      "git_blob_sha1": "da4168694e0b450177108a9e8015f5fa2016127d",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATIC-CONSISTENCY-REPORT.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATIC-CONSISTENCY-REPORT.md",
+      "size_bytes": 5580,
+      "sha256": "839e269c225bb17a0c4a2da364fd51724e8c3422d96d92b78e5f712bb44eb221",
+      "git_blob_sha1": "51c106a122b1d712c4ab2953a7001e8347a9bc81",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/THREAT-MODEL-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/THREAT-MODEL-V2.md",
+      "size_bytes": 9316,
+      "sha256": "155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f",
+      "git_blob_sha1": "fedad843c16215b4af5b0376b8b6d14df81bcff0",
+      "inclusion_rationale": "Frozen V2 design artifact or manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/FINDING-ASSESSMENT.json",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/FINDING-ASSESSMENT.json",
+      "size_bytes": 10016,
+      "sha256": "71f09bdc862a2463ed1b034483500142b0abf6c76a5953e02bf76b4b0e8751e2",
+      "git_blob_sha1": "a47a2bf967f4839bc92c8bcd2efe6f5aacc81d9a",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/IMPLEMENTATION-READINESS.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/IMPLEMENTATION-READINESS.md",
+      "size_bytes": 2314,
+      "sha256": "548e58b4c594a792ace91e6f3198b8c35567598ba84743aa101031b24529ca8d",
+      "git_blob_sha1": "7585eca773d833e81a01e5ad9e98b54d5880a823",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/PROPOSED-P0-ASSIGNMENT.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/PROPOSED-P0-ASSIGNMENT.md",
+      "size_bytes": 2880,
+      "sha256": "d3080d21b94d81be60b5c823b298febaaafb9da1b4edb41d8fbf038a91611e19",
+      "git_blob_sha1": "9c899d36e50605ce7df1e23c5ceb6760a6845f6f",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REMAINING-PREREQUISITES.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REMAINING-PREREQUISITES.md",
+      "size_bytes": 3722,
+      "sha256": "5e0c795c89aeeeb8842ca764693c6e65d1c4d3f5027a4deaea7a9897965cd59c",
+      "git_blob_sha1": "9c8cf4e415decd8f0da09710228c8f9fca2366ef",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REVIEW-MANIFEST.sha256",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REVIEW-MANIFEST.sha256",
+      "size_bytes": 545,
+      "sha256": "d952cdf3f739c6ea7a8ace717e33ecff022791d5ee30fe1db08b6b39d8ae693c",
+      "git_blob_sha1": "a1d8220a97f2e86904d754ee7e8a60c797f63292",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REVIEW-SUMMARY.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/REVIEW-SUMMARY.md",
+      "size_bytes": 2571,
+      "sha256": "40176d8292ca446bcfe20ae0a50168b5d5e23a0a35719c51f2b4e58a4c6341aa",
+      "git_blob_sha1": "2e2b7baf7953c642d6559400ffde1dc531182c6e",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/SCENARIO-ORACLE-REVIEW.md",
+      "repository_relative_path": "engineering_benchmark/evidence/c4.1.1-unified-execution-contract-broker-design-v2-final-review-20261222/SCENARIO-ORACLE-REVIEW.md",
+      "size_bytes": 2317,
+      "sha256": "c23e652bad6624a2107fc745923e7e08f02a4f7af93cf150727df87ab23ae6d0",
+      "git_blob_sha1": "81e10672aab9b5705a43b819ef571f92123ce297",
+      "inclusion_rationale": "V2 separated-role technical review evidence and manifest."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md",
+      "size_bytes": 1680,
+      "sha256": "418bde9c0df6bb65536f3a2ae9279ca9371e067508f058e8c2ff82ca13f909ae",
+      "git_blob_sha1": "8a4f61920deae03c46225e4eae52d6fe23ff7a9c",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/EXTERNAL-OPERATION-PROTOCOL.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/EXTERNAL-OPERATION-PROTOCOL.md",
+      "size_bytes": 3831,
+      "sha256": "205cef95256d7d51e78feb03d3ce76df9395e0ad5a44b6fbd7a70e5abeede312",
+      "git_blob_sha1": "51fc3228e7b6aeb331ab119ba9ba9742efd2b5b4",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/RECOVERY-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/RECOVERY-RECEIPT.json",
+      "size_bytes": 2978,
+      "sha256": "3c356d3fdd74312843a9dcf50485fc3e8a74d3f11194ca0c227eeac01b9c205e",
+      "git_blob_sha1": "9cd783abca54b4ed9245749e7f000b2b9cbd4de6",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/STATE-TRANSITIONS.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch1-recovery-evidence-20261222/STATE-TRANSITIONS.json",
+      "size_bytes": 6936,
+      "sha256": "f65ff1516c2a0f57e46db0d5c603fa532fc2cbb0660d0102d206726c5e719ba4",
+      "git_blob_sha1": "7c4644417563235f26db741f22a04f5eeed31ef2",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/BATCH2-PRESERVATION-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/BATCH2-PRESERVATION-RECEIPT.json",
+      "size_bytes": 4983,
+      "sha256": "d9583c3fee9a35ff5cc5cc08353233002b15acd3f07f823e8cbffe181f1a5b0a",
+      "git_blob_sha1": "f909220bebdaac85cd4f294c0b9be3dfaffe9d0b",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/CANONICAL-ENCODING.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/CANONICAL-ENCODING.md.original",
+      "size_bytes": 2632,
+      "sha256": "d70877fd1e859f2eb7ca983572bc53382a7726a7d37031942aa341c18ef451a7",
+      "git_blob_sha1": "a37ada9877073ec1465495f9d1b71e724fc052e0",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "size_bytes": 1658,
+      "sha256": "939fdba36e2fc29505aa897562ae9c6153c107ef70d57597b7e8cbcef657eb98",
+      "git_blob_sha1": "a1fc6a3a72b87c1c6b9af6a514b484815ffc89ad",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size_bytes": 4339,
+      "sha256": "2fa47dffc54d119d9e73f4abdc5b0733d78ff136f528937abb515d63d4fa52f0",
+      "git_blob_sha1": "9d826a612e2687e8703ed63ac4781048fb2ebb66",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/GRANT-SCOPE-FIELDS.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/GRANT-SCOPE-FIELDS.json.original",
+      "size_bytes": 3297,
+      "sha256": "e1313be4deed586d6262dd179b535050958364b8c8728413ba76bcbe0320c893",
+      "git_blob_sha1": "f879b9ff3e2c83707864567011f750efda880d20",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/README.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/README.md.original",
+      "size_bytes": 2115,
+      "sha256": "dd67738a81315395d0e6a65ae84dea8f46bd995029a3c4b4399bf18f9415620f",
+      "git_blob_sha1": "8ba63a499f4347ab26f194f66af55636876b368b",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch2-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size_bytes": 1479,
+      "sha256": "ca6c9f35e8f000f434c2729fdb3dca83e3c348ef023c21bbeb8b4594e37cd065",
+      "git_blob_sha1": "e1ead619b10dc9b79de3766ad757a7a2a12d31c4",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/BATCH3-RECOVERY-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/BATCH3-RECOVERY-RECEIPT.json",
+      "size_bytes": 6161,
+      "sha256": "39e5a9d6f9d1c7f143ae36ad8b8d5fa42b5cca7157c1366b99f7b874b853e6ad",
+      "git_blob_sha1": "dde2e0434edfa0a65b5b33574e6f0a72b60854b0",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "size_bytes": 3125,
+      "sha256": "7f0c2cb9cb2e5072fb6604514368ad88e739e74ec23ee455a717b37431312adb",
+      "git_blob_sha1": "e2ae2a85c07fb1fdfee1723bd4596a464362ce02",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size_bytes": 9104,
+      "sha256": "0c1d1f34706121c9114f427d1d8dfd2e9e286a80a24a3b8dcc77bfd3c6f890e7",
+      "git_blob_sha1": "26c592050a6ac13ed9ef3c3e9834228371b76293",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/README.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/README.md.original",
+      "size_bytes": 3016,
+      "sha256": "be15f4917f04dc50922bada907121f4fb594940e5532b204b73184c2888bbed7",
+      "git_blob_sha1": "187dc2f69465eec1d5628bb181db7187d02ca518",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size_bytes": 2494,
+      "sha256": "8a677eee02d87d7b015c53cf0e2acfb780d53a5ce5510c4b8e8b7215ec02624a",
+      "git_blob_sha1": "77711e6ab24b9e93a0adb69f328c4bac9beacb41",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "size_bytes": 2880,
+      "sha256": "bf7d61375baceb8580812bff9a9e1dd65a0bea7dbcdc1a9e17be50f3d63998d7",
+      "git_blob_sha1": "90b513295a1b08f251eacc6119f2e436e04805a0",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "size_bytes": 1783,
+      "sha256": "104285b79892161bd249430843f7f28c0430b5f2b855a531b3131f3a665ad6e8",
+      "git_blob_sha1": "8524a46ebfcaef3bb6c41cd5d4d6344023606eae",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch3-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "size_bytes": 8045,
+      "sha256": "1c924863d5b4b1bfcfe49244bf159b288da615a89599b7b492f544824333569a",
+      "git_blob_sha1": "968d1ff7f3b0a31ce33427a8b1ca2d31b03cc663",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BACKEND-CAPABILITIES.schema.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BACKEND-CAPABILITIES.schema.json.original",
+      "size_bytes": 5646,
+      "sha256": "3b89261023c614e9728bd4fe493bdc8ed310daab9c80397a519c90caab7975aa",
+      "git_blob_sha1": "a6594927964d083fd7afbb5105cf6eccbd24760f",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BATCH4-RECOVERY-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BATCH4-RECOVERY-RECEIPT.json",
+      "size_bytes": 7627,
+      "sha256": "b23a7033473adc9e6afcbd1ad6ada7bb1d51f2d06801bc4ee8d1efd860e0d369",
+      "git_blob_sha1": "dcefd69ce2f401aebb176e94a0e6049981425bdc",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/BROKER-STATE-MACHINE-V2.md.original",
+      "size_bytes": 4812,
+      "sha256": "46b7b6c13ddf9aabd8c3b173608fe6b4877b79e0d8c03cf9e44a8f601e4b7c0c",
+      "git_blob_sha1": "bd2b335e8bd59001d460e4646274a46530669c80",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.md.original",
+      "size_bytes": 4415,
+      "sha256": "1ca743eb55fd377edc5ec97d55e9e7b9b3c1326eecd58fd47c8fbe70f3d8a45f",
+      "git_blob_sha1": "813c432da913ec019dfa4aa96c849cb6bf3aad99",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/EXECUTION-CONTRACT-V2.schema.json.original",
+      "size_bytes": 14112,
+      "sha256": "0a9813bebb727444d0a78ae3f1765dbb3ca9f125e63ffccf76d829b122076618",
+      "git_blob_sha1": "73bc2c208a9b4c8f7aa837c6c4067b461e9aef2e",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/README.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/README.md.original",
+      "size_bytes": 4025,
+      "sha256": "15b6c927dc9ecd7f71e0ef572e3e0428e027c45f34a0ad44c8069781a760edca",
+      "git_blob_sha1": "bb023c1d45198ae003fe698499c8f3733e5fb053",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size_bytes": 3395,
+      "sha256": "af2c488728a29f3d788afba2c24bb639b038d362d36fd7ddc546901d327758ed",
+      "git_blob_sha1": "6d3a4743a9cfc64db13078a323889f96a05d2e02",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-DIMENSIONS.json.original",
+      "size_bytes": 10080,
+      "sha256": "a22c5f8d83b5a24bb2b4b7fd4c381151f8a5a6b5ab2a4741a6cebaa496e54984",
+      "git_blob_sha1": "2bd708d7f1ef7b6fea0763b434cf7ccddcf66bb0",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-INVARIANTS.md.original",
+      "size_bytes": 5891,
+      "sha256": "b9f174f32adfe4212bdd8090051830b8cd62c132c50be0ce754c952253482c04",
+      "git_blob_sha1": "d337d0bf62abd0671312c8050dd06d2143e8eeb5",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/STATE-TRANSITIONS.json.original",
+      "size_bytes": 32506,
+      "sha256": "346ae4537e1a48cc04080de442a3db2fd2991032fe16ffc0538ef74de0f1b821",
+      "git_blob_sha1": "573d24fde0ba52a37af2f265187fa8b72263af79",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/BATCH5-COMPLETION-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/BATCH5-COMPLETION-RECEIPT.json",
+      "size_bytes": 6820,
+      "sha256": "df6a227b8ef5c968fa18fde324af407e146019b2e0e80f620196384d935388d9",
+      "git_blob_sha1": "5ac75986ccd1fede5b4841b9fe1ceb83d68e3f37",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/BATCH5-RECOVERY-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/BATCH5-RECOVERY-RECEIPT.json",
+      "size_bytes": 1737,
+      "sha256": "e89e3a416094c44f58ff869ca8bf754d1617735de84225062f1c74504b22cc7e",
+      "git_blob_sha1": "515b51c08606c94c586e0c56a23e0e56cabb6bb7",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/CHANGES-FROM-V1.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/CHANGES-FROM-V1.md.original",
+      "size_bytes": 1544,
+      "sha256": "2b3115a618b39e7f5ac5f4663cddc10f1bba73e99aa9f7b262f9bccc011b80bb",
+      "git_blob_sha1": "2ea35ca1762566ff06d6b9407032b9fc266d8105",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/README.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/README.md.original",
+      "size_bytes": 4187,
+      "sha256": "1ca010ad0c20d3536d244577240bbe58beb339edcfe8d5f55b6d91c624ee0af9",
+      "git_blob_sha1": "93efff7e9038064f06c1185c5b8f49f3eebd7e1f",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-batch5-recovery-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size_bytes": 4611,
+      "sha256": "e4fbd4ed6cee3c12039bd212046e38a6ca627cd3a47d706624a16a64966cc83c",
+      "git_blob_sha1": "d03c289a650bad0d81397a2abc1afc289465b9f5",
+      "inclusion_rationale": "Recovery receipt or preserved-original evidence; included for provenance and continuity."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FAILURE-RECOVERY-MATRIX-V2.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FAILURE-RECOVERY-MATRIX-V2.md.original",
+      "size_bytes": 9058,
+      "sha256": "0bfe465174aa7fd016915f9586f693feea2d7ce349adbf8c1e001f3d3738caea",
+      "git_blob_sha1": "8ddeec4bfc1689ffbd5d96f1e00ecf89e6ee397e",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FINDING-SCENARIO-TRACEABILITY.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/FINDING-SCENARIO-TRACEABILITY.json.original",
+      "size_bytes": 38672,
+      "sha256": "1ce6734d81dbe4ee0acbe7181480b8e8b4415724065054d7767c558fe2f509ae",
+      "git_blob_sha1": "daa38b9dab86d079de44893ee17dbe94ed94053d",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/README.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/README.md.original",
+      "size_bytes": 5635,
+      "sha256": "da05e4bc0d2181935d63e5116cfa1328cadf377b328becc00bce077c34ce2b3d",
+      "git_blob_sha1": "f98acb8382a5d876a0e0f2c3ffac965d21365990",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/RECONCILIATION-RECEIPT.json",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/RECONCILIATION-RECEIPT.json",
+      "size_bytes": 6228,
+      "sha256": "7626c57dec934d91e21fe1d773bf6234ebe7032eda091c16e088e43f134ce2d5",
+      "git_blob_sha1": "e81a091730fdc87c9dec223a79ae82ce61cd2e94",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/REVIEW-FINDING-CLOSURE.json.original",
+      "size_bytes": 6090,
+      "sha256": "06ecbf7c7787b5bebada4e9efac746236d41ea625f61872d6403668032ab7c9d",
+      "git_blob_sha1": "40ba73f568f379572959ac841c1bf188e8ab25df",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/STATIC-CONSISTENCY-REPORT.md.original",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/c4.1.1-v2-final-reconciliation-evidence-20261222/STATIC-CONSISTENCY-REPORT.md.original",
+      "size_bytes": 5497,
+      "sha256": "de2b02e889556c60861663b2af28f6c848e911a682a7aa52c3f26f484491ac66",
+      "git_blob_sha1": "7c593e5b26bb69e80c93d7f7318147089a0feb11",
+      "inclusion_rationale": "Relevant reconciled evidence."
+    },
+    {
+      "local_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/candidate-skills/evidence-preserving-design-checkpoint/SKILL.md",
+      "repository_relative_path": "engineering_benchmark/assignment-drafts/candidate-skills/evidence-preserving-design-checkpoint/SKILL.md",
+      "size_bytes": 3057,
+      "sha256": "6c17d5d81092374c2f28714f38da4b0267559a8219c8a99bee7419ca4a765931",
+      "git_blob_sha1": "6475bc508d7b60135f963ddd9084e8edc8709391",
+      "inclusion_rationale": "New candidate skill draft requested by the user; explicitly remains unpromoted."
+    }
+  ],
+  "historical_copy_disposition": "All preservation copies in the six recovery evidence directories are included; no relevant recovery evidence is silently omitted.",
+  "superseded_inventory_disposition": "The earlier proposed inventory predating the candidate skill remains local and is not included; this final inventory supersedes it.",
+  "excluded_categories": [
+    "unrelated workspace artifacts",
+    "credentials",
+    "model weights",
+    "VM images",
+    "runtime logs",
+    "backup contents"
+  ],
+  "total_bytes_excluding_inventory": 769159
+}

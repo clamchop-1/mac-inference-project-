@@ -1,0 +1,33 @@
+# Unified Execution Contract and Broker Lifecycle Design V2
+
+Status: nonproduction design. No broker implementation, workload, qualification test, VM operation, or authorization is created by this package. V1 remains frozen.
+
+## Artifact authority
+
+`GRANT-SCOPE-FIELDS.json` is authoritative for request field coverage; `CANONICAL-ENCODING.md` describes the proposed scope digest. `STATE-DIMENSIONS.json` defines state vocabulary and combinations. `STATE-TRANSITIONS.json` is the sole transition oracle. `STATE-INVARIANTS.md` defines invariant checks. `EXECUTION-CONTRACT-V2.schema.json` defines request and runtime record/event structures. `BACKEND-CAPABILITIES.schema.json` defines capability qualification records. `EVIDENCE-AND-RECOVERY-V2.md` defines event chain and evidence publication/recovery. `FAILURE-RECOVERY-MATRIX-V2.md` enumerates failure dispositions. `THREAT-MODEL-V2.md` defines trust boundaries and threats. Prose introduces no additional transitions.
+
+## Progress checkpoint — Batch 4
+
+Verified the supplied Batch 3 hashes and receipt before work. Preserved all nine modified existing artifacts in `assignment-drafts/c4.1.1-v2-batch4-recovery-evidence-20261222/`. Created evidence, failure matrix and threat-model documents. Batch 1 external-operation protocol and Batch 2 grant-scope inventory/canonical encoding remain unchanged.
+
+Batch 4 defines authenticated tenant-scoped idempotency and permanent consumed-grant tombstones; a versioned append-only SHA-256 event chain with fork/gap handling and explicit privileged-storage rollback limits; staged evidence publication with independent integrity reconciliation and no workload replay; capability qualification result/lifecycle axes and impact assessment; and independent quarantine, credential-scope revocation, disposal and resource-release authority. Remote credential-provider revocation remains unsupported pending a separately qualified protocol. The request scope still covers 61 paths.
+
+Static checks: JSON parses; 34 unique transition IDs match event schema IDs; 27 invariant rows resolve to transition references; request field coverage remains complete at 61; operation outcomes and evidence/QA facts remain distinct; failure matrix has 26 scenarios. These are design consistency checks only. No runtime durability, cryptographic authenticity, power-loss behavior, backend containment, or exhaustive formal reachability has been established. V1 MEDIUM findings remain CORRECTION PROPOSED pending independent review.
+
+Artifact identities:
+
+- `EXECUTION-CONTRACT-V2.md`: `42856c60220c6461bb0061b0d7d886326e661aeac274facb55900f882f16fde1`
+- `EXECUTION-CONTRACT-V2.schema.json`: `2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065`
+- `BACKEND-CAPABILITIES.schema.json`: `baa3d5459804c2157d7c735b53953ceddca8d1e19bfd3acc3f4b1e9d9ec70416`
+- `STATE-DIMENSIONS.json`: `a52737e0a3fa8676370581476aa0fdd9e5e889a85aff03dcc8767afe120f754c`
+- `STATE-INVARIANTS.md`: `332e550ed61202a12e0dd78572b3d0ac1bf8aa7646591d178c582aec7c3f247b`
+- `STATE-TRANSITIONS.json`: `44438fb75f8b4d5858dbd9d3002bbbf9c4377ca8ceffb7ff5adb3079c4e721c6`
+- `BROKER-STATE-MACHINE-V2.md`: `1e834d981fb01b97d188d04086ecc9ca356eda011a40f9d97d834ef1e3a74aaa`
+- `EVIDENCE-AND-RECOVERY-V2.md`: `1b2dcc36869b6433e8e835ad3a15b6796e6a690ee41defe12351fcc3f6677e5b`
+- `FAILURE-RECOVERY-MATRIX-V2.md`: `e8584d2b7262baf68cc00765aa3136d8098616ea1f87ccf6d4c802336e924606`
+- `THREAT-MODEL-V2.md`: `155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f`
+- `REVIEW-FINDING-CLOSURE.json`: `e4fbd4ed6cee3c12039bd212046e38a6ca627cd3a47d706624a16a64966cc83c`
+
+Remaining: Batch 5 scenario inventory, simulated prototype specification, roadmap/open decisions, candidate lessons, full cross-artifact review, final design manifest and checkpoint inventory. Independent design review is still required. RFC 8785 normative verification and digest vectors remain pending.
+
+Preserved dispositions: Stage A fixed AD01–AD10 only accepted and authorization consumed; Stage B HOLD / NOT EXECUTED and authorization UNISSUED / UNCONSUMED; Phase 4D.1B and Track B NOT ACCEPTED; Phase 4D.2 and live benchmark inference HELD; candidate skills CANDIDATE.

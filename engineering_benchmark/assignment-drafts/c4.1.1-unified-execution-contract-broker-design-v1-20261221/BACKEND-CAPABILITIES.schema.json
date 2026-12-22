@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:inspectaitrial:backend-capabilities:v1",
+  "type":"object","additionalProperties":false,
+  "required":["backend_id","version","configuration_digest","isolation_type","capabilities"],
+  "properties":{
+    "backend_id":{"type":"string"},"version":{"type":"string"},"configuration_digest":{"type":"string","pattern":"^sha256:[0-9a-f]{64}$"},"image_digest":{"type":["string","null"]},
+    "isolation_type":{"type":"string"},
+    "capabilities":{"type":"object","additionalProperties":{"type":"object","required":["status","mechanism","semantics","evidence_refs"],"properties":{"status":{"enum":["VERIFIED","PROPOSED","UNKNOWN","UNSUPPORTED","FAILED_QUALIFICATION"]},"mechanism":{"type":"string"},"semantics":{"type":"string"},"limits":{"type":["object","null"]},"evidence_refs":{"type":"array","items":{"type":"string"}}}}},
+    "lifecycle_owner":{"type":"string"},"termination_semantics":{"type":"string"},"restart_recovery":{"type":"string"},"concurrency_model":{"type":"string"}
+  }
+}

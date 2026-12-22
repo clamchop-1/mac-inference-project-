@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inspectaitrial:c4.1.1:execution-contract:v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "digest_spec_version",
+    "request_id",
+    "attempt_id",
+    "idempotency_key",
+    "project_id",
+    "principal_id",
+    "agent",
+    "parent",
+    "operation",
+    "backend",
+    "required_capabilities",
+    "bindings",
+    "limits",
+    "authorization"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 2
+    },
+    "digest_spec_version": {
+      "const": "JCS-RFC8785-SHA256-DOMAIN-v1"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "attempt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 256
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principal_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "id",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "parent": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "session_id",
+        "sequence"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "operation": {
+      "const": "EXECUTE_ATTEMPT"
+    },
+    "backend": {
+      "type": "object",
+      "required": [
+        "backend_id",
+        "implementation_version",
+        "configuration_digest"
+      ],
+      "properties": {
+        "backend_id": {
+          "type": "string"
+        },
+        "implementation_version": {
+          "type": "string"
+        },
+        "configuration_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false
+    },
+    "required_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "required": [
+        "source_revision",
+        "input_manifest_digest",
+        "executable_digest",
+        "interpreter_identity",
+        "argv",
+        "cwd",
+        "environment_bindings",
+        "writable_scopes",
+        "worker_image_digest",
+        "isolation_policy_digest",
+        "network_policy_id",
+        "credential_scope_id",
+        "approved_policy_versions",
+        "approved_skill_versions",
+        "capability_qualification_bindings",
+        "output_constraints"
+      ],
+      "properties": {
+        "source_revision": {
+          "type": "string"
+        },
+        "input_manifest_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "executable_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "interpreter_identity": {
+          "type": "object",
+          "required": [
+            "path",
+            "digest",
+            "version"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "argv": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "environment_bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "writable_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "worker_image_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "isolation_policy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "network_policy_id": {
+          "type": "string"
+        },
+        "credential_scope_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_policy_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approved_skill_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capability_qualification_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "capability_id",
+              "qualification_digest",
+              "qualification_scope_digest"
+            ],
+            "properties": {
+              "capability_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "qualification_digest": {
+                "$ref": "#/$defs/digest"
+              },
+              "qualification_scope_digest": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "Exactly one entry per required_capabilities item, no extras; each identity is verified for pinned backend/configuration/image/policy/platform scope."
+        },
+        "output_constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "destination_id",
+              "writable_scope_ref",
+              "max_bytes"
+            ],
+            "properties": {
+              "destination_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "writable_scope_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "max_bytes": {
+                "$ref": "#/$defs/positiveInt"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "cpu_millis",
+        "memory_bytes",
+        "process_count",
+        "disk_bytes",
+        "file_bytes",
+        "output_bytes_per_stream",
+        "output_bytes_total",
+        "wall_millis",
+        "project_concurrency",
+        "agent_concurrency",
+        "execution_budget_id",
+        "inference_budget_id"
+      ],
+      "properties": {
+        "cpu_millis": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "memory_bytes": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "process_count": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "disk_bytes": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "file_bytes": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "output_bytes_per_stream": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "output_bytes_total": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "wall_millis": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "project_concurrency": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "agent_concurrency": {
+          "$ref": "#/$defs/positiveInt"
+        },
+        "execution_budget_id": {
+          "type": "string"
+        },
+        "inference_budget_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorization": {
+      "type": "object",
+      "required": [
+        "grant_id",
+        "issuer_id",
+        "scope_digest",
+        "expires_at",
+        "revocation_epoch",
+        "single_use"
+      ],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "issuer_id": {
+          "type": "string"
+        },
+        "scope_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$",
+          "description": "UTC RFC3339 profile with exactly three fractional digits and Z; semantic calendar validity is required."
+        },
+        "revocation_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "single_use": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "positiveInt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  }
+}

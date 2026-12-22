@@ -1,0 +1,13 @@
+{
+  "source_review":"C4.1.1-UNIFIED-EXECUTION-DESIGN-IR-V1-20261221",
+  "statuses":[
+    {"id":"UEC-HIGH-01","status":"CORRECTION PROPOSED","artifacts":["EXTERNAL-OPERATION-PROTOCOL.md","STATE-TRANSITIONS.json","STATE-DIMENSIONS.json"],"static":"intent precedes each side-effect operation; three-way result and race ordering specified; independent review still required"},
+    {"id":"UEC-HIGH-02","status":"CORRECTION PROPOSED","artifacts":["GRANT-SCOPE-FIELDS.json","CANONICAL-ENCODING.md","EXECUTION-CONTRACT-V2.schema.json"],"static":"field coverage and canonical encoding declared; external RFC text not verified and independent review still required"},
+    {"id":"UEC-HIGH-03","status":"CORRECTION PROPOSED","artifacts":["STATE-DIMENSIONS.json","STATE-TRANSITIONS.json"],"static":"orthogonal dimensions and machine transition names drafted; consistency checks pending"},
+    {"id":"UEC-MED-01","status":"CORRECTION PROPOSED","artifacts":["EXECUTION-CONTRACT-V2.md","BROKER-STATE-MACHINE-V2.md"]},
+    {"id":"UEC-MED-02","status":"CORRECTION PROPOSED","artifacts":["EVIDENCE-AND-RECOVERY-V2.md"]},
+    {"id":"UEC-MED-03","status":"CORRECTION PROPOSED","artifacts":["BACKEND-CAPABILITIES-V2.schema.json"]},
+    {"id":"UEC-MED-04","status":"CORRECTION PROPOSED","artifacts":["STATE-TRANSITIONS.json","EVIDENCE-AND-RECOVERY-V2.md"]},
+    {"id":"UEC-LOW-01","status":"CORRECTION PROPOSED","artifacts":["QUALIFICATION-ROADMAP-V2.md","SIMULATED-PROTOTYPE-SPECIFICATION.md"]}
+  ]
+}
