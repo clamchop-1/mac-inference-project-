@@ -1,0 +1,34 @@
+{
+  "artifact_type": "single-use operator exception for qualification bootstrap",
+  "recorded_at_utc": "2026-12-23T22:44:02Z",
+  "authority": "Explicit operator decision in C4.1.1 — Resolve Qualification Bootstrap Dependency and Execute Pure Controller Tests",
+  "scope": {
+    "purpose": "One bounded execution attempt for exactly the 33 methods in PURE-TEST-INVENTORY.json to qualify the P0-A controller candidate.",
+    "controller_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "test_source_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "inventory_sha256": "9b0ae03b6c3ce14404b58b458df6da189a5bc32a57db40e1d06ea5a9a3506416",
+    "interpreter_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "interpreter_version_architecture": "CPython 3.13.18 arm64",
+    "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests",
+    "execution_mechanism": "/usr/bin/timeout SHA-256 9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d; output cap via /usr/bin/head SHA-256 1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777",
+    "limits": {"timeout_seconds": 30, "term_then_kill_after_seconds": 2, "captured_output_max_bytes_including_sentinel": 1048577},
+    "evidence_directory": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/attempt-01"
+  },
+  "rationale": "Without this one-time exception, qualification of a bounded test controller depends on an already qualified watchdog, while qualification tests themselves require a watchdog. The local documented system timeout utility and byte-capped output capture provide an independently reviewable finite mechanism for these pure tests; no controller workload or process integration test is in scope.",
+  "conditions": [
+    "Use only the exact explicit 33-test identifier list; no discovery.",
+    "Use the existing approved .venv-p0 and exact interpreter identity.",
+    "Use an empty controlled environment and private synthetic temporary fixtures.",
+    "Run one attempt only; no automatic retry or correction loop.",
+    "Do not run any of the eight integration-class tests or any P0-A parser test.",
+    "Capture no more than 1 MiB plus one sentinel byte; treat the sentinel as incomplete/failure.",
+    "Preserve all output and failure evidence; verify runner termination after abnormal outcome.",
+    "This exception does not alter the skill, qualify the controller, or authorize future runs."
+  ],
+  "consumption": {
+    "status": "BOUND AND CONSUMED FOR ATTEMPT-01 BEFORE LAUNCH",
+    "consumed_at_utc": "2026-12-23T22:44:02Z",
+    "launch_state_at_recording": "not yet started",
+    "retry_permitted": false
+  }
+}

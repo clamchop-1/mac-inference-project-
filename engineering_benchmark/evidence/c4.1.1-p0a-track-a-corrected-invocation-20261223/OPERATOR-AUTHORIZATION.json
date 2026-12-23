@@ -1,0 +1,15 @@
+{
+  "artifact_type": "new one-time Track A pure-test batch authorization",
+  "authority": "Explicit operator decision in C4.1.1 — Correct Test Runner Invocation and Execute P0-A Pure Tests",
+  "recorded_at_utc": "2026-12-23T23:24:04Z",
+  "scope": {
+    "parser": {"count": 33, "source_sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91", "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests", "inventory": "exact 33 identifiers from PURE-TEST-INVENTORY.json"},
+    "fake_controller": {"count": 1, "source_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4", "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests", "identifier": "test_p0a_controller_qualification.ControllerSupervisedIntegrationQualificationTests.test_ambiguous_group_cleanup_is_inconclusive"},
+    "excluded": "Seven real-process controller tests; any additional test, discovery, parser/controller workload, backend, production activity, or retry."
+  },
+  "mechanism": {"timeout_sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d", "head_sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777", "timeout_seconds": 30, "kill_after_seconds": 2, "output_limit_including_sentinel": 1048577},
+  "previous_batch": "Consumed by prior failed parser invocation; this is a new authorization.",
+  "consumption": {"status": "BOTH SINGLE-USE ATTEMPTS CONSUMED AND COMPLETED PASSING", "parser_consumed_at_utc": "2026-12-23T23:26:19Z", "fake_controller_consumed_at_utc": "2026-12-23T23:29:20Z", "parser_attempt": "p0a-track-a-corrected-parser-20261223-attempt-01 — 33 intended methods passed", "fake_controller_attempt": "p0a-track-a-corrected-controller-fake-20261223-attempt-01 — one fake-process method passed", "retry_permitted": false},
+  "policy_change": false,
+  "retry": false
+}

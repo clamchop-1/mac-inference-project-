@@ -1,0 +1,26 @@
+{
+  "status": "append-only continuity update; prior bytes preserved in verified local snapshots",
+  "artifacts": {
+    "STATE.md": {
+      "before_sha256": "da224a6d225a0b8dd32a665ed7c769d72e4ddbea5953f22f90f98c7e4184d299",
+      "before_bytes": 317870,
+      "snapshot": "continuity-before/STATE.md",
+      "after_sha256": "0437310cd6526be33f823eaa21792f46c5f57a8cf6ab73e89836a6de124d37a3",
+      "after_bytes": 318995
+    },
+    "SESSIONS.md": {
+      "before_sha256": "f2c59cf302872dfb761c2ee7563f5ec9bc5fbc3679be79c2626537a18d3c5ae2",
+      "before_bytes": 245583,
+      "snapshot": "continuity-before/SESSIONS.md",
+      "after_sha256": "9d59d94c6c2abd4a5c9a62ccaee8d58ee0f1204ec8955e737dbd42591e0f5e8b",
+      "after_bytes": 246708
+    },
+    "EVIDENCE.md": {
+      "before_sha256": "bf90058910b9f53b4e78a2fc421f6f20fc6f4c1ddbedcaa41d6c3616018a123f",
+      "before_bytes": 126565,
+      "snapshot": "continuity-before/EVIDENCE.md",
+      "after_sha256": "f9339f9d1963b61537c0fbeea7c7768ed6a49a79f47f63f3002792b943f61765",
+      "after_bytes": 127690
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "artifact_type": "Track A pure-test post-run verification",
+  "recorded_at_utc": "2026-12-23T23:31:22Z",
+  "parser_source_and_controller_source_hashes_unchanged": true,
+  "approved_interpreter": "CPython 3.13.18 arm64; executable SHA-256 506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+  "venv": {"include_system_site_packages": false, "distribution_versions_unchanged": {"jsonschema": "4.26.0", "attrs": "26.1.0", "jsonschema-specifications": "2025.9.1", "referencing": "0.37.0", "rpds-py": "2026.9.1", "pip": "26.2.2"}, "pip_check": "No broken requirements found."},
+  "test_directories": {"parser": "Only test_request_parsing.py; no unexpected importable files.", "controller": "Only test_p0a_controller_qualification.py; no unexpected importable files."},
+  "runner_processes": {"parser_pid_28628": "No row on read-only post-run ps query.", "controller_pid_28824": "No row on read-only post-run ps query."},
+  "real_process_controller_tests": "Seven remain unexecuted."
+}

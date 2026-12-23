@@ -1,0 +1,15 @@
+{
+  "artifact_type": "previous parser invocation failure verification",
+  "prior_package": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223",
+  "manifest_sha256": "973ac206a459bfcfb8b85529d5f03b75ca61518ae61785d648af05e49f4888dd",
+  "manifest_entries": 15,
+  "inventoried_bytes": 49916,
+  "final_receipt_sha256": "5caf75c2a37437996d27efc40d37a6a1a66c0332da079456f24490b5b1e20e37",
+  "output_sha256": "dbd2472ac76263ce932ed707dd1c0997ae3736bbc85248774e26f4474df49030",
+  "actual_working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+  "required_working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "actual_identifiers": "33 explicit test_request_parsing.<class>.<method> arguments",
+  "loader_result": "Ran 33 unittest FailedTest placeholders; 33 errors, zero parser methods started; ModuleNotFoundError: No module named test_request_parsing",
+  "classification": "Runner invocation/import failure, not a parser assertion failure.",
+  "prior_evidence_preserved": true
+}

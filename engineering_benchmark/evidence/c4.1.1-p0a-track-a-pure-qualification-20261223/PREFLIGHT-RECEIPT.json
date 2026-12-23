@@ -1,0 +1,18 @@
+{
+  "artifact_type": "Track A bounded pure-test preflight receipt",
+  "recorded_at_utc": "2026-12-23T23:14:03Z",
+  "status": "PREFLIGHT COMPLETE — TESTS NOT YET STARTED",
+  "workspace": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+  "account": {"name": "clamchop", "uid": 501, "gid": 20},
+  "verified": [
+    "All three named prior evidence manifests and every entry match their identities; previous pure controller evidence totals 8 entries/28,635 bytes and integration assessment totals 5 entries/18,215 bytes.",
+    "All five P0-A parser source/test file identities match the implementation report; controller and controller-test identities match the authorized baseline.",
+    "Approved CPython 3.13.18 arm64 executable SHA-256 matches; .venv-p0 resolves to that interpreter, system site packages are disabled, exact six installed distribution versions are present, and pip check reports no broken requirements.",
+    "The parser test source declares exactly 33 methods. Static inspection of imports, setup/teardown, fixtures, and calls found process-free, in-memory deterministic parser tests with bounded parser inputs.",
+    "The selected controller test uses a FakeChild, patches process-group signaling, and calls only direct-child fake cleanup; no child workload is created. Seven real-process tests are excluded.",
+    "The prior successful /usr/bin/timeout plus /usr/bin/head mechanism identities match; exact local timeout manual identity is 968c31798dc40856f1bf6a496eb8ad4df12033b063217e70f38286bbde6cbc48. The 30-second deadline, 2-second KILL escalation, explicit IDs, empty child environment, 1 MiB plus sentinel capture, and post-run direct-runner verification are bound.",
+    "Fresh evidence and attempt directories are canonical, owner UID 501, mode 0700, non-symlink, and no extended ACL marker is present. Both attempt directories are empty. Source/test files and the venv are unchanged."
+  ],
+  "test_inventories": {"parser_expected": 33, "fake_controller_expected": 1, "real_process_controller_excluded": 7},
+  "execution": {"started": false, "authorization_consumed": false, "retry_policy": "No automatic retry; any failed or ambiguous attempt ends this authorization."}
+}

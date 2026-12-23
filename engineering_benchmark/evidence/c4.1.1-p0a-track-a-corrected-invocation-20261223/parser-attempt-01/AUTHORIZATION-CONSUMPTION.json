@@ -1,0 +1,11 @@
+{
+  "artifact_type": "parser suite single-use authorization consumption",
+  "attempt_id": "p0a-track-a-corrected-parser-20261223-attempt-01",
+  "recorded_at_utc": "2026-12-23T23:26:19Z",
+  "operator_assignment": "C4.1.1 — Correct Test Runner Invocation and Execute P0-A Pure Tests",
+  "inventory_sha256": "d5b0d592b804e090dfb62eb8b84f5c582a31f56b7b3e4ae99c464700b1146a28",
+  "command_file_sha256": "420f530a61ea86196875338adfd680a2d58d115c5d41ddfb867c795df53657b4",
+  "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "status": "CONSUMED BEFORE LAUNCH",
+  "retry_permitted": false
+}

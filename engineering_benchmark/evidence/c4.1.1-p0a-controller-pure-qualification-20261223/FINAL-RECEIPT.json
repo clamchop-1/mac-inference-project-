@@ -1,0 +1,59 @@
+{
+  "artifact_type": "P0-A pure controller qualification final receipt",
+  "status": "PURE CONTROLLER TESTS EXECUTED — ALL PASS — READY FOR INTEGRATION QUALIFICATION REVIEW",
+  "recorded_date": "2026-12-23",
+  "baseline": {
+    "controller_sha256_before_and_after": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "test_source_sha256_before_and_after": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "previous_correction_manifest_sha256": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+    "previous_correction_receipt_sha256": "3d3d2bbeb429ab0d645e3f68f691af52665523c9ad11e8346f509535f5fe9464",
+    "parser_source_test_files_unchanged": 5,
+    "interpreter_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "venv": "CPython 3.13.18 arm64; include-system-site-packages=false; approved five-package dependency closure plus pip 26.2.2"
+  },
+  "bootstrap_exception": {
+    "artifact": "OPERATOR-BOOTSTRAP-EXCEPTION.json",
+    "status": "CONSUMED ONCE FOR ATTEMPT-01",
+    "policy_modified": false,
+    "scope": "Exactly 33 explicit pure controller test identifiers; no integration or parser tests."
+  },
+  "execution": {
+    "attempt_id": "p0a-controller-pure-qualification-20261223-attempt-01",
+    "expected": 33,
+    "actual": 33,
+    "passed": 33,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "unittest_elapsed_seconds": 0.009,
+    "tool_observed_wall_seconds": 0.058667,
+    "configured_timeout_seconds": 30,
+    "timeout_reached": false,
+    "pipeline_exit_status": 0,
+    "timeout_reported_child_exit": 0,
+    "timeout_reported_pid": 25128,
+    "post_run_pid_check": "PID absent; no process entry returned.",
+    "output_bytes": 5885,
+    "output_sha256": "40c57d4591a0c85bf3c44420f3e6d7e404daf641ee16bfe88decd9607c6abf21",
+    "output_limit_bytes_including_sentinel": 1048577,
+    "exact_inventory_match": true,
+    "automatic_retry": false
+  },
+  "not_executed": {
+    "synthetic_child_integration_tests": 8,
+    "p0a_parser_tests": 33,
+    "controller_workload_executed": false,
+    "backend_or_production_activity_performed": false
+  },
+  "next_gate": "Review the actual controller and this one-run evidence; separately establish a suitable existing external supervision and process-cleanup mechanism before authorizing any integration case. The used timeout mechanism is not adequate evidence for controller-created separate sessions.",
+  "candidate_lessons": "Bootstrap dependency and E0-E3 risk classification recorded only as candidate proposals; no skill or policy promotion.",
+  "evidence_manifest": {
+    "path": "EVIDENCE-MANIFEST.sha256",
+    "sha256": "2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+    "entries": 8,
+    "inventoried_bytes": 28635,
+    "receipt_and_manifest_self_hash_excluded_to_avoid_circularity": true
+  }
+}

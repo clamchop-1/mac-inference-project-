@@ -1,0 +1,10 @@
+{
+  "artifact_type": "Track A and Track B separation decision",
+  "recorded_at_utc": "2026-12-23T23:14:03Z",
+  "authority": "Operator assignment C4.1.1 — Decouple Pure Contract Qualification from Real-Process Controller Qualification",
+  "track_a": "Pure contract and simulated broker engineering; separately reviewed, bounded, explicitly authorized pure-test execution is permitted.",
+  "track_b": "Real-process controller lifecycle and external execution supervision remains incomplete and held.",
+  "policy": "The bounded-test-execution skill remains unchanged.",
+  "bootstrap_exception": "One-time, fixed batch limited to 33 P0-A parser tests and one verified fake-process controller test. No real-process integration tests.",
+  "track_b_status": "HELD — seven real-process controller tests unexecuted; their eventual acceptance criteria and external supervision requirements remain in force."
+}

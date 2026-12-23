@@ -1,0 +1,62 @@
+{
+  "artifact_type": "single permitted pure controller qualification attempt result",
+  "attempt_id": "p0a-controller-pure-qualification-20261223-attempt-01",
+  "status": "COMPLETED — ALL SELECTED PURE TESTS PASS",
+  "test_source": "engineering_benchmark/prototypes/bounded_test_controller_v1/tests/test_p0a_controller_qualification.py",
+  "test_source_sha256_before_and_after": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+  "controller_sha256_before_and_after": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+  "explicit_test_inventory": {
+    "path": "PURE-TEST-INVENTORY.json",
+    "sha256": "9b0ae03b6c3ce14404b58b458df6da189a5bc32a57db40e1d06ea5a9a3506416",
+    "expected_count": 33,
+    "actual_reported_count": 33,
+    "actual_identifiers_match_inventory_in_order": true
+  },
+  "invocation": {
+    "shell": "/bin/zsh with pipefail enabled",
+    "cwd": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests",
+    "runner": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python -B -m unittest -v",
+    "selection": "Each of the 33 full test_p0a_controller_qualification.ControllerPureQualificationTests.<method> identifiers in the hash-pinned inventory was passed explicitly; no discovery was used.",
+    "external_bound": "/usr/bin/timeout -v -k 2s 30s",
+    "output_bound": "/usr/bin/head -c 1048577 > attempt-01/runner-output.bin"
+  },
+  "controlled_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "HOME": "attempt-01",
+    "TMPDIR": "attempt-01"
+  },
+  "results": {
+    "passed": 33,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "summary": "Ran 33 tests in 0.009s; OK",
+    "unittest_reported_elapsed_seconds": 0.009,
+    "tool_observed_full_command_wall_seconds": 0.058667,
+    "timeout_reached": false,
+    "pipeline_exit_status": 0,
+    "timeout_reported_child": "pid=25128, exit=0"
+  },
+  "output": {
+    "path": "attempt-01/runner-output.bin",
+    "streams": "stdout and stderr combined",
+    "bytes": 5885,
+    "cap_bytes_including_overflow_sentinel": 1048577,
+    "sha256": "40c57d4591a0c85bf3c44420f3e6d7e404daf641ee16bfe88decd9607c6abf21",
+    "complete_within_cap": true
+  },
+  "cleanup": {
+    "direct_test_runner_status_reported_by_timeout": "exit 0",
+    "post_run_ps_query_for_pid_25128": "no process entry; command exited 1 with empty output",
+    "temporary_fixture_cleanup": "Attempt directory contains only runner-output.bin; TemporaryDirectory fixtures left no child paths.",
+    "uncertainty": "No timeout or cancellation occurred. Direct child completion and absence were observed; no descendant workload was launched by the selected tests."
+  },
+  "excluded_tests": {"synthetic_child_integration": 8, "p0a_parser_tests": 33},
+  "retry": "No retry performed or authorized."
+}

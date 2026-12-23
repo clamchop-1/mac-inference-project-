@@ -1,0 +1,47 @@
+{
+  "artifact_type": "P0-A test controller implementation preflight receipt",
+  "recorded_at_utc": null,
+  "recorded_at_note": "Written before controller and qualification-test source files. Exact wall-clock time was not sampled at write time and is not backfilled; current integrity verification occurred at 2026-12-23T21:49:19Z.",
+  "status": "PREFLIGHT COMPLETE BEFORE CONTROLLER AND QUALIFICATION-TEST SOURCE WRITES",
+  "workspace": {
+    "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+    "owner": "clamchop",
+    "uid": 501,
+    "observed_parent_modes": "engineering_benchmark/prototypes and simulated_broker_v1 are UID 501, mode 0700; engineering_benchmark/evidence is UID 501, mode 0700",
+    "symlink_boundary": "candidate root paths are beneath verified workspace parents; planned controller and evidence destinations were absent before creation"
+  },
+  "authoritative_inputs": {
+    "gate_manifest_sha256": "dfa9f2da2e81e057cd2a45a8794a979b113eea54a08330f63df39b86c136d3fc",
+    "profile_sha256": "dfb4471743005befb8ebbd5c2bc2c60c3da1aecfd6e62150f5dcefd29c1dd622",
+    "controller_assignment_sha256": "6bac5dfdde6bd64f03d85956811ba02f0eb0880967a5bfdb4940baa4e5c3bb93",
+    "skill_sha256": "1fca5c7fd947b147e854592bd91a3d8b38d4757e12ff458154d54315d0491967",
+    "v24_controller_reference_sha256": "b2c835faf1720551480c9141d5765a2f49f6e194d5940a72e970f0a59b5d15e2",
+    "p0a_manifest_sha256": "5a0928ae25d28c12c4cf140af85f2abed480a7c1be595045bdb4440b0614913f"
+  },
+  "p0a_file_identities_verified": 5,
+  "interpreter": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "version": "CPython 3.13.18",
+    "architecture": "arm64"
+  },
+  "environment": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+    "venv_interpreter_resolves_to_approved_interpreter": true,
+    "include_system_site_packages": false,
+    "distribution_versions": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1"
+    }
+  },
+  "permitted_new_paths": [
+    "engineering_benchmark/prototypes/bounded_test_controller_v1/p0a_controller.py",
+    "engineering_benchmark/prototypes/bounded_test_controller_v1/tests/test_p0a_controller_qualification.py",
+    "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/"
+  ],
+  "existing_output_collision_check": "controller root and evidence root absent; parser and test outputs are excluded and remain untouched",
+  "execution_status": "No controller, controller qualification test, or P0-A parser test was executed."
+}

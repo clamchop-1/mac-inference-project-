@@ -1,0 +1,17 @@
+{
+  "artifact_type": "P0-A Track A pure qualification final receipt",
+  "status": "C. PARTIAL — SPECIFIC EXECUTION FAILURE; ONE-TIME BATCH CONSUMED",
+  "recorded_at_utc": "2026-12-23T23:19:18Z",
+  "operator_decision": "Track A pure engineering is separated from Track B real-process controller qualification; governing skill unchanged; exact one-time pure-test batch authorized.",
+  "baseline_verified": true,
+  "eligible_inventory": {"parser_methods": 33, "fake_process_controller_methods": 1, "real_process_controller_methods_excluded": 7},
+  "parser_attempt": {"attempt_id": "p0a-track-a-parser-20261223-attempt-01", "status": "FAILED BEFORE TEST METHODS", "actual_test_methods_executed": 0, "unittest_loader_errors": 33, "cause": "Incorrect working directory: workspace root instead of parser tests directory.", "output_sha256": "dbd2472ac76263ce932ed707dd1c0997ae3736bbc85248774e26f4474df49030", "output_bytes": 21907, "timeout_exit_status": 1, "direct_runner_absent_on_postcheck": true},
+  "controller_fake_attempt": {"attempt_id": "p0a-track-a-controller-fake-20261223-attempt-01", "status": "NOT LAUNCHED — batch stopped after first attempt failure"},
+  "source_and_environment": "All five parser source/test hashes, controller hashes, selected interpreter, venv configuration, and installed package versions remained unchanged; pip check clean.",
+  "real_process_track": "Track B remains held; seven real-process tests unexecuted; prior separate-session cleanup, PID/PGID identity, startup deadline, and supervision limitations remain unresolved.",
+  "retry": "No retry, correction, or rerun was performed. Any new run requires a new exact operator authorization and fresh preflight.",
+  "qwen4_acceptance_review": "Not prepared because parser methods did not execute successfully.",
+  "evidence_manifest": {"path": "EVIDENCE-MANIFEST.sha256", "sha256": "973ac206a459bfcfb8b85529d5f03b75ca61518ae61785d648af05e49f4888dd", "entries": 15, "inventoried_bytes": 49916, "excludes_final_receipt_and_itself_to_avoid_circular_identity": true},
+  "manifest_note": "This receipt has its own separately reported SHA-256 and is not included in the manifest to avoid circular identity.",
+  "candidate_lessons": "Recorded as candidate only; no skill or policy promotion."
+}

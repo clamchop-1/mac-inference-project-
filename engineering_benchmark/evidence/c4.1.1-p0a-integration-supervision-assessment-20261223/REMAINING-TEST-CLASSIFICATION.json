@@ -1,0 +1,101 @@
+{
+  "artifact_type": "static classification of eight remaining controller qualification methods",
+  "source_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+  "existing_class_inventory_unchanged": true,
+  "reclassified_pure_fake_case": {
+    "id": "test_ambiguous_group_cleanup_is_inconclusive",
+    "classification": "PURE FAKE-PROCESS UNIT TEST",
+    "evidence": "Constructs a local FakeChild object; patches _signal_owned_group; calls _stop_and_reap directly. Does not call Popen or _run_child and launches no OS process.",
+    "module_setup": "Imports standard-library modules and imports controller source by file location. Controller main is guarded by __name__ == '__main__'. No custom unittest setup or teardown methods exist.",
+    "execution": "NOT EXECUTED; the previous one-time exception was bound to the 33 named pure-class cases and is consumed."
+  },
+  "real_process_cases": [
+    {
+      "id":"test_normal_synthetic_child_completion_and_direct_reap",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","print('fixed synthetic')"],
+      "child_limit_seconds":5.0,
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"COMPLETED; direct child reaped; fixed output observed"
+    },
+    {
+      "id":"test_nonzero_synthetic_child_exit_is_reported",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","raise SystemExit(7)"],
+      "child_limit_seconds":5.0,
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"TEST_FAILED; exit code 7"
+    },
+    {
+      "id":"test_output_limit_stops_child_and_marks_truncation",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","import os; os.write(1, b'x'*65536)"],
+      "child_limit_seconds":5.0,
+      "output_limit_bytes":512,
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"OUTPUT_LIMIT; 512 bytes retained; truncated; direct child reaped"
+    },
+    {
+      "id":"test_cancellation_is_recorded_and_child_reaped",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","import time; time.sleep(5)"],
+      "child_limit_seconds":5.0,
+      "cancellation":"injected callback returns true immediately after launch",
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"CANCELLED; direct child reaped"
+    },
+    {
+      "id":"test_kill_escalation_is_reported_when_child_ignores_term",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(5)"],
+      "child_limit_seconds":0.1,
+      "term_grace_seconds":0.1,
+      "reap_allowance_seconds":0.5,
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"TIMED_OUT; KILL_GROUP reported; direct child reaped"
+    },
+    {
+      "id":"test_unverified_group_cleanup_is_inconclusive",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","import time; time.sleep(5)"],
+      "child_limit_seconds":5.0,
+      "cancellation":"injected callback returns true",
+      "mock":"_signal_owned_group returns false; direct-child fallback is used",
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"INCONCLUSIVE; direct child reaped; group signal unverified"
+    },
+    {
+      "id":"test_timeout_uses_term_then_kill_and_reaps_direct_child",
+      "executable":"sys.executable (the approved venv Python)",
+      "argv_suffix":["-I","-S","-B","-c","import time; time.sleep(5)"],
+      "child_limit_seconds":0.1,
+      "term_grace_seconds":0.1,
+      "reap_allowance_seconds":0.2,
+      "count":"one child, sequential",
+      "session":"start_new_session=True; child is a new session and process-group leader",
+      "descendants":"none in source-defined child code",
+      "expected":"TIMED_OUT; direct child reaped; group signal verified",
+      "coverage_note":"Despite the test name, assertions do not require KILL_GROUP. The child uses default SIGTERM disposition and may terminate on initial TERM. The separate ignore-TERM test covers escalation."
+    }
+  ],
+  "shared_process_behavior": {
+    "start_new_session": true,
+    "expected_initial_pid_pgid_sid_relationship": "PID == PGID == SID, checked after spawn",
+    "maximum_concurrent_children": 1,
+    "actual_controller_child_descendants": "None in the seven literal child programs; they only print, exit, write, sleep, or install SIGTERM ignore.",
+    "environment": {"PATH":"/usr/bin:/bin","LC_ALL":"C"},
+    "working_directory": "Path.cwd(), the test directory"
+  }
+}

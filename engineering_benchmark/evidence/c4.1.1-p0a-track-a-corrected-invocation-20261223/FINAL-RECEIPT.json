@@ -1,0 +1,13 @@
+{
+  "artifact_type": "C4.1.1 corrected P0-A pure-test qualification receipt",
+  "status": "A. ALL 33 PARSER TESTS PASS — REMAINING FAKE-PROCESS TEST PASSES — READY FOR P0-A ACCEPTANCE REVIEW",
+  "recorded_at_utc": "2026-12-23T23:31:22Z",
+  "failed_attempt": {"preserved": true, "manifest_sha256": "973ac206a459bfcfb8b85529d5f03b75ca61518ae61785d648af05e49f4888dd", "classification": "33 loader errors from incorrect cwd; no parser method ran; not assertion failures"},
+  "new_batch": {"authorization": "New operator authorization recorded in OPERATOR-AUTHORIZATION.json; each attempt consumed before its launch; no retry.", "parser": {"expected": 33, "loaded": 33, "executed": 33, "passed": 33, "loader_errors": 0, "assertion_failures": 0, "runtime_errors": 0, "skips": 0, "expected_failures": 0, "unexpected_successes": 0, "timeout": false, "exit_status": 0, "output_sha256": "e7f3520c224bed4d824644f17b234681480ad76934711fb4547da0387cb2b2af", "unittest_elapsed_seconds": 0.028, "runner_pid_absent": true}, "fake_process_controller": {"expected": 1, "loaded": 1, "executed": 1, "passed": 1, "loader_errors": 0, "failures": 0, "errors": 0, "skips": 0, "timeout": false, "exit_status": 0, "output_sha256": "928e1cc372c1cea24659e0bdcd5f143668c3c22fffebe8d597f760c815ffe9a5", "unittest_elapsed_seconds": 0.0, "runner_pid_absent": true}},
+  "source_and_environment": "All source/test identities remained unchanged. CPython 3.13.18 arm64 and .venv-p0 package versions verified unchanged; pip check clean.",
+  "controller_track_b": "Seven real-process controller integration tests remain held and unexecuted. This batch does not qualify controller real-process lifecycle behavior.",
+  "p0a_acceptance": "Implementation is ready for focused Qwen4 review; independent acceptance remains pending.",
+  "p0b": "Not started.",
+  "evidence_manifest": {"path": "EVIDENCE-MANIFEST.sha256", "sha256": "b5c7487be0a37290bd892c5dd337cc84c58ba2db39099eb2c8259cd9d3214589", "entries": 16, "inventoried_bytes": 30396, "excludes_final_receipt_and_itself_to_avoid_circular_identity": true},
+  "candidate_lessons": "Recorded as candidate only; no skill or policy promotion."
+}

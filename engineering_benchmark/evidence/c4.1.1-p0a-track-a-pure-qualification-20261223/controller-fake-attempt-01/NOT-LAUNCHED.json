@@ -1,0 +1,9 @@
+{
+  "artifact_type": "fake-process controller test attempt disposition",
+  "attempt_id": "p0a-track-a-controller-fake-20261223-attempt-01",
+  "authorized_inventory_count": 1,
+  "status": "NOT LAUNCHED",
+  "reason": "The parser attempt failed before test methods and the operator instruction requires stopping after any failure; no automatic correction or retry loop is authorized.",
+  "controller_test_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+  "seven_real_process_tests": "NOT LAUNCHED AND REMAIN HELD"
+}

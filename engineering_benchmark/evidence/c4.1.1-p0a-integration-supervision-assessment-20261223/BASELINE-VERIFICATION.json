@@ -1,0 +1,29 @@
+{
+  "artifact_type": "read-only P0-A integration supervision assessment baseline",
+  "recorded_date": "2026-12-23",
+  "verified": {
+    "controller_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "qualification_tests_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "pure_qualification_manifest_sha256": "2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+    "pure_qualification_manifest_entries": 8,
+    "pure_qualification_manifest_bytes": 28635,
+    "pure_qualification_receipt_sha256": "0e911cf78e25db655fee77dfc49cf9a51cb5f14e0f8a388654f2119a0d148881",
+    "controller_correction_manifest_sha256": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+    "parser_files_verified_unchanged": [
+      {"path":"engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py","sha256":"e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f"},
+      {"path":"engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py","sha256":"a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd"},
+      {"path":"engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py","sha256":"10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423"},
+      {"path":"engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py","sha256":"54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b"},
+      {"path":"engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py","sha256":"7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91"}
+    ],
+    "pure_test_results": {"expected":33,"actual":33,"passed":33,"failures":0,"errors":0,"skips":0},
+    "source_changes_in_this_assessment": false,
+    "test_execution_in_this_assessment": false,
+    "launchd_job_created_or_started": false
+  },
+  "qwen4_review_provenance": {
+    "status": "Operator-supplied cross-model review; no standalone controller-integration review transcript found in the inspected local evidence.",
+    "claims_adjudicated": ["pre-spawn identity availability","PID reuse","short-lived child safety","macOS timeout semantics"],
+    "organizational_independence_claimed": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "artifact_type": "fixed Track A pure-test execution profile",
+  "profile_id": "c4.1.1-p0a-track-a-pure-parser-and-fake-cleanup-v1",
+  "status": "ONE-TIME OPERATOR-AUTHORIZED BATCH — NO GENERAL EXECUTION AUTHORITY",
+  "interpreter": {"path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python", "base_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d", "version": "CPython 3.13.18", "architecture": "arm64"},
+  "mechanism": {"timeout": "/usr/bin/timeout", "timeout_sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d", "head": "/usr/bin/head", "head_sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777", "documented_timeout": "30 seconds with SIGKILL escalation after 2 seconds", "capture": "1,048,577 bytes maximum including one overflow sentinel; reaching sentinel is incomplete/failure"},
+  "parent_cwd_parser": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "parent_cwd_controller_fake": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests",
+  "controlled_child_environment": {"HOME": "the corresponding private attempt directory", "TMPDIR": "the corresponding private attempt directory", "PATH": "/usr/bin:/bin", "LC_ALL": "C", "LANG": "C", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1", "PYTHONPATH_parser_only": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1"},
+  "attempts": [
+    {"attempt_id": "p0a-track-a-parser-20261223-attempt-01", "inventory": "33 explicit parser test identifiers", "evidence": "parser-attempt-01/runner-output.bin"},
+    {"attempt_id": "p0a-track-a-controller-fake-20261223-attempt-01", "inventory": "one explicit fake-process test identifier", "evidence": "controller-fake-attempt-01/runner-output.bin"}
+  ],
+  "limitations": ["This is a process-free workload profile. The timeout's default process-group behavior is not claimed as general descendant containment.", "No independent bound on timeout utility startup or absolute end-to-end wall time is claimed.", "Actual test counts and passing status must be established from complete output, exit status, timeout state, and process check."]
+}

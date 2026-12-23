@@ -1,0 +1,22 @@
+{
+  "artifact_type": "corrected Track A pure-test invocation preflight",
+  "recorded_at_utc": "2026-12-23T23:24:04Z",
+  "status": "PREFLIGHT COMPLETE — NO TEST RUN STARTED",
+  "previous_failure_verified": true,
+  "working_directory_and_import_preflight": "WORKING-DIRECTORY-AND-IMPORT-PREFLIGHT.md",
+  "workdir_field": "The execution tool call must use exact fixed workdir; verified separately with pwd -P at each destination.",
+  "source_identities": {
+    "parser_package_init": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f",
+    "contract_package_init": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd",
+    "typed_records": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423",
+    "parser": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b",
+    "parser_tests": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+    "controller": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "controller_tests": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4"
+  },
+  "runtime": {"approved_base_interpreter_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d", "CPython": "3.13.18 arm64", "venv_include_system_site_packages": false, "packages": {"jsonschema": "4.26.0", "attrs": "26.1.0", "jsonschema-specifications": "2025.9.1", "referencing": "0.37.0", "rpds-py": "2026.9.1", "pip": "26.2.2"}, "pip_check": "No broken requirements found."},
+  "tools": {"timeout_sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d", "head_sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777", "timeout_manual_sha256": "968c31798dc40856f1bf6a496eb8ad4df12033b063217e70f38286bbde6cbc48"},
+  "attempt_paths": {"parser": "owner UID 501, mode 0700, canonical, non-symlink, empty before launch", "fake_controller": "owner UID 501, mode 0700, canonical, non-symlink, empty before launch"},
+  "authorization_consumed": false,
+  "real_process_tests": "Seven excluded and held."
+}

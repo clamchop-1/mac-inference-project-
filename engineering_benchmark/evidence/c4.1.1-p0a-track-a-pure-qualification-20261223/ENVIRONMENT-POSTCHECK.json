@@ -1,0 +1,11 @@
+{
+  "artifact_type": "P0-A Track A post-attempt environment and source check",
+  "recorded_at_utc": "2026-12-23T23:19:18Z",
+  "interpreter": "CPython 3.13.18 arm64; approved base executable SHA-256 506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+  "venv": {"sys_prefix": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0", "sys_base_prefix": "/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13", "include_system_site_packages": false, "distributions": {"jsonschema": "4.26.0", "attrs": "26.1.0", "jsonschema-specifications": "2025.9.1", "referencing": "0.37.0", "rpds-py": "2026.9.1", "pip": "26.2.2"}, "pip_check": "No broken requirements found."},
+  "source_hashes_unchanged": true,
+  "source_hashes": {"parser_test": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91", "parser_validation": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b", "controller": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817", "controller_tests": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4"},
+  "attempt_directories": {"parser-attempt-01": "owner UID 501, mode 0700; output retained", "controller-fake-attempt-01": "owner UID 501, mode 0700; no output, no test launched"},
+  "environment_or_source_modifications": false,
+  "controller_integration_tests": "seven tests remain unexecuted and held"
+}

@@ -1,0 +1,119 @@
+{
+  "artifact_type": "P0-A implementation report",
+  "status": "P0-A PARTIAL — IMPLEMENTED SOURCE AND TESTS; TEST EXECUTION BLOCKED",
+  "recorded_at_utc": "2026-12-23T21:05:59Z",
+  "preflight_receipt": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-PREFLIGHT-RECEIPT.json",
+    "sha256": "acf9500ecd333ce4261ca9b136962daf5b0623aa258ccc4cd13b914978f8f805",
+    "completed_before_source_test_writes": true
+  },
+  "baseline": {
+    "repository": "clamchop-1/mac-inference-project-",
+    "branch": "main",
+    "commit": "13a28ab88f273cc6d9707804b17153f957b31c0d",
+    "tree": "df110c7b185f577e7a99a76f5d2f86fc5b2354ba",
+    "handoff_sha256": "5dc2f79ce2213d48fd065f00cdd3cc881ce5ebad4829c4183ab9dba88a9c4338",
+    "readiness_receipt_sha256": "36562ed8cadd630c07133ae0d8ed21e67b0df7ba0971c6cdc06353651476fcd6"
+  },
+  "interpreter": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "version": "3.13.18",
+    "architecture": "arm64",
+    "publisher_authenticity": "unverified; exact interpreter/hash exception remains scoped to P0"
+  },
+  "environment": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/",
+    "include_system_site_packages": false,
+    "distributions": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "pip": "26.2.2"
+    },
+    "pip_check": "No broken requirements found.",
+    "modified": false
+  },
+  "changes": {
+    "files": [
+      {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py",
+        "bytes": 85,
+        "sha256": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f",
+        "static_ast_parse": "success",
+        "test_methods": 0
+      },
+      {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py",
+        "bytes": 967,
+        "sha256": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd",
+        "static_ast_parse": "success",
+        "test_methods": 0
+      },
+      {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py",
+        "bytes": 2804,
+        "sha256": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423",
+        "static_ast_parse": "success",
+        "test_methods": 0
+      },
+      {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py",
+        "bytes": 14532,
+        "sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b",
+        "static_ast_parse": "success",
+        "test_methods": 0
+      },
+      {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py",
+        "bytes": 12220,
+        "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+        "static_ast_parse": "success",
+        "test_methods": 33
+      }
+    ],
+    "source_file_count": 4,
+    "test_file_count": 1,
+    "unexpected_paths": 0
+  },
+  "implementation": {
+    "external_boundary": "bytes only; pre-parse byte cap, strict UTF-8, BOM rejection, duplicate-key detection at all object depths, nonfinite/floating numeric rejection, safe integer range and negative-zero rejection, nesting/structure/string/item bounds, lone-surrogate rejection",
+    "typed_records": "frozen slotted dataclasses; nested sequences and key/value mappings are tuples; request, bindings, limits, parent, agent, backend and authorization envelope represented",
+    "errors": "stable ParserError categories with fixed generic messages; raw input and parser exception text are not returned",
+    "authority_boundary": "authorization envelope is parsed as data only; no trusted qualification, validity, consumption, admission or execution claim",
+    "not_implemented": [
+      "JSON Schema validation (P0-B)",
+      "semantic qualification validation (P0-B)",
+      "canonicalization or digest computation (P0-C)",
+      "persistence, grant consumption, broker transitions, operation execution, backend/VM/process access"
+    ]
+  },
+  "static_checks": {
+    "ast_parse_files": 5,
+    "syntax_failures": 0,
+    "test_methods_declared": 33,
+    "test_execution": "NOT STARTED",
+    "passing": 0,
+    "failing": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_test_identifiers": []
+  },
+  "test_execution_blocker": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-TEST-EXECUTION-GATE.md",
+    "status": "No applicable reviewed external watchdog controller. The only located controller is separately authorized for another package/interpreter. The bounded-test-execution skill prohibits running the inner runner alone."
+  },
+  "fixture_boundary": {
+    "fixtures": "in-memory synthetic objects/bytes only",
+    "persistent_fixture_files": 0,
+    "production_data_or_credentials": false,
+    "temporary_directory_created": false
+  },
+  "limitations": [
+    "No unit test was executed; nested immutability and rejection behavior are implemented but not empirically demonstrated.",
+    "P0-A is not complete under the assignment's completion criteria until controlled tests execute with no unresolved failures.",
+    "No P0-B/P0-C, runtime, authorization, backend or qualification behavior is claimed."
+  ]
+}

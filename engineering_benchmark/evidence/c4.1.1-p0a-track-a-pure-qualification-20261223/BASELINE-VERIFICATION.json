@@ -1,0 +1,39 @@
+{
+  "artifact_type": "P0-A Track A pure qualification baseline verification",
+  "recorded_at_utc": "2026-12-23T23:14:03Z",
+  "verified": true,
+  "p0a_implementation_manifest_sha256": "5a0928ae25d28c12c4cf140af85f2abed480a7c1be595045bdb4440b0614913f",
+  "p0a_manifest_entries": 3,
+  "p0a_manifest_entry_bytes": 11967,
+  "controller_source_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+  "controller_test_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+  "previous_controller_pure_manifest_sha256": "2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+  "previous_controller_pure_entries": 8,
+  "previous_controller_pure_bytes": 28635,
+  "integration_assessment_manifest_sha256": "50eb67d15740098582bd66a11051e5c31acbcef03d390ac3e10498b304a2e5ce",
+  "integration_assessment_entries": 5,
+  "integration_assessment_bytes": 18215,
+  "integration_assessment_receipt_sha256": "63cfca41690e4980bc4eea9322eb3da5fe677cf5b6dd8da113c8cae000b780f6",
+  "parser_files": [
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py", "sha256": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py", "sha256": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py", "sha256": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py", "sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py", "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91"}
+  ],
+  "interpreter": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "implementation": "CPython",
+    "version": "3.13.18",
+    "architecture": "arm64"
+  },
+  "venv": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+    "include_system_site_packages": false,
+    "distributions": {"jsonschema": "4.26.0", "attrs": "26.1.0", "jsonschema-specifications": "2025.9.1", "referencing": "0.37.0", "rpds-py": "2026.9.1", "pip": "26.2.2"},
+    "pip_check": "No broken requirements found."
+  },
+  "existing_sources_modified": false,
+  "existing_environments_modified": false
+}

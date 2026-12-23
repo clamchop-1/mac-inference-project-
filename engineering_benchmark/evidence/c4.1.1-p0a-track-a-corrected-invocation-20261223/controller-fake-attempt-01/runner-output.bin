@@ -1,0 +1,7 @@
+test_ambiguous_group_cleanup_is_inconclusive (test_p0a_controller_qualification.ControllerSupervisedIntegrationQualificationTests.test_ambiguous_group_cleanup_is_inconclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+timeout: child terminated: pid=28824, exit=0

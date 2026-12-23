@@ -1,0 +1,33 @@
+{
+  "artifact_type": "P0-A parser pure suite attempt result",
+  "attempt_id": "p0a-track-a-parser-20261223-attempt-01",
+  "expected_selected_identifiers": 33,
+  "actual_unittest_summary_count": 33,
+  "actual_selected_methods_started": 0,
+  "passed": 0,
+  "failures": 0,
+  "errors": 33,
+  "skipped": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "classification": "FAILED — TEST MODULE IMPORT ERROR; all 33 identifiers became unittest loader failures",
+  "cause": "The command was launched from the workspace root rather than the fixed parser tests working directory. Module test_request_parsing was therefore not importable.",
+  "unittest_reported_elapsed_seconds": 0.0,
+  "timeout_configured_seconds": 30,
+  "kill_escalation_seconds": 2,
+  "timeout_reached": false,
+  "timeout_exit_status": 1,
+  "timeout_output": "timeout: child terminated: pid=27977, exit=1",
+  "direct_runner_postcheck": "Read-only ps query for PID 27977 returned no process row; timeout had reported normal child termination with exit 1.",
+  "captured_output_path": "parser-attempt-01/runner-output.bin",
+  "captured_output_bytes": 21907,
+  "captured_output_sha256": "dbd2472ac76263ce932ed707dd1c0997ae3736bbc85248774e26f4474df49030",
+  "output_cap_bytes_including_sentinel": 1048577,
+  "output_cap_reached": false,
+  "runner_wall_time": "approximately 0.1 seconds for the combined precheck and bounded invocation reported by the tool; no isolated process timing instrument was used",
+  "automatic_retry": false,
+  "source_identities_after": {
+    "parser_test_sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+    "parser_validation_sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b"
+  }
+}

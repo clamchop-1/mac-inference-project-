@@ -1,0 +1,16 @@
+{
+  "status": "HELD / NOT QUALIFIED",
+  "scope": "Real-process controller integration and external execution supervision only.",
+  "controller_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+  "qualification_tests_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+  "integration_assessment_manifest_sha256": "50eb67d15740098582bd66a11051e5c31acbcef03d390ac3e10498b304a2e5ce",
+  "cases": {"remaining": 7, "executed": 0},
+  "preserved_limitations": [
+    "Separate-session cleanup is not established.",
+    "The child OS identity is recorded only after spawn; there is an identity-recording interval.",
+    "PID/PGID/SID and command text are not a unique process identity; PID reuse and signaling races remain relevant.",
+    "The current candidate does not establish an independent hard startup deadline.",
+    "The controller is not qualified for arbitrary generated code, production operation, or real backend execution."
+  ],
+  "future_gate": "A separate review must establish an applicable external supervision procedure and exact authorization before any of the seven tests execute."
+}

@@ -1,0 +1,15 @@
+{
+  "artifact_type": "single-use operator bootstrap exception for Track A pure-test batch",
+  "recorded_at_utc": "2026-12-23T23:17:35Z",
+  "authority": "Explicit operator decision in C4.1.1 — Decouple Pure Contract Qualification from Real-Process Controller Qualification",
+  "policy_modified": false,
+  "scope": {
+    "profile_id": "c4.1.1-p0a-track-a-pure-parser-and-fake-cleanup-v1",
+    "parser_source_sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+    "controller_test_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "inventories": ["exact 33 parser test IDs", "exact one fake-process controller test ID"],
+    "excluded": ["all seven real-process controller tests", "arbitrary code", "P0-B", "P0-C", "backend or production activity"],
+    "conditions": ["Use only the explicit inventory; no discovery.", "Use the existing approved .venv-p0 and verified interpreter.", "Run each suite as a separate fixed invocation in the same operator-approved batch with distinct attempt IDs.", "The 30-second timeout, two-second KILL escalation, 1 MiB plus sentinel capture, controlled environment, fixed working directories, and direct-runner post-check are required.", "A timeout, sentinel, incomplete output, nonzero status, unexpected count, skip, failure, error, uncertain process state, or missing evidence ends the attempt with no retry.", "Passing Track A pure tests does not qualify Track B or the controller's real-process lifecycle behavior."]
+  },
+  "consumption": {"status": "BATCH EXCEPTION CONSUMED; PARSER ATTEMPT-01 FAILED BEFORE TEST METHODS; BATCH STOPPED", "consumed_at_utc": "2026-12-23T23:17:35Z", "parser_attempt": "p0a-track-a-parser-20261223-attempt-01 — consumed before launch; command ran from incorrect cwd and all 33 identifiers failed to import", "controller_fake_attempt": "p0a-track-a-controller-fake-20261223-attempt-01 — not launched; batch stopped after parser attempt failure", "no_retry": true}
+}

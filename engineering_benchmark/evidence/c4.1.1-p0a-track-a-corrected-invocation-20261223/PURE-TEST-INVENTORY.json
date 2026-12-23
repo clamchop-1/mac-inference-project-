@@ -1,0 +1,61 @@
+{
+  "artifact_type": "fixed Track A pure-test inventory",
+  "status": "AUTHORIZED INVENTORY — NOT YET EXECUTED AT PREFLIGHT",
+  "parser_suite": {
+    "source": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py",
+    "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+    "expected_count": 33,
+    "module": "test_request_parsing",
+    "tests": [
+      "StrictJsonBoundaryTests.test_full_request_is_accepted",
+      "StrictJsonBoundaryTests.test_request_bytes_exactly_at_input_limit_are_accepted",
+      "StrictJsonBoundaryTests.test_request_over_input_limit_is_rejected_before_decode",
+      "StrictJsonBoundaryTests.test_non_bytes_input_is_rejected",
+      "StrictJsonBoundaryTests.test_invalid_utf8_is_rejected",
+      "StrictJsonBoundaryTests.test_utf8_bom_is_rejected",
+      "StrictJsonBoundaryTests.test_duplicate_top_level_key_is_rejected",
+      "StrictJsonBoundaryTests.test_duplicate_nested_key_is_rejected",
+      "StrictJsonBoundaryTests.test_float_forms_are_rejected",
+      "StrictJsonBoundaryTests.test_nonfinite_constants_are_rejected",
+      "StrictJsonBoundaryTests.test_negative_zero_integer_is_rejected",
+      "StrictJsonBoundaryTests.test_safe_integer_boundaries_are_accepted",
+      "StrictJsonBoundaryTests.test_out_of_range_integers_are_rejected",
+      "StrictJsonBoundaryTests.test_supplementary_unicode_is_preserved",
+      "StrictJsonBoundaryTests.test_escaped_supplementary_unicode_is_preserved",
+      "StrictJsonBoundaryTests.test_unicode_is_not_normalized",
+      "StrictJsonBoundaryTests.test_lone_high_surrogate_is_rejected",
+      "StrictJsonBoundaryTests.test_lone_low_surrogate_is_rejected",
+      "StrictJsonBoundaryTests.test_nesting_limit_is_enforced_before_json_decode",
+      "StrictJsonBoundaryTests.test_brackets_in_json_strings_do_not_count_as_nesting",
+      "StrictJsonBoundaryTests.test_container_item_limit_is_enforced",
+      "StrictJsonBoundaryTests.test_string_byte_limit_is_enforced",
+      "StrictJsonBoundaryTests.test_malformed_json_has_stable_category",
+      "StrictJsonBoundaryTests.test_array_order_is_preserved",
+      "TypedRequestShapeTests.test_missing_required_field_is_rejected",
+      "TypedRequestShapeTests.test_explicit_null_for_nonnullable_field_is_rejected",
+      "TypedRequestShapeTests.test_unknown_top_level_field_is_rejected",
+      "TypedRequestShapeTests.test_unknown_closed_nested_field_is_rejected",
+      "TypedRequestShapeTests.test_boolean_is_not_accepted_as_integer",
+      "TypedRequestShapeTests.test_invalid_constant_record_values_are_rejected",
+      "TypedRequestShapeTests.test_grant_data_is_not_an_authorization_claim",
+      "TypedRequestShapeTests.test_nested_records_and_collections_are_immutable",
+      "TypedRequestShapeTests.test_error_output_does_not_include_input_value"
+    ]
+  },
+  "controller_fake_process_suite": {
+    "source": "engineering_benchmark/prototypes/bounded_test_controller_v1/tests/test_p0a_controller_qualification.py",
+    "sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "expected_count": 1,
+    "test": "ControllerSupervisedIntegrationQualificationTests.test_ambiguous_group_cleanup_is_inconclusive",
+    "classification_note": "Static fake interface only; no child process is launched."
+  },
+  "excluded_controller_tests": {"real_process_count": 7, "executed": false, "identifiers": [
+    "ControllerSupervisedIntegrationQualificationTests.test_normal_synthetic_child_completion_and_direct_reap",
+    "ControllerSupervisedIntegrationQualificationTests.test_nonzero_synthetic_child_exit_is_reported",
+    "ControllerSupervisedIntegrationQualificationTests.test_output_limit_stops_child_and_marks_truncation",
+    "ControllerSupervisedIntegrationQualificationTests.test_cancellation_is_recorded_and_child_reaped",
+    "ControllerSupervisedIntegrationQualificationTests.test_kill_escalation_is_reported_when_child_ignores_term",
+    "ControllerSupervisedIntegrationQualificationTests.test_unverified_group_cleanup_is_inconclusive",
+    "ControllerSupervisedIntegrationQualificationTests.test_timeout_uses_term_then_kill_and_reaps_direct_child"
+  ]}
+}

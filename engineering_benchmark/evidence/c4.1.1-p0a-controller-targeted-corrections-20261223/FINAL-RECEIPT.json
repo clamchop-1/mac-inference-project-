@@ -1,0 +1,65 @@
+{
+  "artifact_type": "P0-A controller targeted correction receipt",
+  "status": "TARGETED CORRECTIONS COMPLETE — PURE TEST EXECUTION BLOCKED BY SPECIFIC POLICY REQUIREMENT",
+  "recorded_date": "2026-12-23",
+  "baseline": {
+    "controller_sha256": "1af1d16e1c1fced9a2c84027238f814854fdd7a92f05c9dd1204ca5888fb508c",
+    "tests_sha256": "72cec1920508ce9dbbd1bea71683b42a3a25ef4e4cf7ec42e3749089c27a228c",
+    "controller_evidence_manifest_sha256": "9709ae32d4a43daf205ff401e5945ab081489afefe2d65bcc34c7fa6a83f6ac7",
+    "controller_manifest_entries_and_bytes": {"entries": 6, "bytes": 77452},
+    "profile_sha256": "dfb4471743005befb8ebbd5c2bc2c60c3da1aecfd6e62150f5dcefd29c1dd622",
+    "bounded_test_skill_sha256": "1fca5c7fd947b147e854592bd91a3d8b38d4757e12ff458154d54315d0491967",
+    "p0a_implementation_manifest_sha256": "5a0928ae25d28c12c4cf140af85f2abed480a7c1be595045bdb4440b0614913f"
+  },
+  "snapshot": {
+    "controller_path": "original-snapshot/p0a_controller.py",
+    "controller_sha256": "1af1d16e1c1fced9a2c84027238f814854fdd7a92f05c9dd1204ca5888fb508c",
+    "tests_path": "original-snapshot/test_p0a_controller_qualification.py",
+    "tests_sha256": "72cec1920508ce9dbbd1bea71683b42a3a25ef4e4cf7ec42e3749089c27a228c",
+    "verified": true
+  },
+  "current_source": {
+    "controller_path": "engineering_benchmark/prototypes/bounded_test_controller_v1/p0a_controller.py",
+    "controller_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "tests_path": "engineering_benchmark/prototypes/bounded_test_controller_v1/tests/test_p0a_controller_qualification.py",
+    "tests_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "parser_source_test_files_unchanged": 5
+  },
+  "review_provenance": {
+    "qwen4_through": "Qwen Code 0.31.0",
+    "runtime": "operator-reported local Ollama/MLX",
+    "review_type": "static only",
+    "organizational_independence_claimed": false,
+    "standalone_original_review_transcript_found": false,
+    "review_assertions_distinguished_from_local_confirmation": true
+  },
+  "static_checks": {
+    "controller_ast_parse": "PASS",
+    "qualification_test_ast_parse": "PASS",
+    "json_evidence_parse": "PASS",
+    "total_test_methods": 41,
+    "pure_class_methods": 33,
+    "supervised_integration_class_methods": 8,
+    "added_test_methods": 12,
+    "test_execution": "NOT STARTED"
+  },
+  "execution_gate": {
+    "pure_test_inventory": 33,
+    "actual_test_methods_run": 0,
+    "passes": 0,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "reason": "The governing bounded-test-execution skill requires an applicable reviewed external watchdog and prohibits direct inner-runner execution or an improvised timeout. None was found; this controller candidate cannot supervise its own qualification.",
+    "integration_tests_run": 0,
+    "p0a_parser_tests_run": 0
+  },
+  "environment_modified": false,
+  "evidence_manifest": {
+    "path": "EVIDENCE-MANIFEST.sha256",
+    "coverage": "All evidence files except FINAL-RECEIPT.json and the manifest itself; receipt identity is reported separately to avoid a circular digest.",
+    "sha256": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+    "entries": 9,
+    "inventoried_bytes": 84237
+  }
+}

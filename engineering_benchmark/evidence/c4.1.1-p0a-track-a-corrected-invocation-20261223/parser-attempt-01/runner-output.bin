@@ -1,0 +1,39 @@
+test_full_request_is_accepted (test_request_parsing.StrictJsonBoundaryTests.test_full_request_is_accepted) ... ok
+test_request_bytes_exactly_at_input_limit_are_accepted (test_request_parsing.StrictJsonBoundaryTests.test_request_bytes_exactly_at_input_limit_are_accepted) ... ok
+test_request_over_input_limit_is_rejected_before_decode (test_request_parsing.StrictJsonBoundaryTests.test_request_over_input_limit_is_rejected_before_decode) ... ok
+test_non_bytes_input_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_non_bytes_input_is_rejected) ... ok
+test_invalid_utf8_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_invalid_utf8_is_rejected) ... ok
+test_utf8_bom_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_utf8_bom_is_rejected) ... ok
+test_duplicate_top_level_key_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_duplicate_top_level_key_is_rejected) ... ok
+test_duplicate_nested_key_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_duplicate_nested_key_is_rejected) ... ok
+test_float_forms_are_rejected (test_request_parsing.StrictJsonBoundaryTests.test_float_forms_are_rejected) ... ok
+test_nonfinite_constants_are_rejected (test_request_parsing.StrictJsonBoundaryTests.test_nonfinite_constants_are_rejected) ... ok
+test_negative_zero_integer_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_negative_zero_integer_is_rejected) ... ok
+test_safe_integer_boundaries_are_accepted (test_request_parsing.StrictJsonBoundaryTests.test_safe_integer_boundaries_are_accepted) ... ok
+test_out_of_range_integers_are_rejected (test_request_parsing.StrictJsonBoundaryTests.test_out_of_range_integers_are_rejected) ... ok
+test_supplementary_unicode_is_preserved (test_request_parsing.StrictJsonBoundaryTests.test_supplementary_unicode_is_preserved) ... ok
+test_escaped_supplementary_unicode_is_preserved (test_request_parsing.StrictJsonBoundaryTests.test_escaped_supplementary_unicode_is_preserved) ... ok
+test_unicode_is_not_normalized (test_request_parsing.StrictJsonBoundaryTests.test_unicode_is_not_normalized) ... ok
+test_lone_high_surrogate_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_lone_high_surrogate_is_rejected) ... ok
+test_lone_low_surrogate_is_rejected (test_request_parsing.StrictJsonBoundaryTests.test_lone_low_surrogate_is_rejected) ... ok
+test_nesting_limit_is_enforced_before_json_decode (test_request_parsing.StrictJsonBoundaryTests.test_nesting_limit_is_enforced_before_json_decode) ... ok
+test_brackets_in_json_strings_do_not_count_as_nesting (test_request_parsing.StrictJsonBoundaryTests.test_brackets_in_json_strings_do_not_count_as_nesting) ... ok
+test_container_item_limit_is_enforced (test_request_parsing.StrictJsonBoundaryTests.test_container_item_limit_is_enforced) ... ok
+test_string_byte_limit_is_enforced (test_request_parsing.StrictJsonBoundaryTests.test_string_byte_limit_is_enforced) ... ok
+test_malformed_json_has_stable_category (test_request_parsing.StrictJsonBoundaryTests.test_malformed_json_has_stable_category) ... ok
+test_array_order_is_preserved (test_request_parsing.StrictJsonBoundaryTests.test_array_order_is_preserved) ... ok
+test_missing_required_field_is_rejected (test_request_parsing.TypedRequestShapeTests.test_missing_required_field_is_rejected) ... ok
+test_explicit_null_for_nonnullable_field_is_rejected (test_request_parsing.TypedRequestShapeTests.test_explicit_null_for_nonnullable_field_is_rejected) ... ok
+test_unknown_top_level_field_is_rejected (test_request_parsing.TypedRequestShapeTests.test_unknown_top_level_field_is_rejected) ... ok
+test_unknown_closed_nested_field_is_rejected (test_request_parsing.TypedRequestShapeTests.test_unknown_closed_nested_field_is_rejected) ... ok
+test_boolean_is_not_accepted_as_integer (test_request_parsing.TypedRequestShapeTests.test_boolean_is_not_accepted_as_integer) ... ok
+test_invalid_constant_record_values_are_rejected (test_request_parsing.TypedRequestShapeTests.test_invalid_constant_record_values_are_rejected) ... ok
+test_grant_data_is_not_an_authorization_claim (test_request_parsing.TypedRequestShapeTests.test_grant_data_is_not_an_authorization_claim) ... ok
+test_nested_records_and_collections_are_immutable (test_request_parsing.TypedRequestShapeTests.test_nested_records_and_collections_are_immutable) ... ok
+test_error_output_does_not_include_input_value (test_request_parsing.TypedRequestShapeTests.test_error_output_does_not_include_input_value) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.028s
+
+OK
+timeout: child terminated: pid=28628, exit=0

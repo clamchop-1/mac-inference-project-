@@ -1,0 +1,76 @@
+{
+  "artifact_type": "P0-A pure controller qualification preflight",
+  "recorded_at_utc": "2026-12-23T22:42:55Z",
+  "status": "PREFLIGHT COMPLETE — NO TEST PROCESS STARTED YET",
+  "attempt_id": "p0a-controller-pure-qualification-20261223-attempt-01",
+  "workspace": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+  "workspace_owner_uid": 501,
+  "verified_baseline": {
+    "controller_sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "test_source_sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "correction_manifest_sha256": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+    "correction_manifest_entries": 9,
+    "correction_manifest_bytes": 84237,
+    "correction_final_receipt_sha256": "3d3d2bbeb429ab0d645e3f68f691af52665523c9ad11e8346f509535f5fe9464",
+    "parser_source_and_test_files_verified_unchanged": 5,
+    "skill_sha256": "1fca5c7fd947b147e854592bd91a3d8b38d4757e12ff458154d54315d0491967"
+  },
+  "test_inventory": {
+    "path": "PURE-TEST-INVENTORY.json",
+    "sha256": "9b0ae03b6c3ce14404b58b458df6da189a5bc32a57db40e1d06ea5a9a3506416",
+    "exact_methods": 33,
+    "integration_methods_excluded": 8,
+    "parser_methods_excluded": 33,
+    "selection": "Explicit unittest method identifiers; no discovery."
+  },
+  "interpreter_and_environment": {
+    "approved_executable_path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "approved_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "venv_python": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "venv_version_arch": "CPython 3.13.18 arm64",
+    "venv_include_system_site_packages": false,
+    "distributions": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "pip": "26.2.2"
+    },
+    "environment_modified": false
+  },
+  "execution_mechanism": {
+    "supervisor": "/usr/bin/timeout",
+    "supervisor_sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d",
+    "supervisor_provenance": "Existing Apple-supplied macOS system utility; local manual /usr/share/man/man1/timeout.1 SHA-256 968c31798dc40856f1bf6a496eb8ad4df12033b063217e70f38286bbde6cbc48.",
+    "documented_behavior": "Creates a process group unless foreground mode is selected; sends configured signal at duration, supports kill-after escalation, relays other received signals to command, and returns command status on ordinary completion.",
+    "timeout": "30 seconds, followed by 2-second SIGKILL escalation if command remains running",
+    "output_capture": "/usr/bin/head -c 1048577 writes at most 1 MiB plus one overflow sentinel byte to attempt-01/runner-output.bin; a file length of 1048577 is incomplete/overflow and cannot pass.",
+    "head_sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777",
+    "cancellation": "System timeout documentation states received non-ALRM signals are propagated to the command. Python test runner has no selected signal handler; any interruption or uncertain process state is failure/inconclusive and will not be retried.",
+    "direct_runner_completion": "For normal completion the timeout utility returns the child command status after waiting. For timeout/escalation or interruption, post-run process inspection is required; absent proof of runner termination, classify inconclusive.",
+    "guarantees_not_claimed": ["No independent bound on timeout utility startup", "No host-wide deterministic end-to-end deadline", "No general descendant containment", "No arbitrary-code sandbox"]
+  },
+  "working_and_fixture_boundaries": {
+    "test_working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests",
+    "test_file_imported_by_exact_module_name": "test_p0a_controller_qualification",
+    "cwd_and_relevant_parent_directories_uid": 501,
+    "cwd_and_relevant_parent_directories_mode": "0700",
+    "symlink_check": "Canonical workspace resolved with pwd -P; checked evidence/source/test path components are owned directories and not symlinks.",
+    "controlled_environment": {
+      "PATH": "/usr/bin:/bin",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "HOME": "attempt-01 evidence directory",
+      "TMPDIR": "attempt-01 evidence directory"
+    },
+    "fixture_policy": "Selected tests use only temporary synthetic fixture files through Python tempfile. TMPDIR is the private attempt directory. No persistent fixture tree, production data, credentials, authorization store, network, or backend is permitted.",
+    "evidence_destination": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/attempt-01",
+    "attempt_directory_mode": "0700",
+    "acl_observation": "No extended ACL marker observed by ls -lde on the new attempt directory."
+  },
+  "preflight_findings": [],
+  "execution": {"started": false, "one_time_exception_consumed": false}
+}

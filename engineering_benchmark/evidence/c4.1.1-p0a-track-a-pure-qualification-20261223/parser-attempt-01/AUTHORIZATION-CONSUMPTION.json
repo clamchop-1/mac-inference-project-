@@ -1,0 +1,11 @@
+{
+  "artifact_type": "single-use parser-suite attempt consumption",
+  "recorded_at_utc": "2026-12-23T23:17:35Z",
+  "attempt_id": "p0a-track-a-parser-20261223-attempt-01",
+  "batch_profile_id": "c4.1.1-p0a-track-a-pure-parser-and-fake-cleanup-v1",
+  "operator_authority": "C4.1.1 Track A one-time pure-test bootstrap exception",
+  "inventory_sha256": "d5b0d592b804e090dfb62eb8b84f5c582a31f56b7b3e4ae99c464700b1146a28",
+  "test_count": 33,
+  "status": "CONSUMED BEFORE LAUNCH",
+  "retry_permitted": false
+}

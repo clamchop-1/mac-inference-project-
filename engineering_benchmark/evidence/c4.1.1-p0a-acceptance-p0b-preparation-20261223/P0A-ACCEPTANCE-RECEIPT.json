@@ -1,0 +1,50 @@
+{
+  "record_type": "scoped engineering acceptance",
+  "status": "P0-A — ACCEPTED FOR PURE CONTRACT PARSING SCOPE",
+  "recorded_at_utc": "2026-12-23T23:57:30Z",
+  "operator_decision_provenance": "The operator authorization is the current C4.1.1 P0-A Acceptance, Verified GitHub Checkpoint and P0-B Preparation assignment. This timestamp is the local receipt observation time; the user's message submission time is not independently exposed by this interface.",
+  "scope": "Strict bounded JSON parsing, UTF-8 and Unicode checks, duplicate-key and numeric-domain enforcement, immutable typed request records, structured non-disclosing parser errors, and deterministic synthetic pure tests.",
+  "implementation_files": [
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py", "sha256": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py", "sha256": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py", "sha256": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py", "sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b"},
+    {"path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py", "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91"}
+  ],
+  "runtime_qualification": {
+    "parser_tests": {"expected": 33, "executed": 33, "passed": 33, "failures": 0, "errors": 0, "skips": 0},
+    "controller_pure_tests": {"expected": 34, "executed": 34, "passed": 34, "failures": 0, "errors": 0, "skips": 0},
+    "track_a_total": {"expected": 67, "executed": 67, "passed": 67, "failures": 0, "errors": 0, "skips": 0},
+    "real_process_controller_integration": {"executed": 0, "remaining": 7, "status": "HELD / UNQUALIFIED"}
+  },
+  "failed_invocation": "The earlier parser invocation produced 33 loader errors and executed zero parser test methods because its working directory was wrong. It is preserved as a loader failure, not a parser assertion failure; its one-use authorization was consumed and it was not retried.",
+  "review": {
+    "reported_disposition": "P0-A ACCEPTANCE RECOMMENDED WITH NONBLOCKING FOLLOW-UP ITEMS",
+    "provenance": "Operator-supplied summary attributes the review to Qwen Code 0.31.0 with Qwen4/local Ollama/MLX runtime. A transcript was not located; model/runtime attribution and findings are not claimed as transcript-verified. Static source and retained runtime evidence review; reviewer executed no tests. No organizational independence claimed.",
+    "findings": [
+      {"id":"PA-01","severity":"INFORMATIONAL","disposition":"NONBLOCKING","note":"The integer digit-length guard retains all allowed safe signed integers; leading-zero forms are rejected by JSON syntax before integer-range handling."},
+      {"id":"PA-02","severity":"INFORMATIONAL","disposition":"NONBLOCKING","note":"Strict UTF-8 decoding rejects malformed bytes. Escaped unpaired surrogates are a later JSON-string Unicode validation case and receive INVALID_UNICODE."},
+      {"id":"PA-03","severity":"LOW","disposition":"NONBLOCKING","note":"BOM rejection maps to INVALID_JSON, consistent with the stable parser error contract; no distinct BOM category is required."},
+      {"id":"PA-04","severity":"LOW","disposition":"NONBLOCKING FOLLOW-UP","note":"The pre-parse structural nesting scanner and JSON parser are separate parsing logic. Retain the resource bound; consider future differential tests and maintenance review."}
+    ],
+    "documentation_discrepancy":"The review conclusion says three findings while four identifiers PA-01 through PA-04 are present. Preserved as a review-documentation discrepancy."
+  },
+  "limitations": [
+    "Acceptance does not establish JSON Schema or semantic validation, canonicalization correctness, scope digest correctness, grant validity, backend capability qualification, real-process containment, or real execution readiness.",
+    "Interpreter publisher authenticity remains unverified under the exact, scoped operator exception; this is not extended to another executable, upgrades, production, or deployment.",
+    "Track B remains held. P0-B is the next design/implementation stage and requires separate implementation authorization."
+  ],
+  "evidence": {
+    "interpreter": {"implementation":"CPython","version":"3.13.18","architecture":"arm64","path":"/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13","sha256":"506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d","publisher_authenticity":"UNVERIFIED under exact scoped operator exception"},
+    "venv": {"path":"engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0","system_site_packages":false,"distributions":["attrs==26.1.0","jsonschema==4.26.0","jsonschema-specifications==2025.9.1","pip==26.2.2","referencing==0.37.0","rpds-py==2026.9.1"],"verification":"Read-only interpreter version, pyvenv.cfg, and installed distribution inventory inspected; no environment change."},
+    "implementation_manifest_sha256":"5a0928ae25d28c12c4cf140af85f2abed480a7c1be595045bdb4440b0614913f",
+    "controller_correction_manifest_sha256":"04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+    "controller_pure_manifest_sha256":"2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+    "corrected_invocation_manifest_sha256":"b5c7487be0a37290bd892c5dd337cc84c58ba2db39099eb2c8259cd9d3214589",
+    "corrected_invocation_entries":16,
+    "corrected_invocation_bytes":30396,
+    "corrected_invocation_final_receipt_sha256":"5705635b3e2ec0df83cf7a533a9e5e7c91c787aa3acd91431f2091697326d245",
+    "integration_assessment_manifest_sha256":"50eb67d15740098582bd66a11051e5c31acbcef03d390ac3e10498b304a2e5ce"
+  },
+  "independent_acceptance": "Not claimed. The P0-A acceptance is scoped to the verified retained evidence and remains subject to the described cross-model review provenance limitation."
+}

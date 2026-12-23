@@ -1,0 +1,25 @@
+{
+  "status": "CANDIDATE ONLY — NOT AUTHORITATIVE POLICY OR SKILL",
+  "deduplication_basis": [
+    "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANDIDATE-LESSONS-V2.md",
+    "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/CANDIDATE-ENGINEERING-LESSONS.md",
+    "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/FINDING-DISPOSITION.md"
+  ],
+  "lessons": [
+    {"id":"CL-TRACK-SEPARATION","principle":"Separate pure computation qualification from real-process lifecycle risk; do not let unrelated unqualified infrastructure create circular qualification dependencies.","evidence":"Track A pure qualification and Track B integration assessment.","boundary":"Pure test success does not qualify process supervision."},
+    {"id":"CL-FINITE-BOOTSTRAP","principle":"A safety-critical supporting utility needs a finite, identity-bound initial qualification path.","evidence":"Single-use operator exceptions and bounded test batches.","boundary":"A bootstrap exception does not permanently weaken policy."},
+    {"id":"CL-INVOCATION-BINDING","principle":"Working directory, import path, executable, arguments and test IDs are part of the execution contract.","evidence":"The prior loader-only failure and corrected invocation preflight.","boundary":"Static import preflight cannot establish runtime correctness."},
+    {"id":"CL-LOADER-CLASSIFICATION","principle":"Distinguish loader failures from executed test failures and reconcile observed methods against the exact inventory.","evidence":"Failed and corrected parser run receipts.","boundary":"A reported test count alone is insufficient."},
+    {"id":"CL-REVIEW-ADJUDICATION","principle":"Adjudicate AI-review observations against source and retained evidence while preserving provenance and independence limits.","evidence":"PA-01…PA-04 disposition.","boundary":"Separate roles do not establish organizational independence."},
+    {"id":"CL-PROCESS-IDENTITY","principle":"Process-group membership does not uniquely identify a process; session changes affect group-timeout assumptions.","evidence":"Track B supervision assessment.","boundary":"Does not authorize broad signaling or infer descendant containment."},
+    {"id":"CL-UNICODE-LAYERS","principle":"Strict UTF-8 decoding and escaped-surrogate validation are separate validation layers.","evidence":"P0-A parser tests and PA-02 disposition.","boundary":"Parser-scope finding, not schema validity."},
+    {"id":"CL-PREPARSE-BOUNDS","principle":"Retain pre-parse resource bounds and consider differential maintenance tests when a structural scanner and parser both interpret structure.","evidence":"PA-04 disposition.","boundary":"No claim that independent scanners are equivalent."},
+    {"id":"CL-FAILED-ATTEMPTS","principle":"Preserve failed attempts, classify the failure layer, and avoid uncontrolled retries after single-use authorization consumption.","evidence":"Loader failure and no-retry receipts.","boundary":"Does not resolve whether a new attempt may be authorized."},
+    {"id":"CL-STAGE-ACCEPTANCE","principle":"Use stage-specific acceptance so unrelated unqualified capabilities do not block reviewed pure work.","evidence":"P0-A acceptance with Track B held.","boundary":"Later stages retain their own gates."}
+  ],
+  "deferred_deduplicated_topics": [
+    "Explicit test inventory reconciliation overlaps existing execution-contract candidate lessons and is retained in CL-LOADER-CLASSIFICATION.",
+    "Pre-parse defensive bounds and surrogate distinction overlap parser-security candidates; they remain scoped to parser implementation.",
+    "Track separation and finite bootstrap are a scoped refinement of candidate staged-qualification principles."
+  ]
+}

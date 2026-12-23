@@ -1,0 +1,85 @@
+{
+  "artifact_type": "P0-A implementation preflight receipt",
+  "status": "PREFLIGHT COMPLETE FOR AUTHORIZED SOURCE WRITES; TEST EXECUTION GATE BLOCKED",
+  "completed_at_utc": "2026-12-23T21:00:18Z",
+  "baseline": {
+    "github_repository": "clamchop-1/mac-inference-project-",
+    "branch": "main",
+    "remote_head": "13a28ab88f273cc6d9707804b17153f957b31c0d",
+    "remote_tree": "df110c7b185f577e7a99a76f5d2f86fc5b2354ba",
+    "local_workspace_is_git_repo_required": false
+  },
+  "specifications": {
+    "handoff": {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/P0-A-IMPLEMENTATION-HANDOFF.md",
+      "sha256": "5dc2f79ce2213d48fd065f00cdd3cc881ce5ebad4829c4183ab9dba88a9c4338",
+      "expected": "5dc2f79ce2213d48fd065f00cdd3cc881ce5ebad4829c4183ab9dba88a9c4338"
+    },
+    "readiness_receipt": {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/P0-A-READINESS-RECEIPT.json",
+      "sha256": "36562ed8cadd630c07133ae0d8ed21e67b0df7ba0971c6cdc06353651476fcd6",
+      "expected": "36562ed8cadd630c07133ae0d8ed21e67b0df7ba0971c6cdc06353651476fcd6"
+    },
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "v2_schema_sha256": "2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065",
+    "v21_schema_sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+    "grant_scope_inventory_sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+    "grant_scope_paths": 61
+  },
+  "interpreter": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "version": "CPython 3.13.18",
+    "architecture": "arm64",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "operator_exception": "approved only for exact interpreter/hash and isolated P0 development/testing; publisher authenticity remains unverified"
+  },
+  "environment": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/",
+    "venv_python_resolves_to": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sys_prefix": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+    "include_system_site_packages": false,
+    "installed_distributions": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "pip": "26.2.2"
+    },
+    "pip_check": "No broken requirements found.",
+    "environment_modified": false
+  },
+  "workspace_boundaries": {
+    "canonical_workspace": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+    "uid": 501,
+    "owner": "clamchop",
+    "workspace_and_project_ancestors_checked": true,
+    "project_parent_directories_owned_by_uid_501_mode_0700": true,
+    "paths_resolved_without_symlinks": true,
+    "source_root_absent_before_write": true,
+    "tests_root_absent_before_write": true,
+    "all_proposed_source_test_paths_absent_before_write": true,
+    "evidence_destination_absent_before_creation": true,
+    "fixture_policy": "Synthetic fixtures will be constructed in memory in the test module; test logs/evidence are scoped to this unique evidence directory. No external fixture tree is required.",
+    "temporary_parent_checked": "/private/tmp (system-owned sticky directory); no fixture tree created"
+  },
+  "test_execution_gate": {
+    "status": "BLOCKED — NO APPLICABLE REVIEWED EXTERNAL WATCHDOG CONTROLLER",
+    "test_process_started": false,
+    "finding": "The bounded-test-execution skill requires inspection of an applicable reviewed external watchdog and says not to launch the inner test runner alone if that controller is unavailable or mismatched. The located offline_test_watchdog.py is a separate-authorization proposal pinned to a different Python 3.9.6 interpreter and a different 21-test package; it is not an approved P0-A controller. No controller was substituted or executed.",
+    "user_test_authorization": "present, but it does not identify or approve that unrelated controller",
+    "permitted_next_step": "Source and test files may be prepared; execution must wait for a separately reviewed controller or an applicable bounded-test procedure."
+  },
+  "proposed_paths": {
+    "source": [
+      "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py",
+      "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py",
+      "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py",
+      "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py"
+    ],
+    "tests": [
+      "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py"
+    ]
+  },
+  "preflight_before_source_or_test_write": true
+}

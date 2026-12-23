@@ -1,0 +1,38 @@
+{
+  "artifact_type": "P0-A final integration supervision blocker assessment",
+  "status": "C. SPECIFIC HOST SUPERVISION CAPABILITY MISSING — OPERATOR DECISION REQUIRED",
+  "recorded_date": "2026-12-23",
+  "baseline_verified": true,
+  "source_sha256": {
+    "controller": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+    "qualification_tests": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+    "pure_test_evidence_manifest": "2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+    "pure_test_receipt": "0e911cf78e25db655fee77dfc49cf9a51cb5f14e0f8a388654f2119a0d148881",
+    "controller_correction_manifest": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456"
+  },
+  "parser_files_verified_unchanged": 5,
+  "qwen4_review": "Operator-supplied cross-model evidence; individual claims adjudicated against source and local documentation. No organizational independence claimed; no separate integration review transcript found locally.",
+  "test_classification": {
+    "remaining_methods": 8,
+    "real_process_methods": 7,
+    "fake_process_pure_method": "test_ambiguous_group_cleanup_is_inconclusive",
+    "tests_executed_this_assessment": 0
+  },
+  "host_assessment": {
+    "macos_timeout_binary_sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d",
+    "timeout_manual_sha256": "968c31798dc40856f1bf6a496eb8ad4df12033b063217e70f38286bbde6cbc48",
+    "launchd_plist_manual_sha256": "3d770e3284ee1243f178db350284c518d76ecba39324542c71b9d9b194765ac2",
+    "launchctl_manual_sha256": "cf8752dd8eb8c3370c7d03b333430aa68a665c907c475ea407cb1b6542083ae2",
+    "suitable_existing_supervisor_identified": false,
+    "launchd_job_modified": false
+  },
+  "missing_capability": "A trusted external handle/observer that can track and terminate the controller-created separate session after runner failure, enforce a finite bound and output cap, and verify termination without unsafe PID/PGID-only targeting.",
+  "operator_decision_required": "Designate an existing mechanism with evidence for those capabilities, or separately authorize a narrow test-only source/configuration change with explicit coverage loss. No execution authorization is issued here.",
+  "evidence_manifest": {
+    "path": "EVIDENCE-MANIFEST.sha256",
+    "sha256": "50eb67d15740098582bd66a11051e5c31acbcef03d390ac3e10498b304a2e5ce",
+    "entries": 5,
+    "inventoried_bytes": 18215,
+    "receipt_and_manifest_self_hash_excluded_to_avoid_circularity": true
+  }
+}

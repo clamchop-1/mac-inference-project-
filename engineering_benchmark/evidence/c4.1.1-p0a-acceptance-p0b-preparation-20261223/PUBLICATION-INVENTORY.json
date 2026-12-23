@@ -1,0 +1,539 @@
+{
+  "artifact_type": "exact P0-A publication payload inventory",
+  "repository": "clamchop-1/mac-inference-project-",
+  "branch": "main",
+  "expected_parent": "13a28ab88f273cc6d9707804b17153f957b31c0d",
+  "publication_status": "PREPARED — NOT YET PUBLISHED",
+  "safety_scope": "Only the listed UTF-8 source and evidence artifacts were assessed. No comprehensive secret-detection guarantee is made.",
+  "entries": [
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/CANDIDATE-ENGINEERING-LESSON-INVENTORY.json",
+      "bytes": 3809,
+      "sha256": "28e1be5660678295b123d303fb3647636650b7cbddc67ac231eb54697facfd48",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/CONTINUITY-UPDATE-IDENTITIES.json",
+      "bytes": 1068,
+      "sha256": "d596a33ffd747d574e722ba53c2b3d08b244ac410ee9887d1c33914f94af1612",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/P0-B-IMPLEMENTATION-ASSIGNMENT.md",
+      "bytes": 11845,
+      "sha256": "3ec669b2a32b3b36548688cc6ddedde217c1674d94cad4c3b9d88d42a7ca4020",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/P0A-ACCEPTANCE-RECEIPT.json",
+      "bytes": 6243,
+      "sha256": "d9a3741da7efaf4556e706d8bf93b480d8e4a2425affc5540e75910fb144345e",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/PUBLICATION-SAFETY-ASSESSMENT.md",
+      "bytes": 2021,
+      "sha256": "ef29850866f4ce493ff295633ee14fd8fd46b11621254079caddf0e0acae0d8c",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/QWEN4-REVIEW-PROVENANCE.md",
+      "bytes": 2003,
+      "sha256": "1662e61af60355ca7dd62004fe3280686f3e09fa53e0574ca067a4d44271f1c7",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/TRACK-B-HOLD.json",
+      "bytes": 1146,
+      "sha256": "bd8435d1375a028a38005c45767aade66523c0f0779505ee5890faca51aa9cde",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/COMMAND.txt",
+      "bytes": 4545,
+      "sha256": "c0dca0fc4a2b61e8a6f3efd1f2f5362738440871c040ffccce63e006a7f7c7e6",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/ENVIRONMENT-POSTCHECK.json",
+      "bytes": 1507,
+      "sha256": "76373eb1efb7a96118b4623930adbe667b849760d7b2804c23d49c02b1b5e478",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/EVIDENCE-MANIFEST.sha256",
+      "bytes": 728,
+      "sha256": "2e3aae5b54e7a0108638c24288731855e265a1a137f395d9d9103cd0c88c2225",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/EXECUTION-RESULTS.json",
+      "bytes": 3062,
+      "sha256": "7666f37717f037c98825106c1793ff801ea348c6470486174093467c38d225ca",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/FINAL-RECEIPT.json",
+      "bytes": 2942,
+      "sha256": "0e911cf78e25db655fee77dfc49cf9a51cb5f14e0f8a388654f2119a0d148881",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/NEXT-QUALIFICATION-GATE.md",
+      "bytes": 2229,
+      "sha256": "1d8259d60b64af76e9c1286202a04e0e819e3f3706d5fbfbf3edfab67249b3e9",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/OPERATOR-BOOTSTRAP-EXCEPTION.json",
+      "bytes": 2871,
+      "sha256": "1be36a62c35ba3ee6ab7fe4eab66ef012a524951efcfc1cbf81815e9970e6770",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/PREFLIGHT-RECEIPT.json",
+      "bytes": 5241,
+      "sha256": "f90e77fa38f111872153eab8780f21eb0f42b2f1ccf8cb3caea14caa6efc9bdc",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/PURE-TEST-INVENTORY.json",
+      "bytes": 3295,
+      "sha256": "9b0ae03b6c3ce14404b58b458df6da189a5bc32a57db40e1d06ea5a9a3506416",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-pure-qualification-20261223/attempt-01/runner-output.bin",
+      "bytes": 5885,
+      "sha256": "40c57d4591a0c85bf3c44420f3e6d7e404daf641ee16bfe88decd9607c6abf21",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/CROSS-MODEL-REVIEW-ASSIGNMENT.md",
+      "bytes": 2224,
+      "sha256": "a961a6c32ce724e3591db79621755776abd2fcfb11215c779016b31c965d959a",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/EVIDENCE-MANIFEST.sha256",
+      "bytes": 905,
+      "sha256": "04f54f1b30d81802117860a8b1ff74635c49f0b77fe56414e9875497f1c82456",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/FINAL-RECEIPT.json",
+      "bytes": 3265,
+      "sha256": "3d3d2bbeb429ab0d645e3f68f691af52665523c9ad11e8346f509535f5fe9464",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/FINDING-DISPOSITION.md",
+      "bytes": 5309,
+      "sha256": "81021796afddbda3fe129857d7f45dd1c7d47224ce564903ac1ce958a7ee237f",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/FINITE-INTEGRATION-QUALIFICATION-PROCEDURE.md",
+      "bytes": 3099,
+      "sha256": "f0c79fbecf7b5b2c83fa9ccdf3edc418c16dfd0671372e9dff6ffe2cf0d5a97b",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/IMPLEMENTATION-REPORT.md",
+      "bytes": 2912,
+      "sha256": "f6c758e9bd0121602ef5bf461575409b7246b1a11c9aa6cc3f41e91b1fb910b4",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/PREFLIGHT-RECEIPT.json",
+      "bytes": 2799,
+      "sha256": "81cebbdf00985b963a834fb5141527f54e6a22aed3eef34fc0ab2cd0b9a763c9",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/PURE-TEST-EXECUTION-GATE.md",
+      "bytes": 1727,
+      "sha256": "8b7ae49c09fad68a299ee11ef220daf637cb49b0679983e1fa21223fb89046a2",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/UPDATED-QUALIFICATION-TEST-INVENTORY.json",
+      "bytes": 3739,
+      "sha256": "56f7ce536b4158745bb45e3a69cc00e94a69794e9933235f6452ed6a54eb306b",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/original-snapshot/p0a_controller.py",
+      "bytes": 46867,
+      "sha256": "1af1d16e1c1fced9a2c84027238f814854fdd7a92f05c9dd1204ca5888fb508c",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-controller-targeted-corrections-20261223/original-snapshot/test_p0a_controller_qualification.py",
+      "bytes": 15561,
+      "sha256": "72cec1920508ce9dbbd1bea71683b42a3a25ef4e4cf7ec42e3749089c27a228c",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-EVIDENCE-MANIFEST.sha256",
+      "bytes": 283,
+      "sha256": "5a0928ae25d28c12c4cf140af85f2abed480a7c1be595045bdb4440b0614913f",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-IMPLEMENTATION-REPORT.json",
+      "bytes": 5527,
+      "sha256": "83ea05a3ee0544fe90c9ffb2d21ac163856010ae5f4a03715b908f28219d158a",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-PREFLIGHT-RECEIPT.json",
+      "bytes": 5022,
+      "sha256": "acf9500ecd333ce4261ca9b136962daf5b0623aa258ccc4cd13b914978f8f805",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-implementation-evidence-20261223/P0A-TEST-EXECUTION-GATE.md",
+      "bytes": 1418,
+      "sha256": "15973aa34f3b7e46a2e0dfa2f5cbd37a84eb891b4f577b7fe137588fc4bad27a",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/BASELINE-VERIFICATION.json",
+      "bytes": 2287,
+      "sha256": "8c389091b3454064e20641f177040541da042dc8da257eed151c09d2de7fd0ab",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/EVIDENCE-MANIFEST.sha256",
+      "bytes": 478,
+      "sha256": "50eb67d15740098582bd66a11051e5c31acbcef03d390ac3e10498b304a2e5ce",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/FINAL-RECEIPT.json",
+      "bytes": 2518,
+      "sha256": "63cfca41690e4980bc4eea9322eb3da5fe677cf5b6dd8da113c8cae000b780f6",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/FINAL-RECOMMENDATION.md",
+      "bytes": 2004,
+      "sha256": "87f8345bfed8e28391182fcef3fcdc42af06025f5ab2fc8955c94f82131db5d8",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/MACOS-SUPERVISION-ASSESSMENT.md",
+      "bytes": 4855,
+      "sha256": "f2f6e2591082b88cf7a01b2c5f20b27f2fe05470c57291fc8543f1233711becf",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/QWEN4-FINDING-ADJUDICATION.md",
+      "bytes": 3515,
+      "sha256": "0be7c95ab03bcdc7c71a04664bbe878a82a3eeb978d786e659cebdec6dfa83b2",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-integration-supervision-assessment-20261223/REMAINING-TEST-CLASSIFICATION.json",
+      "bytes": 5554,
+      "sha256": "d34f8dcabd3a86280761d4890dbf0f6172f18a6170b5b436a1c46ca58cd32791",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/CROSS-MODEL-REVIEW-ASSIGNMENT.md",
+      "bytes": 4048,
+      "sha256": "9de3ef2542a31ff18ea94d3d7a7ceb00273f8413ba279e92c3b329640cc86b70",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/IMPLEMENTATION-REPORT.md",
+      "bytes": 5423,
+      "sha256": "246359d663c70695ac9db7ba2145a5939598dc650ef9b5009053ce9048d0cdc2",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/P0A-TEST-CONTROLLER-MANIFEST.sha256",
+      "bytes": 1020,
+      "sha256": "9709ae32d4a43daf205ff401e5945ab081489afefe2d65bcc34c7fa6a83f6ac7",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/PREFLIGHT-RECEIPT.json",
+      "bytes": 2775,
+      "sha256": "23e8b8c71a016710b3b906ffe61f7bfd0e5dccdbb087e12fc9efa1aaba4083a7",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-test-controller-implementation-20261223/QUALIFICATION-TEST-INVENTORY.json",
+      "bytes": 2778,
+      "sha256": "8d300ac1f85627d1c9aefe4f5014be1aa7e21e1f90cfc8df283d41b93bb58a0f",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/CANDIDATE-ENGINEERING-LESSONS.md",
+      "bytes": 861,
+      "sha256": "0d3506e8e94f41d48a8bd19ee5e84461e9cecdb9144d1256aba376e44a2bf974",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/CONTROLLER-FAKE-COMMAND.txt",
+      "bytes": 1399,
+      "sha256": "677cecdf82591c7bdda4d4d69fa61c4fb455eff745d00efeda1ba2062ce4cb28",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/EVIDENCE-MANIFEST.sha256",
+      "bytes": 1633,
+      "sha256": "b5c7487be0a37290bd892c5dd337cc84c58ba2db39099eb2c8259cd9d3214589",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/FAILED-ATTEMPT-VERIFICATION.json",
+      "bytes": 1103,
+      "sha256": "183b719747491bca7fc0c07bb151b56b17af5924e029a3b067cba042b67d8f47",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/FINAL-RECEIPT.json",
+      "bytes": 2156,
+      "sha256": "5705635b3e2ec0df83cf7a533a9e5e7c91c787aa3acd91431f2091697326d245",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/OPERATOR-AUTHORIZATION.json",
+      "bytes": 2003,
+      "sha256": "bd8e28483218f55100ac254e118d32e6a78fbcf7108ba911960e0db55486375e",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/PARSER-COMMAND.txt",
+      "bytes": 4235,
+      "sha256": "420f530a61ea86196875338adfd680a2d58d115c5d41ddfb867c795df53657b4",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/POST-RUN-VERIFICATION.json",
+      "bytes": 999,
+      "sha256": "727f299a306b31e5ae3621d0e64a59ff0da2d9e91c9859d7ba3005aa40e1ae2b",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/PREFLIGHT-RECEIPT.json",
+      "bytes": 2048,
+      "sha256": "4306f630e247d9cbaf41fcfabd158121d41d27eefe63d6a26621b440eb5f73f3",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/PURE-TEST-INVENTORY.json",
+      "bytes": 4169,
+      "sha256": "d5b0d592b804e090dfb62eb8b84f5c582a31f56b7b3e4ae99c464700b1146a28",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/QWEN4-P0A-ACCEPTANCE-REVIEW-ASSIGNMENT.md",
+      "bytes": 2361,
+      "sha256": "5f3d5c0b26f8bb614f5602ecdeca443e084186a8745eea1e0e6da1d5cfb4dbe5",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/WORKING-DIRECTORY-AND-IMPORT-PREFLIGHT.md",
+      "bytes": 2117,
+      "sha256": "37196cdf98ed003380306b76c5ef942544794d616e17f379a3e15cf192cec7ba",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/controller-fake-attempt-01/AUTHORIZATION-CONSUMPTION.json",
+      "bytes": 857,
+      "sha256": "3e299f2148f954fbb89d7b3ca0e6a807de3144a136feaac0d7b4da8747f26889",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/controller-fake-attempt-01/EXECUTION-RESULT.json",
+      "bytes": 1358,
+      "sha256": "7de66639fdf0407244c167fda1042d13cc15b7ced9ed1e88be3fa873c72f2cd0",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/controller-fake-attempt-01/runner-output.bin",
+      "bytes": 325,
+      "sha256": "928e1cc372c1cea24659e0bdcd5f143668c3c22fffebe8d597f760c815ffe9a5",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/parser-attempt-01/AUTHORIZATION-CONSUMPTION.json",
+      "bytes": 672,
+      "sha256": "32f22a5c55d155e68ca4a714ddcb1e156663028c16256d5c6d07704fef466783",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/parser-attempt-01/EXECUTION-RESULT.json",
+      "bytes": 1276,
+      "sha256": "2a1bf340937ef14f471f5ae4a43c83d7bcbe1998cfacb5d25b984dfd28c5cdbd",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-corrected-invocation-20261223/parser-attempt-01/runner-output.bin",
+      "bytes": 4613,
+      "sha256": "e7f3520c224bed4d824644f17b234681480ad76934711fb4547da0387cb2b2af",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/BASELINE-VERIFICATION.json",
+      "bytes": 2666,
+      "sha256": "bf674c5ea14675462f4763b714df8318bdddc6e72eef68d7e08e795508234e95",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/CANDIDATE-ENGINEERING-LESSONS.md",
+      "bytes": 920,
+      "sha256": "43b5a16c23bedc906ff33abc26d9e3752d62325b956ce777cecb910bcf982398",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/CANDIDATE-REVIEW-STATUS.md",
+      "bytes": 856,
+      "sha256": "a09459325a6e910799331acfa93be4b7f4cd5ce21e4d80283174330e85d461cc",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/COMMANDS.txt",
+      "bytes": 5697,
+      "sha256": "0a5e55979a8386d58611a5b0ef49406ead382e831323801cbe5848ef8a42508d",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/ELIGIBILITY-ASSESSMENT.md",
+      "bytes": 1960,
+      "sha256": "0072e24a1e5ca8be7dee1a4674af44d3db05bce164e18a3e467928620211f4d2",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/ENVIRONMENT-POSTCHECK.json",
+      "bytes": 1458,
+      "sha256": "9d8a2de59d01da70c0f0faf6703965569b11f250211a815a27d4e2b710e0726b",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/EVIDENCE-MANIFEST.sha256",
+      "bytes": 1449,
+      "sha256": "973ac206a459bfcfb8b85529d5f03b75ca61518ae61785d648af05e49f4888dd",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/EXECUTION-PROFILE.json",
+      "bytes": 2395,
+      "sha256": "d64f80a104d37ccb771c0d6003026b6756903fa09f8e8246506dec53a81ce6ac",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/FINAL-RECEIPT.json",
+      "bytes": 2273,
+      "sha256": "5caf75c2a37437996d27efc40d37a6a1a66c0332da079456f24490b5b1e20e37",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/OPERATOR-BOOTSTRAP-EXCEPTION.json",
+      "bytes": 1995,
+      "sha256": "6dafbd4f9df637bb2a33d3e8f512a93a6a2d3bc936d76f69d5f6c30d614094c7",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/PREFLIGHT-RECEIPT.json",
+      "bytes": 2211,
+      "sha256": "0fd2750c14214c2ebf00328524e149780caf2ff2ae532ab6c4b17e365ee8dc40",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/PURE-TEST-INVENTORY.json",
+      "bytes": 4169,
+      "sha256": "d5b0d592b804e090dfb62eb8b84f5c582a31f56b7b3e4ae99c464700b1146a28",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/TRACK-SEPARATION-DECISION.json",
+      "bytes": 904,
+      "sha256": "fb6a7a1e58ae169e94838e22d9c349c4004b3420903dbca387aa76e8952d05af",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/controller-fake-attempt-01/NOT-LAUNCHED.json",
+      "bytes": 542,
+      "sha256": "f23377f211a1f925414e536d821fed99a18244ce93d65bd3aac5924d00509cfd",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/parser-attempt-01/AUTHORIZATION-CONSUMPTION.json",
+      "bytes": 505,
+      "sha256": "1f8be4f9187c560e7fe42c0df027aca6afa28392de1ba35c3716624c7ea4fa34",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/parser-attempt-01/EXECUTION-RESULT.json",
+      "bytes": 1731,
+      "sha256": "0af3d5904ddaa8f3f214b4eb08052b4c49a809d390330422c596be23c5ba854b",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-track-a-pure-qualification-20261223/parser-attempt-01/runner-output.bin",
+      "bytes": 21907,
+      "sha256": "dbd2472ac76263ce932ed707dd1c0997ae3736bbc85248774e26f4474df49030",
+      "rationale": "scoped implementation, qualification, acceptance, or P0-B preparation evidence"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/bounded_test_controller_v1/p0a_controller.py",
+      "bytes": 47950,
+      "sha256": "c870aba0dd097be8dd0152b4ca6c96e21c186e9fa8f930f72b0cd25e5173d817",
+      "rationale": "bounded controller source/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/bounded_test_controller_v1/tests/test_p0a_controller_qualification.py",
+      "bytes": 19880,
+      "sha256": "4a2349bb3706f0983c956846eebdac9b9d830d1ebcc79f818f8f7c6b07bc6af4",
+      "rationale": "bounded controller source/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py",
+      "bytes": 85,
+      "sha256": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f",
+      "rationale": "P0-A accepted parser implementation/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py",
+      "bytes": 967,
+      "sha256": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd",
+      "rationale": "P0-A accepted parser implementation/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py",
+      "bytes": 2804,
+      "sha256": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423",
+      "rationale": "P0-A accepted parser implementation/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py",
+      "bytes": 14532,
+      "sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b",
+      "rationale": "P0-A accepted parser implementation/test"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py",
+      "bytes": 12220,
+      "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+      "rationale": "P0-A accepted parser implementation/test"
+    }
+  ],
+  "entry_count": 86,
+  "payload_bytes": 384613,
+  "metadata_self_reference_note": "This inventory and the accompanying evidence manifest are also intended for publication. Their own identities and contribution to final count/bytes are recorded in the post-publication receipt to avoid a circular self-hash.",
+  "metadata_paths": [
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/PUBLICATION-INVENTORY.json",
+      "role": "inventory document; its identity and bytes are recorded in the final receipt"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0a-acceptance-p0b-preparation-20261223/P0A-ACCEPTANCE-EVIDENCE-MANIFEST.sha256",
+      "role": "evidence manifest; its own identity is recorded in the final receipt"
+    }
+  ]
+}

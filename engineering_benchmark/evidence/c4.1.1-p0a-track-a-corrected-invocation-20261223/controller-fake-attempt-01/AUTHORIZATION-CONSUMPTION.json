@@ -1,0 +1,12 @@
+{
+  "artifact_type": "fake-process controller test single-use authorization consumption",
+  "attempt_id": "p0a-track-a-corrected-controller-fake-20261223-attempt-01",
+  "recorded_at_utc": "2026-12-23T23:29:20Z",
+  "operator_assignment": "C4.1.1 — Correct Test Runner Invocation and Execute P0-A Pure Tests",
+  "inventory_sha256": "d5b0d592b804e090dfb62eb8b84f5c582a31f56b7b3e4ae99c464700b1146a28",
+  "command_file_sha256": "677cecdf82591c7bdda4d4d69fa61c4fb455eff745d00efeda1ba2062ce4cb28",
+  "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/bounded_test_controller_v1/tests",
+  "test_identifier": "test_p0a_controller_qualification.ControllerSupervisedIntegrationQualificationTests.test_ambiguous_group_cleanup_is_inconclusive",
+  "status": "CONSUMED BEFORE LAUNCH",
+  "retry_permitted": false
+}

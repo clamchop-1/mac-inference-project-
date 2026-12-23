@@ -1,0 +1,27 @@
+{
+  "artifact_type": "P0-A isolated environment post-run verification",
+  "recorded_at_utc": "2026-12-23T22:48:23Z",
+  "venv_python": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+  "interpreter": {"version": "CPython 3.13.18", "architecture": "arm64", "include_system_site_packages": false},
+  "approved_base_interpreter": {
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d"
+  },
+  "pyvenv_cfg_sha256_after_run": "648fabd82bfde5aadba6707c6250509810d03006cb61e69f789ae75075ffedd8",
+  "installed_distributions": {
+    "jsonschema": "4.26.0",
+    "attrs": "26.1.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "pip": "26.2.2"
+  },
+  "site_packages_top_level_inventory": [
+    "attr", "attrs", "attrs-26.1.0.dist-info", "jsonschema", "jsonschema-4.26.0.dist-info",
+    "jsonschema_specifications", "jsonschema_specifications-2025.9.1.dist-info", "pip",
+    "pip-26.2.2.dist-info", "referencing", "referencing-0.37.0.dist-info", "rpds",
+    "rpds_py-2026.9.1.dist-info"
+  ],
+  "pip_check": {"command": ".venv-p0/bin/python -m pip check", "result": "No broken requirements found."},
+  "environment_changes": "No environment installation, upgrade, recreation, or configuration change was performed. The check is read-only."
+}
