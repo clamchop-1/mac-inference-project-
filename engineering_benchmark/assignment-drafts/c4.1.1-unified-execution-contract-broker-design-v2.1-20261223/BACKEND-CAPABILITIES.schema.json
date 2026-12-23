@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inspectaitrial:c4.1.1:backend-capabilities:v1",
+  "title": "Backend capability declaration and qualification record",
+  "description": "Declarative record. Advertisement is not qualification; only status VERIFIED with exact identity and evidence may satisfy a grant. simulated=true is never valid for real execution.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "backend_id",
+    "implementation_version",
+    "configuration_digest",
+    "platform_identity",
+    "simulated",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "backend_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "implementation_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configuration_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "platform_identity": {
+      "type": "object",
+      "required": [
+        "os_family",
+        "os_version",
+        "architecture",
+        "platform_digest"
+      ],
+      "properties": {
+        "os_family": {
+          "enum": [
+            "MACOS",
+            "LINUX",
+            "WINDOWS",
+            "SIMULATED"
+          ]
+        },
+        "os_version": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "platform_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "additionalProperties": false
+    },
+    "simulated": {
+      "type": "boolean",
+      "description": "If true, platform family must be SIMULATED and this capability can satisfy only simulated workloads."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "capability_id",
+        "advertised",
+        "qualification_status",
+        "worker_image_digest",
+        "isolation_policy_digest",
+        "qualification_evidence",
+        "qualification_scope",
+        "validity",
+        "invalidation_conditions",
+        "qualification_id",
+        "qualification_digest",
+        "qualification_scope_digest",
+        "qualification_authority_id",
+        "covered_identity_paths",
+        "impact_assessment_policy_id"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "advertised": {
+          "type": "boolean",
+          "description": "Backend claim only; never sufficient for admission."
+        },
+        "qualification_status": {
+          "enum": [
+            "VERIFIED",
+            "PROPOSED",
+            "UNKNOWN",
+            "UNSUPPORTED",
+            "FAILED_QUALIFICATION"
+          ],
+          "description": "Result axis: PROPOSED, VERIFIED, FAILED_QUALIFICATION, UNSUPPORTED or UNKNOWN. Only VERIFIED is usable, and only when validity.status=CURRENT and exact identity matches."
+        },
+        "worker_image_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "isolation_policy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "qualification_evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "qualification_scope": {
+          "type": "object",
+          "required": [
+            "limits",
+            "network_policy_id",
+            "credential_scope_id"
+          ],
+          "properties": {
+            "limits": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "integer",
+                  "string",
+                  "boolean"
+                ]
+              }
+            },
+            "network_policy_id": {
+              "type": "string"
+            },
+            "credential_scope_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Canonical scope whose digest equals qualification_scope_digest."
+        },
+        "validity": {
+          "type": "object",
+          "required": [
+            "qualified_at",
+            "expires_at",
+            "status",
+            "refresh_interval_seconds",
+            "refresh_due_at"
+          ],
+          "properties": {
+            "qualified_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expires_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "status": {
+              "enum": [
+                "PENDING",
+                "CURRENT",
+                "INVALIDATED",
+                "EXPIRED",
+                "SUPERSEDED",
+                "REVOKED"
+              ]
+            },
+            "refresh_interval_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "refresh_due_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Lifecycle axis: PENDING (qualification work pending), CURRENT, INVALIDATED, EXPIRED, SUPERSEDED or REVOKED. PROPOSED+PENDING is not usable; VERIFIED+CURRENT is usable only before expiry and refresh_due_at."
+        },
+        "invalidation_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Versioned change triggers. Evaluate against covered_identity_paths using impact_assessment_policy_id; unknown impact invalidates affected capability."
+        },
+        "qualification_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "qualification_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "qualification_scope_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "qualification_authority_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Trusted qualification principal; not a model or backend self-claim."
+        },
+        "covered_identity_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Exact backend/platform/image/policy/resource/lifecycle/evidence dependencies whose change impact is assessed."
+        },
+        "impact_assessment_policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Versioned rule mapping a changed component/config field to affected capabilities; unknown impact invalidates affected admission."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "simulated": {
+            "const": true
+          }
+        },
+        "required": [
+          "simulated"
+        ]
+      },
+      "then": {
+        "properties": {
+          "platform_identity": {
+            "properties": {
+              "os_family": {
+                "const": "SIMULATED"
+              }
+            }
+          }
+        }
+      }
+    }
+    ,{
+      "if": {
+        "properties": { "simulated": { "const": false } },
+        "required": [ "simulated" ]
+      },
+      "then": {
+        "properties": {
+          "platform_identity": {
+            "properties": { "os_family": { "enum": [ "MACOS", "LINUX", "WINDOWS" ] } }
+          }
+        }
+      }
+    }
+  ]
+}

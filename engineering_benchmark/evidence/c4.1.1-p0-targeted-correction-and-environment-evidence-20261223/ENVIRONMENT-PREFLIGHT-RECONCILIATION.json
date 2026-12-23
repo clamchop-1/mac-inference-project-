@@ -1,0 +1,61 @@
+{
+  "components": [
+    {
+      "is_symlink": false,
+      "mode": "0o755",
+      "owner_uid": 0,
+      "path": "/Users"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o750",
+      "owner_uid": 501,
+      "path": "/Users/clamchop"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o755",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o755",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o700",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o700",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o700",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o700",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1"
+    },
+    {
+      "is_symlink": false,
+      "mode": "0o700",
+      "owner_uid": 501,
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0"
+    }
+  ],
+  "consequence": "All components resolve in the approved workspace; existing components are clamchop-owned except /Users (root-owned), all created prototype and venv directories are clamchop UID 501 mode 0700. No symlink components were observed.",
+  "limitation": "The pre-creation receipt checked the canonical workspace, owner, engineering_benchmark parent and target absence, but did not stat each ancestor component before creating directories. This complete-chain check occurred after creation. It does not retroactively satisfy the requested ordering; it is disclosed as a process deviation.",
+  "status": "POST-CREATION PREFLIGHT RECONCILIATION \u2014 NO UNEXPECTED OWNERS OR SYMLINKS FOUND"
+}

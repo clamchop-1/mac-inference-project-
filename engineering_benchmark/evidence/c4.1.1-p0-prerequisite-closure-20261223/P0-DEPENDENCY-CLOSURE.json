@@ -1,0 +1,19 @@
+{
+  "status": "CLOSED FOR THE FIVE AUTHORIZED DISTRIBUTIONS ON CPYTHON 3.13.18 ARM64",
+  "target": {"python": "CPython 3.13.18", "architecture": "arm64", "interpreter_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d"},
+  "dependency_edges_from_acquired_wheel_metadata": [
+    {"from": "jsonschema==4.26.0", "to": "attrs>=22.2.0", "resolution": "attrs==26.1.0", "marker": "none"},
+    {"from": "jsonschema==4.26.0", "to": "jsonschema-specifications>=2023.03.6", "resolution": "jsonschema-specifications==2025.9.1", "marker": "none"},
+    {"from": "jsonschema==4.26.0", "to": "referencing>=0.28.4", "resolution": "referencing==0.37.0", "marker": "none"},
+    {"from": "jsonschema==4.26.0", "to": "rpds-py>=0.25.0", "resolution": "rpds-py==2026.9.1", "marker": "none"},
+    {"from": "jsonschema-specifications==2025.9.1", "to": "referencing>=0.31.0", "resolution": "referencing==0.37.0", "marker": "none"},
+    {"from": "referencing==0.37.0", "to": "attrs>=22.2.0", "resolution": "attrs==26.1.0", "marker": "none"},
+    {"from": "referencing==0.37.0", "to": "rpds-py>=0.7.0", "resolution": "rpds-py==2026.9.1", "marker": "none"},
+    {"from": "referencing==0.37.0", "to": "typing-extensions>=4.4.0", "resolution": "not selected", "marker": "python_version < '3.13' evaluates false on 3.13.18"}
+  ],
+  "optional_extras": "jsonschema format and format-nongpl requirements are guarded by extra markers. P0 will not request either extra; it uses explicit uuid/date-time format checkers. No additional formats package is required by the chosen configuration.",
+  "conclusion": "The five authorized wheel archives are sufficient for the declared core dependency graph on CPython 3.13.18 arm64. No additional package is authorized or required. Standard library parsing, hashing, testing, time, UUID and temporary-directory facilities add no package dependency.",
+  "wheel_identity_source": "P0-WHEELHOUSE-INVENTORY.json records each exact official URL, published hash, local hash, size, wheel tag and inert wheel metadata result.",
+  "license_metadata": "All five wheel METADATA files state MIT and identify their license files. This records package metadata, not a legal audit.",
+  "lock_status": "Complete hash-pinned lock is in P0-REQUIREMENTS-LOCK.txt. It requires exactly the five verified wheel hashes."
+}

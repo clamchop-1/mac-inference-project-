@@ -1,0 +1,186 @@
+{
+  "status": "RECOVERY C3 PARTIAL CHECKPOINT — NOT IMPLEMENTATION AUTHORIZATION OR ACCEPTANCE",
+  "baseline": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "frozen_v2_entry_count": 23,
+    "frozen_v2_entries_verified": true,
+    "c2_receipt_sha256": "ad424db6afa7f880b6bceda5ba42d9a245630f09055651257fae9f95fd40dd87",
+    "c2_inventory_sha256": "d85d90bf16f9409fbc6b1f0be59d28514744c959f9c9ea4c4e82d2b23d334f1a",
+    "c2_scenario_source_sha256": "f00cc974b25f9f09c46ab06796ca951d552cea3969595c2b91b9f457a91eb58d",
+    "c2_plan_sha256_user_supplied": "8d9a2e6a5f3124b3d46a845013d9e1d5ef3bcda4abc440c0af12ddabf1ced75",
+    "c2_plan_sha256_actual": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75",
+    "discrepancy": "One character differs in the supplied plan identity; actual evidence preserved and verified, no C2 file modified."
+  },
+  "project_authorization_boundary": {
+    "ordering": [
+      "bounded parse to identify project_id/scope only",
+      "authenticate caller",
+      "establish trusted principal",
+      "authorize requested project",
+      "then enter T01 and permit protected idempotency/request lookup, persistence or protected response",
+      "perform request validation and grant admission/consumption separately"
+    ],
+    "denial": "No protected lookup, project execution-state mutation, request/attempt creation, grant consumption, reservation, operation intent or backend invocation; opaque response independent of target existence.",
+    "audit": "Optional only through independently authorized out-of-band security audit; contract defines no event type or payload. No execution-state denial event is required or invented.",
+    "state_guard": "T01 and INV-24 require project authorization before protected state access; cross-project failure does not enter T01.",
+    "scenario": "SC-005-C1 existing target and SC-005-C2 absent target have matching opaque response and empty execution event delta; C1 records remain immutable, C2 target remains absent; operation sets empty; zero backend calls."
+  },
+  "p0": {
+    "disposition": "P0 DESIGN REQUIREMENTS READY — ENVIRONMENT AND VECTOR PREREQUISITES PENDING",
+    "implementation_authorized": false,
+    "scope": [
+      "bounded strict request parsing",
+      "typed contract records",
+      "Draft 2020-12 schema validation",
+      "semantic validation",
+      "canonical scope projection",
+      "canonical encoding and digest",
+      "synthetic authorization fixtures",
+      "deterministic isolated unit tests"
+    ],
+    "excluded": [
+      "transactional admission",
+      "production authorization/persistence",
+      "worker or backend",
+      "process/VM/live inference",
+      "real execution authority"
+    ],
+    "scenario_projection_sha256": "9d3426a8d47c4fc0cee33228f860b6d34cad78de1d0a658c5810e8c25b3dadeb",
+    "remaining_prerequisites": [
+      "approved CPython 3.12.x acquisition; unavailable locally per prerequisite record",
+      "approved exact dependency lock and verified 3.12-compatible offline wheelhouse for jsonschema==4.26.0",
+      "independently reviewed and canonicalizer-verified known-answer vectors; no new digest values asserted",
+      "fixture owner/reset boundary approval"
+    ]
+  },
+  "scenario_readiness": {
+    "scenario_ids": 38,
+    "case_variants": 69,
+    "readiness_sha256": "080f7ed6033efd0916d545a9f97420dcbe3ada154f65b051b4b8bf53355b1514",
+    "oracle_inventory_sha256": "93d7be0b532c221a86f87549165d4fa90c3814ed47d01c893f50e812671d4b80",
+    "currently_operation_oracle_complete_ids": [
+      "SC-001",
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017",
+      "SC-029"
+    ],
+    "incomplete_or_deferred_ids": [
+      "SC-003",
+      "SC-004",
+      "SC-006",
+      "SC-007",
+      "SC-008",
+      "SC-009",
+      "SC-010",
+      "SC-012",
+      "SC-013",
+      "SC-014",
+      "SC-015",
+      "SC-016",
+      "SC-018",
+      "SC-019",
+      "SC-020",
+      "SC-021",
+      "SC-022",
+      "SC-023",
+      "SC-024",
+      "SC-025",
+      "SC-026",
+      "SC-027",
+      "SC-028",
+      "SC-030",
+      "SC-031",
+      "SC-032",
+      "SC-033",
+      "SC-034",
+      "SC-035",
+      "SC-036",
+      "SC-037",
+      "SC-038"
+    ],
+    "stages": "P0-P6; full applicable suite and independent assessments required before integrated P6 acceptance"
+  },
+  "modified_existing_artifacts": [
+    {
+      "artifact": "EXECUTION-CONTRACT-V2.md",
+      "before_sha256": "3596542e15571d40e9b1b7ea1bde0cf2bb1665db778054efd4d4cc076ed365de",
+      "after_sha256": "0f31dc8c6107fe2a40337674ea4fadebf2b0f48e361170869601cd16eafc9f14"
+    },
+    {
+      "artifact": "STATE-TRANSITIONS.json",
+      "before_sha256": "e4ce7704f8a221f4bfad10da6da834eeb6a1a59b3e5e0c599f674237575e0114",
+      "after_sha256": "5e1e099dd62b5ed372e0581fe67c4aaf6f0d97afda2e78df8da3a5e9a431da8b"
+    },
+    {
+      "artifact": "STATE-INVARIANTS.md",
+      "before_sha256": "5f5fa9c214095fd2a5bfc48be1612de1c8c85a8c68a6ec84fc0c9a20fc32884e",
+      "after_sha256": "204bb08195bc2c0aed735e160a41df1f5753aa3150062600262b0cd498b1a1f7"
+    },
+    {
+      "artifact": "BROKER-STATE-MACHINE-V2.md",
+      "before_sha256": "ac36a344e2b296cd98b6636f8b3a7ad2a83feb2874437a2c6e4620e11f67a359",
+      "after_sha256": "877bf3a153a980e11e3b43ecc3d1a1945992e2d275058626a936e5d990f7f4a7"
+    },
+    {
+      "artifact": "FAILURE-RECOVERY-MATRIX-V2.md",
+      "before_sha256": "ad4e1fad1d2e764788f852a8d4b806723fcff886f7fd55f41c5cda1c1a82e98f",
+      "after_sha256": "c8c897d2b33e81da1ab10059689ba1e4be5ce5afc235c163fdaaa12957ff030d"
+    },
+    {
+      "artifact": "DESIGN-CONFORMANCE-SCENARIOS.json",
+      "before_sha256": "f00cc974b25f9f09c46ab06796ca951d552cea3969595c2b91b9f457a91eb58d",
+      "after_sha256": "ab14eb59653e6515db988eb5d10e3486a07b96fd3cba1e424ce828f6ccef06d9"
+    },
+    {
+      "artifact": "FINDING-SCENARIO-TRACEABILITY.json",
+      "before_sha256": "c13d9ed172c8e6b4bcfa5f1e3f7bd6f8d7ec916d124252776148485886cdace9",
+      "after_sha256": "ef03c9303149f31f9311600a2c2a7dd487d95188a5469e72618644de03fa0a82"
+    },
+    {
+      "artifact": "REVIEW-FINDING-CLOSURE.json",
+      "before_sha256": "9a54dca7e6797f840f253cc07758d3bd406b90f17d8e42d982f9eae8192c9b86",
+      "after_sha256": "26b7459f96d11f0480f4ed94828d673606944edda89ae044d8f1155b0aeab9e3"
+    },
+    {
+      "artifact": "README.md",
+      "before_sha256": "136cae3aa8cc9b138c8f9f056e232c062330ebd34e0c402ba07b5653cfccab8a",
+      "after_sha256": "0f5ace28f822dba9d564e989813ef9eacebb9962e0d8fe192c7956d67850553d"
+    }
+  ],
+  "evidence_artifacts": {
+    "PRESERVATION-RECEIPT.json": "e8c7637a7560d9a4013d3caeb9edfcd781ff79ee4c055e1c031c12612d393d23",
+    "STAGED-SCENARIO-READINESS.json": "080f7ed6033efd0916d545a9f97420dcbe3ada154f65b051b4b8bf53355b1514",
+    "P0-SCENARIO-ASSERTION-PROJECTION.json": "9d3426a8d47c4fc0cee33228f860b6d34cad78de1d0a658c5810e8c25b3dadeb",
+    "SCENARIO-ORACLE-INVENTORY-C3.json": "93d7be0b532c221a86f87549165d4fa90c3814ed47d01c893f50e812671d4b80",
+    "SCENARIO-CORRECTION-PLAN-C3.md": "750fac167ed23e0255a00de93730da0ddf3049f8b594a03ad5a6788b1d98de35",
+    "UPDATED-PARTIAL-SUCCESSOR-INVENTORY-C3.json": "cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd"
+  },
+  "partial_successor": {
+    "directory": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223",
+    "manifest": "V2.1-MANIFEST-RECOVERY-C3.sha256",
+    "manifest_sha256": "913f966ceddcd04596077b54141bedd5ef7a6ea2224d2c01ce4f7e16a3c47585",
+    "inventory_sha256": "cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd",
+    "file_count": 35,
+    "total_bytes": 664495
+  },
+  "static_checks": {
+    "json_parse": "Scenario, transition, readiness, projection, inventory and traceability JSON parsed successfully.",
+    "scenario_counts": "38 IDs, 69 variants.",
+    "unchanged_scenarios": "All scenario objects except SC-005 structurally equal C3 preserved original.",
+    "frozen_v2": "Manifest and all 23 entries match.",
+    "recovery_a_b": "Preserved; no A/B artifacts modified.",
+    "grant_scope_paths": 61,
+    "invariants": 27,
+    "transitions": 35,
+    "failure_matrix_entries": 27,
+    "runtime_or_tests": "None performed."
+  },
+  "remaining_limitations": [
+    "V2-ORACLE-01 remains open; 32 scenario IDs are incomplete or deferred.",
+    "P0 environment and independent vector prerequisites remain pending.",
+    "No implementation, runtime or test evidence; not V2.1 acceptance."
+  ],
+  "qualification_preservation": "Stage A accepted only for fixed AD01–AD10 and authorization consumed; Stage B HOLD/NOT EXECUTED and authorization UNISSUED/UNCONSUMED; Phase 4D.1B and Track B NOT ACCEPTED; Phase 4D.2 and live inference HELD; candidate skills remain CANDIDATE."
+}

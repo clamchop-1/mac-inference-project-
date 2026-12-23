@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "corrected_projection_sha256": "10dad4c0a1bafda2c3d8215404397401686d1bfb88bb67888d9e9bacf89a13c1",
+    "corrected_vectors_sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51",
+    "partial_policy_sha256": "1601611ffa14445f4fdcfc09bf9c1288c76cc5f4f5049265acff187e3bd6b194",
+    "prior_evidence_manifest_sha256": "98108cb45dcd2705b38da3d1dec0839793e2a7f2d64b0afe2f06f903dbfafa58",
+    "prior_manifest_bytes": 68574,
+    "prior_manifest_entries": 14
+  },
+  "candidate_lessons": "CANDIDATE only; no authoritative promotion.",
+  "date_time_profile": "YYYY-MM-DDTHH:MM:SS.sssZ; Gregorian years 0001\u20139999; T/Z uppercase; hours 00\u201323; minutes and seconds 00\u201359; no offsets; exactly three fractional digits; reject leap seconds; no normalization. This is a project restriction, not general RFC 3339.",
+  "environment": "Existing .venv-p0 preserved; read-only state inspection found expected identity, ownership, permissions, system-site-packages disabled, approved distribution versions and clean pip check.",
+  "finding_status": {
+    "P0-REV-01": "CORRECTION PROPOSED",
+    "P0-REV-02": "CORRECTION PROPOSED",
+    "P0-REV-03": "CORRECTION PROPOSED",
+    "P0-REV-04": "CORRECTION PROPOSED; independent review pending"
+  },
+  "new_artifacts": {
+    "restricted_utc_policy_sha256": "2ce7502e79d9b24ddf688d1f3b11cb0d722c59eec0d9feb56c4a122b8cb0ced5",
+    "review_handoff_sha256": "34d1d80b4bccf7591bb8ff025e1b587096b8c43e0a618e741ca36047350a9204",
+    "timestamp_acceptance_cases_sha256": "985a6ad0028e70370c3ff3992b52a655c57c043555d128f72ac18e290139a5e8"
+  },
+  "preflight": "Current state suitable; historical sequencing deviation retained and disclosed; no retrospective compliance claimed.",
+  "preserved_restrictions": [
+    "No frozen V1/V2/V2.1 changes.",
+    "No implementation, checker, validator, or canonicalizer.",
+    "No package acquisition, install, environment recreation, or external access.",
+    "No qualification disposition or hold changes."
+  ],
+  "recorded_date": "2026-12-23",
+  "remaining_requirements": [
+    "Independent focused review of the four corrections and environment disposition.",
+    "Cross-implementation canonicalization comparison and other P0 acceptance evidence remain pending.",
+    "No P0 implementation or validator/checker code authorized or created by this assignment."
+  ],
+  "status": "TARGETED CORRECTIONS COMPLETE \u2014 CURRENT ENVIRONMENT VERIFIED \u2014 FOCUSED RE-REVIEW PENDING",
+  "timestamp_fixture_count": 19,
+  "vector_inventory_unchanged": {
+    "input_representations": 31,
+    "records": 21,
+    "sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51"
+  }
+}

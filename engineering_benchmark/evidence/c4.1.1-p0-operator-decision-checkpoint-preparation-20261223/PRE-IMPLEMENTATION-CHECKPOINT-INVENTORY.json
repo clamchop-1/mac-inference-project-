@@ -1,0 +1,735 @@
+{
+  "artifact_type": "allowlisted proposed GitHub recovery checkpoint inventory",
+  "status": "PREPARED — NOT PUBLISHED",
+  "repository": "clamchop-1/mac-inference-project-",
+  "repository_visibility": "public (reported and confirmed in preceding review context)",
+  "remote_inspection": {
+    "method": "GitHub connector read-only recursive main tree retrieval",
+    "result": "No V2.1 successor or P0 reconciliation/closure directories found in the current main tree; no exact allowlisted path from this inventory was present. The older PROPOSED-P0-ASSIGNMENT.md is already published and is not duplicated as a proposed artifact."
+  },
+  "count": 117,
+  "total_bytes": 2631942,
+  "exclusions": [
+    ".venv-p0 and all other virtual environments",
+    "all five wheel binaries",
+    "model weights",
+    "runtime caches",
+    "credentials, secrets, private configuration",
+    "unrelated home-directory files",
+    "raw agent session logs",
+    "unrelated project artifacts"
+  ],
+  "publication_safety": {
+    "inspection": "targeted content/path review of proposed engineering artifacts; no comprehensive secret scanner assurance claimed",
+    "observations": [
+      "Local absolute paths and account name clamchop appear in environment evidence and are intentional engineering provenance within this public checkpoint scope.",
+      "No credential value, API token, private key, or production secret was identified in the targeted review.",
+      "Environment evidence references the local interpreter and project paths; wheel archives and virtual environment contents are excluded."
+    ],
+    "redaction_required": false
+  },
+  "entries": [
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BACKEND-CAPABILITIES.schema.json",
+      "bytes": 7678,
+      "sha256": "baa3d5459804c2157d7c735b53953ceddca8d1e19bfd3acc3f4b1e9d9ec70416",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/BROKER-STATE-MACHINE-V2.md",
+      "bytes": 8395,
+      "sha256": "1e834d981fb01b97d188d04086ecc9ca356eda011a40f9d97d834ef1e3a74aaa",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANDIDATE-LESSONS-V2.md",
+      "bytes": 5638,
+      "sha256": "20d3698f02db207152f440bea9a575318c63b329a9212b58fc7d315029b86c80",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CANONICAL-ENCODING.md",
+      "bytes": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/CHANGES-FROM-V1.md",
+      "bytes": 2084,
+      "sha256": "f6dc56d3a06014c2910690540ff3a65921e08d6529be8d8761d10c44f69b060a",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "bytes": 179525,
+      "sha256": "432ebbbd655dc464c9deccf8f06c33988d7872c2996a3f8d91f3e47ad202b490",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/DESIGN-MANIFEST.sha256",
+      "bytes": 2121,
+      "sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EVIDENCE-AND-RECOVERY-V2.md",
+      "bytes": 10598,
+      "sha256": "1ab0065327749054c6afdefade0b4e80ec114f06cd448e16f08cb9017da3ea61",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "bytes": 4930,
+      "sha256": "42856c60220c6461bb0061b0d7d886326e661aeac274facb55900f882f16fde1",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.schema.json",
+      "bytes": 17972,
+      "sha256": "2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXTERNAL-OPERATION-PROTOCOL.md",
+      "bytes": 6973,
+      "sha256": "7d01f8b07499459c02c12e9bbdd78cdff2281b7712ec9e985e66d8879a3b1851",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FAILURE-RECOVERY-MATRIX-V2.md",
+      "bytes": 9266,
+      "sha256": "5ffaa3cc60b250e9fa6d6cfe37b68e52e5369652090adab2192a00d333318de5",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/FINDING-SCENARIO-TRACEABILITY.json",
+      "bytes": 38167,
+      "sha256": "ac54890ebfe270bb31f73042b8990a949e0910e2720371917b814bfb573a6e05",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/GRANT-SCOPE-FIELDS.json",
+      "bytes": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/OPEN-DECISIONS-V2.md",
+      "bytes": 4868,
+      "sha256": "7e78aa6a72667b5f945104d2d65865fe6c1b4ea376c71b32ba9e4efc887289c6",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/QUALIFICATION-ROADMAP-V2.md",
+      "bytes": 5684,
+      "sha256": "5ffc4b8556b4be27495bfc10f89ea9ba7222cfd386245f22a67141f89a06203b",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/README.md",
+      "bytes": 5606,
+      "sha256": "5134d060564ea15a09c0d4852ce6d7e8d7db93530390f56a3e38be79e35bc375",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/REVIEW-FINDING-CLOSURE.json",
+      "bytes": 6213,
+      "sha256": "037a4a25408f8037453a2f2140ebfa182c5dea888de31fc4ee8656ea8c08d66c",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "bytes": 15208,
+      "sha256": "762ba68e02c544f22d0840e751c02be5c5b6bd453cb2f08e6d04e66161d81af1",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-DIMENSIONS.json",
+      "bytes": 10607,
+      "sha256": "a52737e0a3fa8676370581476aa0fdd9e5e889a85aff03dcc8767afe120f754c",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-INVARIANTS.md",
+      "bytes": 6615,
+      "sha256": "332e550ed61202a12e0dd78572b3d0ac1bf8aa7646591d178c582aec7c3f247b",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATE-TRANSITIONS.json",
+      "bytes": 35834,
+      "sha256": "44438fb75f8b4d5858dbd9d3002bbbf9c4377ca8ceffb7ff5adb3079c4e721c6",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/STATIC-CONSISTENCY-REPORT.md",
+      "bytes": 5580,
+      "sha256": "839e269c225bb17a0c4a2da364fd51724e8c3422d96d92b78e5f712bb44eb221",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/THREAT-MODEL-V2.md",
+      "bytes": 9316,
+      "sha256": "155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f",
+      "publication_rationale": "Frozen authoritative V2 design package required to interpret the P0 contract."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BACKEND-CAPABILITIES.schema.json",
+      "bytes": 7999,
+      "sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BROKER-STATE-MACHINE-V2.md",
+      "bytes": 11183,
+      "sha256": "877bf3a153a980e11e3b43ecc3d1a1945992e2d275058626a936e5d990f7f4a7",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANDIDATE-LESSONS-V2.md",
+      "bytes": 5638,
+      "sha256": "20d3698f02db207152f440bea9a575318c63b329a9212b58fc7d315029b86c80",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-ENCODING.md",
+      "bytes": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-KNOWN-ANSWER-VECTORS.json",
+      "bytes": 5835,
+      "sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CHANGES-FROM-V1.md",
+      "bytes": 2084,
+      "sha256": "f6dc56d3a06014c2910690540ff3a65921e08d6529be8d8761d10c44f69b060a",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "bytes": 354649,
+      "sha256": "ab14eb59653e6515db988eb5d10e3486a07b96fd3cba1e424ce828f6ccef06d9",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-MANIFEST.sha256",
+      "bytes": 2121,
+      "sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EVIDENCE-AND-RECOVERY-V2.md",
+      "bytes": 10598,
+      "sha256": "1ab0065327749054c6afdefade0b4e80ec114f06cd448e16f08cb9017da3ea61",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.md",
+      "bytes": 8986,
+      "sha256": "0f31dc8c6107fe2a40337674ea4fadebf2b0f48e361170869601cd16eafc9f14",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.schema.json",
+      "bytes": 18828,
+      "sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXTERNAL-OPERATION-PROTOCOL.md",
+      "bytes": 9421,
+      "sha256": "b44dda1a5bdfc83c00bf34ac6188b980d7cccf47c912148a3f51f2f8f206b746",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FAILURE-RECOVERY-MATRIX-V2.md",
+      "bytes": 11040,
+      "sha256": "c8c897d2b33e81da1ab10059689ba1e4be5ce5afc235c163fdaaa12957ff030d",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FINDING-SCENARIO-TRACEABILITY.json",
+      "bytes": 44710,
+      "sha256": "ef03c9303149f31f9311600a2c2a7dd487d95188a5469e72618644de03fa0a82",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/GRANT-SCOPE-FIELDS.json",
+      "bytes": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/OPEN-DECISIONS-V2.md",
+      "bytes": 4868,
+      "sha256": "7e78aa6a72667b5f945104d2d65865fe6c1b4ea376c71b32ba9e4efc887289c6",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/P0-ASSIGNMENT-V2.1.md",
+      "bytes": 3381,
+      "sha256": "2d92e8dcaa4d90ea988358abc2bdb48931d51114a17bfc48dc7c1cd4d3e004ef",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/QUALIFICATION-ROADMAP-V2.md",
+      "bytes": 5684,
+      "sha256": "5ffc4b8556b4be27495bfc10f89ea9ba7222cfd386245f22a67141f89a06203b",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/README.md",
+      "bytes": 10178,
+      "sha256": "0f5ace28f822dba9d564e989813ef9eacebb9962e0d8fe192c7956d67850553d",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/REVIEW-FINDING-CLOSURE.json",
+      "bytes": 10902,
+      "sha256": "26b7459f96d11f0480f4ed94828d673606944edda89ae044d8f1155b0aeab9e3",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "bytes": 15208,
+      "sha256": "762ba68e02c544f22d0840e751c02be5c5b6bd453cb2f08e6d04e66161d81af1",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-DIMENSIONS.json",
+      "bytes": 11115,
+      "sha256": "2e010d1c54b552326493fb40c4bdc164e0ce45efdc75b137badd823c3066296e",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-INVARIANTS.md",
+      "bytes": 7422,
+      "sha256": "204bb08195bc2c0aed735e160a41df1f5753aa3150062600262b0cd498b1a1f7",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-TRANSITIONS.json",
+      "bytes": 43000,
+      "sha256": "5e1e099dd62b5ed372e0581fe67c4aaf6f0d97afda2e78df8da3a5e9a431da8b",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATIC-CONSISTENCY-REPORT.md",
+      "bytes": 5580,
+      "sha256": "839e269c225bb17a0c4a2da364fd51724e8c3422d96d92b78e5f712bb44eb221",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/THREAT-MODEL-V2.md",
+      "bytes": 9316,
+      "sha256": "155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-CHANGELOG.md",
+      "bytes": 2177,
+      "sha256": "da1db428827d718cbafd263a21c4d2fa63d3ea3d2317961d19441695d8e15865",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-IMPLEMENTATION-PREREQUISITES.md",
+      "bytes": 4950,
+      "sha256": "8e3f3d988ad143ba6895b6f9cf22ab25610489b81b7e7e5a18bedca7b6dd7c41",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-A.sha256",
+      "bytes": 2763,
+      "sha256": "4eb8ec532ff8be3f218cb180e91c1a36c4847e5b58fd03bc81dcac903ae463d0",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-B.sha256",
+      "bytes": 2861,
+      "sha256": "4f25c4c1d03fd78ad087b30eaa19f4630b3a2b16a2904b42543061de09130ee1",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-C1.sha256",
+      "bytes": 2959,
+      "sha256": "f6b70b36c72185f705d257bdda125afbc9dd15f4157eb7316dfe0f3b368a40cc",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-C2.sha256",
+      "bytes": 3058,
+      "sha256": "fd70354ad7447073bff6252b29d95e78d9a8850d9f1624e78ede3c9873b7f77b",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-C3.sha256",
+      "bytes": 3157,
+      "sha256": "913f966ceddcd04596077b54141bedd5ef7a6ea2224d2c01ce4f7e16a3c47585",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST.sha256",
+      "bytes": 2676,
+      "sha256": "846f2dc3d411ada2d49837eb77ef471d764660c589e83c4aaf847f67f244d29a",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-REVIEW-HANDOFF.md",
+      "bytes": 2471,
+      "sha256": "7ef4a394f9e67a4a3a6133a277ea421690a721fbe186b73aa2f23e7da8d40a86",
+      "publication_rationale": "Current partial V2.1 successor and recovery manifests required to establish corrected contract and P0 scope."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/CURRENT-ENVIRONMENT-INSPECTION-RECEIPT.json",
+      "bytes": 3610,
+      "sha256": "983d1ff76d1598496e6f490c670da2d6e691e456900c5bf84ec7e6efe9ff0ce1",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/FINAL-TARGETED-CORRECTION-RECEIPT.json",
+      "bytes": 2692,
+      "sha256": "383705390a4f6450f17f26cbc33e6fc8e6f68a714ce18b9764e517278c7f7e1e",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/P0-FINAL-TARGETED-CORRECTION-MANIFEST.sha256",
+      "bytes": 738,
+      "sha256": "3f398ff320dfabee58baaf7013e2962409627e1275b50f4feff94e3828bab1f9",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/P0-SCHEMA-VALIDATION-POLICY-RESTRICTED-UTC.md",
+      "bytes": 2999,
+      "sha256": "2ce7502e79d9b24ddf688d1f3b11cb0d722c59eec0d9feb56c4a122b8cb0ced5",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/P0-TIMESTAMP-ACCEPTANCE-CASES.json",
+      "bytes": 4239,
+      "sha256": "985a6ad0028e70370c3ff3992b52a655c57c043555d128f72ac18e290139a5e8",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/PREFLIGHT-SEQUENCING-DEVIATION-DISPOSITION.json",
+      "bytes": 1648,
+      "sha256": "2635fe850fb71b11bf9cff72bbda8b3ec7aa2fd7020d15ca54b6fe3a237b71df",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/OPERATOR-INTERPRETER-PROVENANCE-DECISION.md",
+      "bytes": 1598,
+      "sha256": "26a9b9d5213eb1ab89e6801169ad432b437ecd92e297ad2ffe942c07560153a0",
+      "publication_rationale": "New operator decision, FB-01 successor, readiness receipt, and implementation handoff."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/P0-A-IMPLEMENTATION-HANDOFF.md",
+      "bytes": 1966,
+      "sha256": "5dc2f79ce2213d48fd065f00cdd3cc881ce5ebad4829c4183ab9dba88a9c4338",
+      "publication_rationale": "New operator decision, FB-01 successor, readiness receipt, and implementation handoff."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/P0-A-READINESS-RECEIPT.json",
+      "bytes": 7617,
+      "sha256": "36562ed8cadd630c07133ae0d8ed21e67b0df7ba0971c6cdc06353651476fcd6",
+      "publication_rationale": "New operator decision, FB-01 successor, readiness receipt, and implementation handoff."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/TIMESTAMP-FIELD-BINDING-TEST-SPECIFICATION-CORRECTED.md",
+      "bytes": 8536,
+      "sha256": "694093fc70e08f12a023c1220196f9f2c217b2870fe8526759ca0bfb978ffa30",
+      "publication_rationale": "New operator decision, FB-01 successor, readiness receipt, and implementation handoff."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-DEPENDENCY-CLOSURE.json",
+      "bytes": 2328,
+      "sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-PREREQUISITE-CLOSURE-RECEIPT.json",
+      "bytes": 6691,
+      "sha256": "42029f1838e8fd8de44c0752e2024ed468012303a6792994b3a5b62a2cbe7a2f",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-REQUIREMENTS-LOCK.txt",
+      "bytes": 728,
+      "sha256": "db49b9a5f8db0122ef4eaeec2b88e079192e74797135fc15e19c271a3a349237",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-WHEELHOUSE-INVENTORY.json",
+      "bytes": 5616,
+      "sha256": "79a08155bddee353b54bc22a6cdb1738210f954bd3df31b4845d908d0233da2c",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/RFC-SOURCE-INVENTORY.json",
+      "bytes": 3713,
+      "sha256": "0309be51dcc745020c2f04e38a1e72ee3c3a1e0d91b22511a0b27daf955f00ef",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/rfc-source/rfc8259.txt",
+      "bytes": 28360,
+      "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/rfc-source/rfc8785.txt",
+      "bytes": 41879,
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "publication_rationale": "Dependency and RFC reproducibility metadata; wheel archives are excluded by operator instruction."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-FIXTURE-BOUNDARY-POLICY.md",
+      "bytes": 2544,
+      "sha256": "6342c15d193c9d9eebf367ac7dafee94ab4be3a8cf891ad16027791696d0dea4",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-FOCUSED-REVIEW-HANDOFF.md",
+      "bytes": 2832,
+      "sha256": "bd2dfaeb1628da447aa6cf811b032a51022ec2234a69628798ba03b39d07580a",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-IMPLEMENTATION-ASSIGNMENT.md",
+      "bytes": 5354,
+      "sha256": "c1fe32f18ac5d4e61d3b69ccd129bbb8fa0951d7a3f915ce34d71f5da04a2912",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-INTERPRETER-DECISION.md",
+      "bytes": 2027,
+      "sha256": "f801d8874664f6d4218912b8b14b0336acd62e58c84f07a58e5f154c6a22bf4c",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-PREREQUISITE-MANIFEST.sha256",
+      "bytes": 970,
+      "sha256": "7b71a960e24cd3488ba370230753b4ea6b7e482613238c52693ddb1e6fced333",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-PREREQUISITE-RECEIPT.json",
+      "bytes": 7810,
+      "sha256": "998e222f049e50729af16a276c272f20d057364f7848b7957eab22b8fbe9a9ff",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-SCHEMA-VALIDATION-POLICY.md",
+      "bytes": 3319,
+      "sha256": "6b0a3c2bb08c0b6933ac83e9403d69e3de6e49c358f2f7ee99c48bf90a289af5",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/D1-CORRECTION-RECEIPT.json",
+      "bytes": 3311,
+      "sha256": "6d33690ad6cdc8d1190e5a4d5fd3ead6ed8cb8024ef01c68f9de81e96dab33b2",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/D2-RECONCILIATION-RECEIPT.json",
+      "bytes": 3256,
+      "sha256": "59be4dc256d3bfb8b6ab05dbfa05b5cfe37634d9fe5fa5b3364213be261616cd",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/D3-SUPERSEDING-DISPOSITION.json",
+      "bytes": 3387,
+      "sha256": "5a8b3b2d32178a425535060b7de600963c1a11f221701c45f338a30187dd7d92",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/FIXTURE-ANCHOR-VERIFICATION-RECEIPT.json",
+      "bytes": 4779,
+      "sha256": "157c14552051688032620c2c5f7e3ccf68aabe6f6e5d751adff0794c8cad01a6",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/INTERPRETER-SUPERSESSION-RECORD.md",
+      "bytes": 5992,
+      "sha256": "9e484ff1dbd0142b649a7a95300ef1500f0f5a32ba294ae769a8843d9668f2a3",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/OPERATOR-DECISION-RECORD.md",
+      "bytes": 3512,
+      "sha256": "35280dffceed9b7020ec1f11058c0716ffed3fd15df211ecb25d5db09eccdc07",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/P0-SCHEMA-VALIDATION-POLICY-RESTRICTED-UTC-v2.md",
+      "bytes": 6261,
+      "sha256": "35ce3b720f5f4317fbd28ab4261393ea31ecae7e1b0dae8d922ceb1c4f7da14c",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/QWEN4-EVALUATION-RECORD.json",
+      "bytes": 6462,
+      "sha256": "2d8f056407b61b5d697a9e452faeff485ff31c7d715d5d3cf6a0d423873de4f8",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/RECONCILIATION-MANIFEST.sha256",
+      "bytes": 1119,
+      "sha256": "56cd5708c33aacf1c79f2dce653d4ffa6c91f8d6fe2b98e21114c6ad18785f2b",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/TIMESTAMP-FIELD-BINDING-TEST-SPECIFICATION.md",
+      "bytes": 8553,
+      "sha256": "0f92a7b09096d1d8b226eb7b4c59ee3f2ae91921e538676bfbcc7a9b2570171c",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+      "bytes": 25435,
+      "sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-INSTALLATION-RECEIPT.json",
+      "bytes": 1786,
+      "sha256": "2f4737fe40023f7c894b1bfa5e4e56906304656523122a95610e6da7f6c7ddb0",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-PREFLIGHT-RECEIPT.json",
+      "bytes": 1744,
+      "sha256": "4679e3dbe4c582f9c2bea6bccb938b3c309c424096063bf9bac122c8463b17b6",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-PREFLIGHT-RECONCILIATION.json",
+      "bytes": 2168,
+      "sha256": "96eaad544dc3418d0ab078b1e25eec578d0ab0caa8db1d5119df802ddbd2f807",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-VERIFICATION-RECEIPT.json",
+      "bytes": 3003,
+      "sha256": "86022d8d6fc52a3e4a2441c8872b343b4a3c09cfe155ddbf4551593bfae53737",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-FINDING-CORRECTION-REPORT.md",
+      "bytes": 2815,
+      "sha256": "7ab272b78113ea359465b4f88f424f7d8b41e3ac1a4ecac8e4de2c3678a18c46",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-IMPLEMENTATION-READINESS-HANDOFF.md",
+      "bytes": 826,
+      "sha256": "2eabd8530b389f688a9d36aa70bc35ec5558acf9c97e9ff2aa35b5a2115e7544",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-SCENARIO-ASSERTION-PROJECTION-CORRECTED.json",
+      "bytes": 18351,
+      "sha256": "10dad4c0a1bafda2c3d8215404397401686d1bfb88bb67888d9e9bacf89a13c1",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-SCHEMA-VALIDATION-POLICY-CORRECTED.md",
+      "bytes": 4162,
+      "sha256": "1601611ffa14445f4fdcfc09bf9c1288c76cc5f4f5049265acff187e3bd6b194",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-TARGETED-CORRECTION-ENVIRONMENT-MANIFEST.sha256",
+      "bytes": 1437,
+      "sha256": "98108cb45dcd2705b38da3d1dec0839793e2a7f2d64b0afe2f06f903dbfafa58",
+      "publication_rationale": "P0 assertion, environment, dependency, vector, timestamp, and reconciliation evidence required to reproduce readiness."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-a-evidence-20261223/RECOVERY-A-RECEIPT.json",
+      "bytes": 7919,
+      "sha256": "3be1e60d680a668c68fa571e753ce5b1fb41db566f599aec2150dd1417706caf",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-a-evidence-20261223/UPDATED-PARTIAL-SUCCESSOR-INVENTORY.json",
+      "bytes": 22930,
+      "sha256": "20a1440bf9dcab0183a67a0e3213109b3c6621879e29ef41a29c2aebc1216b37",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-b-evidence-20261223/RECOVERY-B-RECEIPT.json",
+      "bytes": 7326,
+      "sha256": "64bd67f245e40fa7acf332cc9fa91f840ad7fbc533563bd62e4ae26ee8a4e0ef",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-b-evidence-20261223/UPDATED-PARTIAL-SUCCESSOR-INVENTORY.json",
+      "bytes": 23430,
+      "sha256": "b6b032f3432e65fd3f04598967132a5ecdb1ae7de3f34d5cadcdad632167720b",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/ORACLE-RECORD-CONVENTIONS.md",
+      "bytes": 4531,
+      "sha256": "f44d168fc36b2bfc32ac0325f287032bb1c3c7128c7bb1c7d0c5bdc25f15c055",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/RECOVERY-C1-RECEIPT.json",
+      "bytes": 5161,
+      "sha256": "a66fff2245f59fea5b41d548a1eeee5e7f037c4e8ef6b64535dfdc8fdfdc1804",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/SCENARIO-ORACLE-INVENTORY.json",
+      "bytes": 271479,
+      "sha256": "2b4932d826990dccef94e4b4d4491629097fd04a42476c8eec7c2d940f1db70d",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/RECOVERY-C2-RECEIPT.json",
+      "bytes": 6043,
+      "sha256": "ad424db6afa7f880b6bceda5ba42d9a245630f09055651257fae9f95fd40dd87",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/SCENARIO-CORRECTION-PLAN-C2-B.md",
+      "bytes": 3134,
+      "sha256": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/SCENARIO-ORACLE-INVENTORY-C2-FINAL.json",
+      "bytes": 285600,
+      "sha256": "d85d90bf16f9409fbc6b1f0be59d28514744c959f9c9ea4c4e82d2b23d334f1a",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c3-evidence-20261223/P0-SCENARIO-ASSERTION-PROJECTION.json",
+      "bytes": 17206,
+      "sha256": "9d3426a8d47c4fc0cee33228f860b6d34cad78de1d0a658c5810e8c25b3dadeb",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c3-evidence-20261223/RECOVERY-C3-RECEIPT.json",
+      "bytes": 8801,
+      "sha256": "c97b3dacbf66bb25ab5c58ffe6a52d06d10a7917e497cf5bcf7c3fc4e7ebee6e",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c3-evidence-20261223/STAGED-SCENARIO-READINESS.json",
+      "bytes": 623403,
+      "sha256": "080f7ed6033efd0916d545a9f97420dcbe3ada154f65b051b4b8bf53355b1514",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c3-evidence-20261223/UPDATED-PARTIAL-SUCCESSOR-INVENTORY-C3.json",
+      "bytes": 5756,
+      "sha256": "cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd",
+      "publication_rationale": "Recovery receipts and inventories establish the bounded V2.1 correction provenance."
+    }
+  ]
+}

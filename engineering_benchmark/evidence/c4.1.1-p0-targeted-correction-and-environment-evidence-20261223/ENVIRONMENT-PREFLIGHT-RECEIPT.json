@@ -1,0 +1,34 @@
+{
+  "account": "clamchop",
+  "existing_parent": {
+    "mode": "0o700",
+    "owner_uid": 501,
+    "path": "engineering_benchmark",
+    "symlink": false
+  },
+  "interpreter": {
+    "architecture": "arm64",
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "version": "CPython 3.13.18"
+  },
+  "pip_proxy_environment_variable_names_present": [],
+  "planned_invocation": "env -i PATH=/opt/homebrew/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 TMPDIR=/private/tmp <venv>/bin/python -m pip install --no-index --find-links <absolute-verified-wheelhouse> --only-binary=:all: --require-hashes --no-deps -r <absolute-lock>",
+  "shared_environment_protection": "Only the previously absent prototype root and its .venv-p0 are write targets; no existing AI/MLX/Ollama/Qwen or shared project environment is used or modified. No broad personal-directory search performed.",
+  "status": "PREFLIGHT PASSED BEFORE ENVIRONMENT WRITE",
+  "target_before_write": {
+    "all_resolved_under_workspace": true,
+    "prototype_root_exists": false,
+    "prototypes_parent_exists": false,
+    "venv_exists": false
+  },
+  "uid": 501,
+  "wheelhouse": {
+    "lock_sha256": "db49b9a5f8db0122ef4eaeec2b88e079192e74797135fc15e19c271a3a349237",
+    "manifest_entries": 20,
+    "manifest_sha256": "0de71d2e4348c727e102d456ef60f1be127fefd0991779d27defb0b7b4d4d5a1",
+    "offline_procedure_sha256": "a71ea6dcd6385315234109f723c0133f44a5d6e30dfe5d5833abcefa4f6d36fc",
+    "verified_archives": 5
+  },
+  "workspace_canonical_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial"
+}

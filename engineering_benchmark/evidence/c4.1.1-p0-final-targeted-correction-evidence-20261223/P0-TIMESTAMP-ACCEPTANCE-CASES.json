@@ -1,0 +1,125 @@
+{
+  "application": "Apply to string values with date-time format. Preserve null where the applicable schema explicitly permits null; the checker does not turn null into a timestamp.",
+  "cases": [
+    {
+      "expected_acceptance": true,
+      "id": "TS-01-valid-ordinary",
+      "input": "2030-01-15T12:34:56.789Z",
+      "reason": "ordinary valid UTC timestamp"
+    },
+    {
+      "expected_acceptance": true,
+      "id": "TS-02-valid-leap-year",
+      "input": "2028-02-29T23:59:59.000Z",
+      "reason": "valid Gregorian leap-day timestamp"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-03-invalid-leap-year",
+      "input": "2027-02-29T12:00:00.000Z",
+      "reason": "2027 is not a Gregorian leap year"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-04-invalid-calendar-date",
+      "input": "2028-04-31T12:00:00.000Z",
+      "reason": "April has no day 31"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-05-invalid-hour",
+      "input": "2030-01-15T24:00:00.000Z",
+      "reason": "hour exceeds 23"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-06-invalid-minute",
+      "input": "2030-01-15T12:60:00.000Z",
+      "reason": "minute exceeds 59"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-07-invalid-second-overflow",
+      "input": "2030-01-15T12:34:61.000Z",
+      "reason": "second exceeds 59"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-08-leap-second-unsupported",
+      "input": "2016-12-31T23:59:60.000Z",
+      "reason": "project-specific rejection of second 60 even when it denotes a real leap second"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-09-missing-fraction",
+      "input": "2030-01-15T12:34:56Z",
+      "reason": "fractional seconds are required"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-10-two-fraction-digits",
+      "input": "2030-01-15T12:34:56.78Z",
+      "reason": "fraction precision must be exactly three digits"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-11-four-fraction-digits",
+      "input": "2030-01-15T12:34:56.7890Z",
+      "reason": "fraction precision must be exactly three digits"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-12-missing-timezone",
+      "input": "2030-01-15T12:34:56.789",
+      "reason": "UTC Z suffix is required"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-13-alternate-zero-offset",
+      "input": "2030-01-15T12:34:56.789+00:00",
+      "reason": "offset form is not permitted; use uppercase Z"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-14-lowercase-t",
+      "input": "2030-01-15t12:34:56.789Z",
+      "reason": "separator must be uppercase T"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-15-lowercase-z",
+      "input": "2030-01-15T12:34:56.789z",
+      "reason": "suffix must be uppercase Z"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-16-leading-space",
+      "input": " 2030-01-15T12:34:56.789Z",
+      "reason": "leading characters are not trimmed"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-17-trailing-space",
+      "input": "2030-01-15T12:34:56.789Z ",
+      "reason": "trailing characters are not trimmed"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-18-year-zero",
+      "input": "0000-01-01T00:00:00.000Z",
+      "reason": "year 0000 is outside supported Gregorian years 0001\u20139999"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "TS-19-five-digit-year",
+      "input": "10000-01-01T00:00:00.000Z",
+      "reason": "year must be exactly four digits and within supported range"
+    }
+  ],
+  "fixture_layer": "project-profile date-time checker; separate from JCS vectors and request admission",
+  "non_timestamp_deadlines": "limits.wall_millis remains an integer elapsed duration enforced against a monotonic clock.",
+  "not_run": true,
+  "project_specific_restriction": "Seconds 00\u201359 only; leap seconds (60) intentionally unsupported. This narrows RFC 3339 and does not redefine it.",
+  "status": "DECLARATIVE ACCEPTANCE SPECIFICATION \u2014 NOT EXECUTED",
+  "timestamp_profile": "YYYY-MM-DDTHH:MM:SS.sssZ"
+}

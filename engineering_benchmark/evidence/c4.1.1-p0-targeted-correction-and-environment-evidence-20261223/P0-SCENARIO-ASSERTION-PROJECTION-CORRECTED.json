@@ -1,0 +1,461 @@
+{
+  "independent_vector_policy": "Use symbolic vector IDs only. Do not supply or compute expected digests here. P0 acceptance requires independently reviewed RFC/project-domain known-answer vectors; current vector set remains partial and not independently canonicalizer-verified.",
+  "known_answer_vectors_sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+  "p0_prerequisites": {
+    "canonical_vectors": "Applicable independently reviewed known-answer vectors are required before P0 acceptance; no computed digest values are asserted here.",
+    "fixture_data": "Deterministic synthetic request/grant/capability fixtures; no production repository.",
+    "scope_projection": "Use the 61 existing GRANT-SCOPE-FIELDS classifications unchanged.",
+    "status": "SPECIFICATION READY; implementation and tests not started."
+  },
+  "prohibited_effects": [
+    "no T01/T04 durable execution state",
+    "no project request/attempt persistence",
+    "no grant consumption",
+    "no reservation",
+    "no external operation record or backend call",
+    "no production authorization repository",
+    "no worker/process/VM/real inference"
+  ],
+  "projection": {
+    "future_scenario_ids_not_required": [
+      "SC-036"
+    ],
+    "known_answer_digest_values_added": false,
+    "known_answer_vectors_status": "DECLARATIVE_PARTIAL_MANUAL_RFC_DERIVATION_NOT_INDEPENDENT_CANONICALIZER_VERIFIED",
+    "scenario_ids": [
+      "SC-002",
+      "SC-005",
+      "SC-008",
+      "SC-009",
+      "SC-010",
+      "SC-029"
+    ],
+    "scope_fields": [
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/contract_version",
+        "why": "Contract semantics."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/digest_spec_version",
+        "why": "Digest rules."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/request_id",
+        "why": "Request substitution prevention."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/idempotency_key",
+        "why": "Tenant-scoped duplicate handling; same key with different scope is a conflict."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/attempt_id",
+        "why": "One named attempt; retry requires a new grant."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/project_id",
+        "why": "Tenant boundary."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/principal_id",
+        "why": "Requesting principal."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/agent/id",
+        "why": "Agent identity."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/agent/role",
+        "why": "Role policy."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/parent/task_id",
+        "why": "Task provenance."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/parent/session_id",
+        "why": "Session provenance."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/parent/sequence",
+        "why": "Parent event order."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/operation",
+        "why": "Exact authorized operation."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/backend/backend_id",
+        "why": "Backend substitution denied."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/backend/implementation_version",
+        "why": "Implementation semantics."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/backend/configuration_digest",
+        "why": "Backend configuration."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/required_capabilities/*",
+        "why": "Exact identifiers and array order; qualification identity dependency recorded below."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/source_revision",
+        "why": "Source revision."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/input_manifest_digest",
+        "why": "Manifest transitively binds input artifact identities and hashes."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/executable_digest",
+        "why": "Executable bytes."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/interpreter_identity/path",
+        "why": "Exact interpreter path text."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/interpreter_identity/digest",
+        "why": "Interpreter bytes."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/interpreter_identity/version",
+        "why": "Interpreter version claim."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/argv/*",
+        "why": "Order and values are significant."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/cwd",
+        "why": "Exact backend-native path; no cross-platform equivalence."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/environment_bindings/*",
+        "why": "Names and allowed values; secret values forbidden."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/writable_scopes/*",
+        "why": "Writable paths and array order."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/worker_image_digest",
+        "why": "Worker image identity."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/isolation_policy_digest",
+        "why": "Isolation policy identity."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/network_policy_id",
+        "why": "Network policy identity."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/credential_scope_id",
+        "why": "Credential reference/scope or explicit null, never secret material."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/approved_policy_versions/*",
+        "why": "Policy versions."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/approved_skill_versions/*",
+        "why": "Skill provenance, not authority."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/cpu_millis",
+        "why": "CPU ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/memory_bytes",
+        "why": "Memory ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/process_count",
+        "why": "Process ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/disk_bytes",
+        "why": "Disk ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/file_bytes",
+        "why": "File ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/output_bytes_per_stream",
+        "why": "Stream output ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/output_bytes_total",
+        "why": "Total output ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/wall_millis",
+        "why": "Wall deadline."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/project_concurrency",
+        "why": "Project concurrency ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/agent_concurrency",
+        "why": "Agent concurrency ceiling."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/execution_budget_id",
+        "why": "Execution budget, separate from inference."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/limits/inference_budget_id",
+        "why": "Inference budget reference or explicit null."
+      },
+      {
+        "class": "EXCLUDED WITH SECURITY RATIONALE",
+        "path": "/authorization/grant_id",
+        "why": "Authenticated envelope identifier excluded to avoid circular identity; envelope binds it to scope digest."
+      },
+      {
+        "class": "EXCLUDED WITH SECURITY RATIONALE",
+        "path": "/authorization/issuer_id",
+        "why": "Authenticated envelope principal checked against trusted issuer registry/policy."
+      },
+      {
+        "class": "EXCLUDED WITH SECURITY RATIONALE",
+        "path": "/authorization/scope_digest",
+        "why": "Digest output; inclusion would be circular."
+      },
+      {
+        "class": "TRANSITIVELY BOUND",
+        "path": "/authorization/expires_at",
+        "why": "Authenticated envelope binds expiry to scope digest; checked at consumption."
+      },
+      {
+        "class": "TRANSITIVELY BOUND",
+        "path": "/authorization/revocation_epoch",
+        "why": "Trusted grant repository and revocation record checked transactionally."
+      },
+      {
+        "class": "TRANSITIVELY BOUND",
+        "path": "/authorization/single_use",
+        "why": "Authenticated envelope plus durable consumption ledger."
+      },
+      {
+        "class": "TRANSITIVELY BOUND",
+        "path": "grant issuer authentication/integrity",
+        "why": "Trusted authorization repository verifies issuer, envelope integrity and applicability; digest alone grants no authority."
+      },
+      {
+        "class": "CONSTRAINED LATE ASSIGNMENT",
+        "path": "backend-selected worker_id",
+        "why": "Pinned backend assigns after consumption; image, policy, capabilities and resources must match; assignment event precedes prepare."
+      },
+      {
+        "class": "CONSTRAINED LATE ASSIGNMENT",
+        "path": "external operation_id",
+        "why": "Unique per attempt/operation; identity alone adds no authority."
+      },
+      {
+        "class": "TRANSITIVELY BOUND",
+        "path": "output destination",
+        "why": "Must remain within writable_scopes; explicit output constraint schema field remains a dependency."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/capability_qualification_bindings/*/capability_id",
+        "why": "Required capability qualification key."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/capability_qualification_bindings/*/qualification_digest",
+        "why": "Exact qualification evidence identity."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+        "why": "Exact scope of qualified capability."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/output_constraints/*/destination_id",
+        "why": "Approved output destination identifier."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/output_constraints/*/writable_scope_ref",
+        "why": "Must reference a bound writable scope."
+      },
+      {
+        "class": "DIRECTLY BOUND",
+        "path": "/bindings/output_constraints/*/max_bytes",
+        "why": "Output size ceiling."
+      }
+    ],
+    "side_effect_boundary": "Pure parse/schema/semantic/projection/encoding/digest fixture checks only; no request/attempt persistence, T01/T04, grant consumption, reservation, operation intent, backend call, production store, or audit-state write.",
+    "vector_ids": [
+      "scope-order-equivalence",
+      "utf16-property-order",
+      "unicode-normalization-preserved",
+      "escaped-control",
+      "duplicate-properties",
+      "lone-surrogate",
+      "invalid-utf8",
+      "integer-boundary",
+      "unsupported-numbers",
+      "ordered-array-mutation",
+      "missing-versus-null",
+      "unknown-field",
+      "scope-mutation"
+    ]
+  },
+  "scenario_assertions": [
+    {
+      "assertions": [
+        "strict parse and closed Draft 2020-12 schema acceptance for valid fixture",
+        "semantic issuer integrity, scope binding and expiry checks",
+        "canonical projection exact path/value membership and array-order preservation",
+        "canonical UTF-8 encoding and domain-separated digest only against independently reviewed vectors when available"
+      ],
+      "cases": [
+        "SC-002-A invalid issuer with matching digest",
+        "SC-002-B missing authorization",
+        "SC-002-C valid digest, issuer not trusted"
+      ],
+      "later_stage": "No transactional consumption or admission; P1 handles persistence and authorization races.",
+      "p0_inputs": "Typed request fixture, signed/authenticated synthetic grant envelope, tenant/project and all required bound fields.",
+      "scenario_id": "SC-002"
+    },
+    {
+      "assertions": [
+        "A: scope mutation fails synthetic grant-scope semantic comparison; no consumption",
+        "B: invalid/untrusted issuer fails semantic validation; no consumption",
+        "C1/C2: parse project_id only; do not access project membership, protected request/idempotency state or persistence during P0",
+        "for every P0 case, no T01/T04, grant consumption, reservation, operation record, backend call, production store, or audit-state write"
+      ],
+      "cases": [
+        "SC-005-A",
+        "SC-005-B",
+        "SC-005-C1",
+        "SC-005-C2"
+      ],
+      "later_stage": "P1 implements project authorization before T01/protected lookup; no P0 admission.",
+      "p0_inputs": "Bounded request parse identifying project_id and scope fields; synthetic grant fixtures for A/B; C1/C2 project labels are parse-only and not looked up.",
+      "scenario_id": "SC-005"
+    },
+    {
+      "assertions": [
+        "Both inputs parse and pass the applicable closed Draft 2020-12 request schema; no qualification or authorization is implied.",
+        "The parsed request values are structurally equal and produce the same execution_scope_v2 projection under the unchanged 61-path inventory.",
+        "The projections produce identical canonical UTF-8 bytes.",
+        "Production domain-separated digest preimages are byte-identical and resulting scope digests are equal; use equality as the oracle, with no invented expected digest.",
+        "No persistence, events, grant consumption, reservations, operation records, backend calls, or external side effects occur."
+      ],
+      "cases": [
+        "two object-order inputs; same 61-path scope projection and canonical representation relation"
+      ],
+      "fixture_identity": {
+        "base_vector_id": "REQ-NULL-01",
+        "construction": "exact base bytes plus top-level token-pair reversal only",
+        "fixture_input_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232"
+      },
+      "later_stage": "P1 admission denial and audit behavior only if specified by contract.",
+      "p0_inputs": "Two complete schema-valid synthetic requests derived exactly from REQ-NULL-01 in CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json (fixture input bytes are pinned there by SHA-256). Representation A is the exact base input. Representation B reorders only top-level member/value token pairs into reverse order; each property/value token is copied byte-for-byte from A, nested object/array bytes remain unchanged, separators remain compact, and output is UTF-8. Parsed objects and every semantic field/value are identical; no invalid field is introduced.",
+      "scenario_id": "SC-008"
+    },
+    {
+      "assertions": [
+        "missing required nullable fields reject; explicit null is accepted where schema permits",
+        "argv array order is preserved and changes the scope projection",
+        "schema/semantic result and projection are exact; digest expectations only from independent vectors",
+        "zero persistence, events, operation records or backend calls"
+      ],
+      "cases": [
+        "equivalent object key ordering",
+        "different ordered arguments",
+        "missing required versus explicit permitted null",
+        "duplicate keys or unknown property",
+        "float, negative zero, nonfinite or out-of-range integer",
+        "Unicode composed versus decomposed scalar sequence"
+      ],
+      "later_stage": "No admission or operation behavior in P0.",
+      "p0_inputs": "Request fixtures varying required nullable /bindings/credential_scope_id and /limits/inference_budget_id; argv arrays with order-preserving mutations.",
+      "scenario_id": "SC-009"
+    },
+    {
+      "assertions": [
+        "unknown fields reject at applicable closed schema objects",
+        "each direct-bound mutation changes canonical projection; digest comparison only where independently established",
+        "excluded/transitive/late-assignment paths follow existing classes; no altered grant semantics",
+        "zero persistence, events, operation records or backend calls"
+      ],
+      "cases": [
+        "one-field mutation sweep over each of 61 scope paths; interpret direct/transitive/excluded/late-assignment classes according to existing manifest"
+      ],
+      "later_stage": "No grant consumption or admission in P0.",
+      "p0_inputs": "Closed-object request fixtures with unknown properties and mutations to directly bound scope fields.",
+      "scenario_id": "SC-010"
+    },
+    {
+      "assertions": [
+        "schema and independent semantic classification checks match each case",
+        "simulated qualifications never satisfy real execution; synthetic prototype grants no real execution authority",
+        "valid real classification is data-valid only; untrusted/expired/mismatched qualification is admission-invalid",
+        "classification-only cases create no operation/backend activity; denial cases create no workload intent or grant consumption"
+      ],
+      "cases": "23 CAP variants",
+      "later_stage": "P1 qualification/admission logic; P0 validates data and synthetic semantic rules only.",
+      "p0_inputs": "Capability data fixtures and execution-class selector, with no backend access.",
+      "scenario_id": "SC-029"
+    }
+  ],
+  "source_scenario_sha256": "ab14eb59653e6515db988eb5d10e3486a07b96fd3cba1e424ce828f6ccef06d9",
+  "status": "P0 ASSERTION PROJECTION SUCCESSOR — SC-008 CORRECTION PROPOSED; DESIGN ONLY",
+  "supersedes_sha256": "9d3426a8d47c4fc0cee33228f860b6d34cad78de1d0a658c5810e8c25b3dadeb",
+  "vector_independence_status": "DECLARATIVE_PARTIAL_MANUAL_RFC_DERIVATION_NOT_INDEPENDENT_CANONICALIZER_VERIFIED"
+}

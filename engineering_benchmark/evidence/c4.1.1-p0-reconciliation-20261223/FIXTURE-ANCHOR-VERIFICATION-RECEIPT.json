@@ -1,0 +1,58 @@
+{
+  "anchor_identity": {
+    "vector_id": "REQ-NULL-01",
+    "recorded_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+    "source_artifact": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+    "source_artifact_sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51"
+  },
+  "byte_representation_bound": {
+    "definition": "The exact UTF-8 bytes of the REQ-NULL-01 vector's own input_representation string value, taken as stored.",
+    "not_canonicalized_bytes": true,
+    "clarification": "This is raw stored fixture bytes, not a JCS-canonicalized projection. No canonicalization was performed, required, or implied. The identity binds the fixture as written in the evidence file.",
+    "extraction_procedure": [
+      "1. Read CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json as UTF-8 and parse it as JSON.",
+      "2. Select the element of the top-level 'vectors' array whose 'id' equals 'REQ-NULL-01'. Exactly one element matches.",
+      "3. Take that element's 'input_representation' value as a JSON string.",
+      "4. Decode it to JSON-decoded Python string value, which is the stored fixture text.",
+      "5. Encode that string to bytes with strict UTF-8, with no normalization, no key sorting, and no separator changes.",
+      "6. Compute SHA-256 over exactly those bytes."
+    ],
+    "byte_length": 2512,
+    "reparse_stability": "Confirmed. Re-serializing the parsed fixture with compact separators and ensure_ascii=False reproduces byte-identical output, so the stored text is already in stable compact form and the identity does not depend on incidental whitespace choices.",
+    "ambiguity": "None material. The extraction is reproducible from stored bytes alone and does not depend on any canonicalizer, validator, or external tool."
+  },
+  "verification_result": {
+    "expected_complete_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+    "actual_complete_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+    "match": true,
+    "verification_method": "Mechanically computed during this reconciliation using the Python standard-library hashlib over the exact extracted bytes.",
+    "specification_gap": "None. The identity reproduces unambiguously."
+  },
+  "dependent_fixture_references": [
+    {"vector_id": "REQ-NULL-01", "field": "base_fixture_identity.input_utf8_sha256", "role": "primary anchor definition"},
+    {"scenario_id": "SC-008", "reference": "fixture_identity.base_vector_id and fixture_input_sha256", "role": "token-order reversal construction"},
+    {"vector_id": "UNKNOWN-01", "reference": "input_representation.base_fixture_input_sha256", "role": "unknown-member mutation"},
+    {"vector_id": "ARRAY-ORDER-01", "reference": "input_representation.base_fixture_input_sha256", "role": "argv array-order mutation"},
+    {"vector_id": "SCOPE-MUT-01", "reference": "input_representation.base_fixture_input_sha256", "role": "configuration-digest mutation"}
+  ],
+  "dependent_reference_count": 5,
+  "correction_of_prior_review_claim": {
+    "prior_claim": "The Qwen4 review reported that the anchor digest for these vectors was 'asserted, not computed' and recommended computing it before acceptance.",
+    "reassessment": "PARTIALLY REJECTED. The anchor digest was never mechanically computed in the prior evidence round, and the source file's limitations section does say only DOMAIN-SEP-01 hashes are mechanically computed. That part of the observation was accurate. However, the review's implication that the anchor was therefore unreliable or unverifiable was wrong: the digest is fully reproducible from stored bytes and verifies exactly.",
+    "net_disposition": "The anchor is VERIFIED. The residual issue is narrower than originally reported: the anchor had not been exercised by a computed check, not that it was in doubt. It is now exercised.",
+    "reviewer_correction_recorded": true
+  },
+  "prohibited_actions_honored": {
+    "canonicalizer_created_or_executed": false,
+    "vector_suite_executed": false,
+    "canonicalized_bytes_substituted_for_raw_bytes": false
+  },
+  "limits": [
+    "Fixture identity verification is not proof of canonicalization correctness.",
+    "No claim is made that the fixture's projected scope digest or any canonical byte output is correct.",
+    "The fixture was not validated against the execution contract schema; no validator was executed.",
+    "Cross-implementation canonicalization comparison remains a separate, still-open acceptance prerequisite."
+  ],
+  "recorded_date": "2026-12-23",
+  "status": "FIXTURE ANCHOR VERIFIED — EXACT MATCH AT 2512 BYTES — PRIOR REVIEW OVERSTATEMENT CORRECTED"
+}

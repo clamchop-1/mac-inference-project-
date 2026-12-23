@@ -1,0 +1,1737 @@
+{
+  "schema_version": 1,
+  "status": "TRACEABILITY_DECLARATIVE_ONLY",
+  "scenario_inventory": "DESIGN-CONFORMANCE-SCENARIOS.json",
+  "coverage_counts": {
+    "scenarios": 38,
+    "findings": 7,
+    "invariants": 27,
+    "transitions": 35,
+    "failure_matrix_claimed": 27,
+    "failure_matrix_observed": 27,
+    "grant_scope_paths": 61
+  },
+  "status_vocabulary": {
+    "requirements": "DOCUMENTED",
+    "scenario": "SPECIFIED",
+    "implementation": "NOT IMPLEMENTED",
+    "execution": "NOT EXECUTED",
+    "pass": "NOT PASSED",
+    "independent_acceptance": "NOT ACCEPTED"
+  },
+  "findings": {
+    "UEC-HIGH-01": {
+      "scenario_ids": [
+        "SC-003",
+        "SC-004",
+        "SC-006",
+        "SC-017",
+        "SC-018",
+        "SC-019",
+        "SC-020",
+        "SC-021",
+        "SC-022",
+        "SC-023"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "UEC-HIGH-02": {
+      "scenario_ids": [
+        "SC-002",
+        "SC-003",
+        "SC-005",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-036"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "UEC-HIGH-03": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-013",
+        "SC-014",
+        "SC-019",
+        "SC-023",
+        "SC-024",
+        "SC-028",
+        "SC-030",
+        "SC-032"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "UEC-MED-01": {
+      "scenario_ids": [
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-011",
+        "SC-012",
+        "SC-013",
+        "SC-014",
+        "SC-015",
+        "SC-016"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "UEC-MED-02": {
+      "scenario_ids": [
+        "SC-022",
+        "SC-024",
+        "SC-025",
+        "SC-026",
+        "SC-027",
+        "SC-028",
+        "SC-037",
+        "SC-038"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "UEC-MED-03": {
+      "scenario_ids": [
+        "SC-010",
+        "SC-029",
+        "SC-030",
+        "SC-035"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false,
+      "recovery_b_case_ids": [
+        "CAP-A-valid-simulated",
+        "CAP-B-simulated-flag-macos",
+        "CAP-B-simulated-flag-linux",
+        "CAP-B-simulated-flag-windows",
+        "CAP-C-real-flag-simulated-platform",
+        "CAP-D-consistent-real-macos",
+        "CAP-D-consistent-real-linux",
+        "CAP-D-consistent-real-windows",
+        "CAP-E-missing-platform-family",
+        "CAP-E-unknown-platform-family",
+        "CAP-E-unsupported-platform-family",
+        "CAP-F-simulated-qualification-for-real-request",
+        "CAP-G-expired",
+        "CAP-G-invalidated",
+        "CAP-G-untrusted",
+        "CAP-G-backend-mismatch",
+        "CAP-G-configuration-mismatch",
+        "CAP-G-qualification-digest-mismatch",
+        "CAP-D-real-record-blocked-by-synthetic-prototype",
+        "CAP-G-required-capability-scope-mismatch",
+        "CAP-G-platform-identity-mismatch",
+        "CAP-G-isolation-policy-mismatch",
+        "CAP-G-qualification-id-mismatch"
+      ],
+      "recovery_b_status": "CORRECTION PROPOSED — STATIC RECONCILIATION; not independently accepted",
+      "recovery_b_case_count": 23
+    },
+    "UEC-MED-04": {
+      "scenario_ids": [
+        "SC-016",
+        "SC-030",
+        "SC-031",
+        "SC-032",
+        "SC-033",
+        "SC-034"
+      ],
+      "requirements_documented": true,
+      "scenario_specified": true,
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    }
+  },
+  "invariants": {
+    "INV-01": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-004",
+        "SC-017",
+        "SC-018",
+        "SC-019"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-02": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-03": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-003",
+        "SC-004",
+        "SC-006",
+        "SC-015"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-04": {
+      "scenario_ids": [
+        "SC-004",
+        "SC-018",
+        "SC-020",
+        "SC-021",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-05": {
+      "scenario_ids": [
+        "SC-018",
+        "SC-020",
+        "SC-021"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-06": {
+      "scenario_ids": [
+        "SC-004",
+        "SC-014",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-07": {
+      "scenario_ids": [
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-08": {
+      "scenario_ids": [
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-09": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024",
+        "SC-025",
+        "SC-026",
+        "SC-027"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-10": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-11": {
+      "scenario_ids": [
+        "SC-031"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-12": {
+      "scenario_ids": [
+        "SC-016",
+        "SC-031",
+        "SC-034"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-13": {
+      "scenario_ids": [
+        "SC-031"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-14": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-010",
+        "SC-029",
+        "SC-030",
+        "SC-035"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-15": {
+      "scenario_ids": [
+        "SC-002",
+        "SC-005",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-036"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-16": {
+      "scenario_ids": [
+        "SC-003",
+        "SC-015",
+        "SC-028",
+        "SC-037",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-17": {
+      "scenario_ids": [
+        "SC-012",
+        "SC-014",
+        "SC-022",
+        "SC-028",
+        "SC-037",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-18": {
+      "scenario_ids": [
+        "SC-032"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-19": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024",
+        "SC-025",
+        "SC-026"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-20": {
+      "scenario_ids": [
+        "SC-035"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-21": {
+      "scenario_ids": [
+        "SC-013",
+        "SC-019",
+        "SC-020",
+        "SC-022",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-22": {
+      "scenario_ids": [
+        "SC-004",
+        "SC-022",
+        "SC-023",
+        "SC-028"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-23": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-019",
+        "SC-027",
+        "SC-031",
+        "SC-032",
+        "SC-033",
+        "SC-034",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-24": {
+      "scenario_ids": [
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-011",
+        "SC-012",
+        "SC-013",
+        "SC-015",
+        "SC-016",
+        "SC-034"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-25": {
+      "scenario_ids": [
+        "SC-024",
+        "SC-025",
+        "SC-026"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-26": {
+      "scenario_ids": [
+        "SC-030",
+        "SC-035"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "INV-27": {
+      "scenario_ids": [
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    }
+  },
+  "transitions": {
+    "T01": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-002",
+        "SC-007",
+        "SC-011",
+        "SC-012",
+        "SC-015",
+        "SC-016",
+        "SC-034"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T02": {
+      "scenario_ids": [
+        "SC-002",
+        "SC-005",
+        "SC-009",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T03": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-029",
+        "SC-035",
+        "SC-036"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T04": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-010",
+        "SC-011",
+        "SC-015",
+        "SC-029",
+        "SC-035",
+        "SC-036"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T05": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-004",
+        "SC-013",
+        "SC-017",
+        "SC-018",
+        "SC-019"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T06": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-018",
+        "SC-019",
+        "SC-020",
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T07": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-004",
+        "SC-019"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T08": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-018",
+        "SC-019",
+        "SC-020",
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T09": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-004",
+        "SC-019",
+        "SC-021",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T10": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-019",
+        "SC-020",
+        "SC-021",
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T11": {
+      "scenario_ids": [
+        "SC-004",
+        "SC-014",
+        "SC-016",
+        "SC-023",
+        "SC-030"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T12": {
+      "scenario_ids": [
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T13": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-014",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T14": {
+      "scenario_ids": [
+        "SC-019",
+        "SC-030",
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T15": {
+      "scenario_ids": [
+        "SC-019",
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T16": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024",
+        "SC-025",
+        "SC-026",
+        "SC-027"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T17": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024",
+        "SC-025",
+        "SC-026"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T18": {
+      "scenario_ids": [
+        "SC-025",
+        "SC-027"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T19": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-015",
+        "SC-018",
+        "SC-021",
+        "SC-024",
+        "SC-026",
+        "SC-028",
+        "SC-037",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T20": {
+      "scenario_ids": [
+        "SC-016",
+        "SC-025",
+        "SC-027",
+        "SC-028",
+        "SC-030",
+        "SC-031",
+        "SC-032",
+        "SC-033",
+        "SC-034",
+        "SC-037"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T21": {
+      "scenario_ids": [
+        "SC-031",
+        "SC-032"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T22": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-019",
+        "SC-031",
+        "SC-032",
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T23": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-019",
+        "SC-022",
+        "SC-031",
+        "SC-032",
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T24": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-031"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T25": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-024"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T26": {
+      "scenario_ids": [
+        "SC-022",
+        "SC-028",
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T27": {
+      "scenario_ids": [
+        "SC-007",
+        "SC-012",
+        "SC-013",
+        "SC-014",
+        "SC-022",
+        "SC-028"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T28": {
+      "scenario_ids": [
+        "SC-001",
+        "SC-031",
+        "SC-034"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T29": {
+      "scenario_ids": [
+        "SC-001"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T30": {
+      "scenario_ids": [
+        "SC-003",
+        "SC-004",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T31": {
+      "scenario_ids": [
+        "SC-003",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T32": {
+      "scenario_ids": [
+        "SC-030",
+        "SC-035"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T33": {
+      "scenario_ids": [
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T34": {
+      "scenario_ids": [
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    "T35": {
+      "scenario_ids": [
+        "SC-004"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    }
+  },
+  "failure_matrix": [
+    {
+      "matrix_id": "FM01",
+      "failure": "Duplicate request, same identity/content",
+      "scenario_ids": [
+        "SC-011"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM02",
+      "failure": "Duplicate request, conflicting content",
+      "scenario_ids": [
+        "SC-012"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM03",
+      "failure": "Cross-project lookup/collision",
+      "scenario_ids": [
+        "SC-005",
+        "SC-007"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM04",
+      "failure": "Concurrent authorization consumption",
+      "scenario_ids": [
+        "SC-004",
+        "SC-006"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM05",
+      "failure": "Crash after authorization consumption",
+      "scenario_ids": [
+        "SC-018"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM06",
+      "failure": "Allocation acknowledgement loss",
+      "scenario_ids": [
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM07",
+      "failure": "Preparation acknowledgement loss",
+      "scenario_ids": [
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM08",
+      "failure": "Dispatch acknowledgement loss",
+      "scenario_ids": [
+        "SC-021",
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM09",
+      "failure": "Termination acknowledgement loss",
+      "scenario_ids": [
+        "SC-022"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM10",
+      "failure": "Broker restart with active worker",
+      "scenario_ids": [
+        "SC-038"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM11",
+      "failure": "Broker restart with unknown worker",
+      "scenario_ids": [
+        "SC-031"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM12",
+      "failure": "Capability invalid before admission",
+      "scenario_ids": [
+        "SC-029"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM13",
+      "failure": "Capability invalid after admission, before allocation/dispatch",
+      "scenario_ids": [
+        "SC-030"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM14",
+      "failure": "Capability invalid during execution",
+      "scenario_ids": [
+        "SC-023",
+        "SC-030"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM15",
+      "failure": "Duplicate completion",
+      "scenario_ids": [
+        "SC-014"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM16",
+      "failure": "Late completion after cancel/timeout",
+      "scenario_ids": [
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM17",
+      "failure": "Event sequence conflict/fork",
+      "scenario_ids": [
+        "SC-028"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM18",
+      "failure": "Missing event",
+      "scenario_ids": [
+        "SC-028"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM19",
+      "failure": "Evidence publication interruption",
+      "scenario_ids": [
+        "SC-025",
+        "SC-026"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM20",
+      "failure": "Evidence hash mismatch",
+      "scenario_ids": [
+        "SC-025"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM21",
+      "failure": "Disk exhaustion",
+      "scenario_ids": [
+        "SC-027"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM22",
+      "failure": "Credential exposure",
+      "scenario_ids": [
+        "SC-033"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM23",
+      "failure": "Unauthorized quarantine release",
+      "scenario_ids": [
+        "SC-032"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM24",
+      "failure": "Irreconcilable worker identity/lost handle",
+      "scenario_ids": [
+        "SC-031"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM25",
+      "failure": "Host restart or power loss",
+      "scenario_ids": [
+        "SC-028",
+        "SC-037"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM26",
+      "failure": "Post-consumption grant revocation / operation-boundary race",
+      "scenario_ids": [
+        "SC-004",
+        "SC-023"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    },
+    {
+      "matrix_id": "FM27",
+      "failure": "Same-attempt workload-producing retry after definite nonperformance or ambiguous result",
+      "scenario_ids": [
+        "SC-018",
+        "SC-020",
+        "SC-021"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED",
+      "implemented": false,
+      "executed": false,
+      "passed": false
+    }
+  ],
+  "grant_scope_fields": [
+    {
+      "path": "/contract_version",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Contract semantics.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/digest_spec_version",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Digest rules.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/request_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Request substitution prevention.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/idempotency_key",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Tenant-scoped duplicate handling; same key with different scope is a conflict.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/attempt_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "One named attempt; retry requires a new grant.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/project_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Tenant boundary.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/principal_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Requesting principal.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/agent/id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Agent identity.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/agent/role",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Role policy.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/parent/task_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Task provenance.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/parent/session_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Session provenance.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/parent/sequence",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Parent event order.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/operation",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact authorized operation.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/backend/backend_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Backend substitution denied.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/backend/implementation_version",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Implementation semantics.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/backend/configuration_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Backend configuration.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/required_capabilities/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact identifiers and array order; qualification identity dependency recorded below.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/source_revision",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Source revision.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/input_manifest_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Manifest transitively binds input artifact identities and hashes.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/executable_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Executable bytes.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/interpreter_identity/path",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact interpreter path text.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/interpreter_identity/digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Interpreter bytes.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/interpreter_identity/version",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Interpreter version claim.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/argv/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Order and values are significant.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/cwd",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact backend-native path; no cross-platform equivalence.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/environment_bindings/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Names and allowed values; secret values forbidden.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/writable_scopes/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Writable paths and array order.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/worker_image_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Worker image identity.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/isolation_policy_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Isolation policy identity.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/network_policy_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Network policy identity.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/credential_scope_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Credential reference/scope or explicit null, never secret material.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/approved_policy_versions/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Policy versions.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/approved_skill_versions/*",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Skill provenance, not authority.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/cpu_millis",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "CPU ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/memory_bytes",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Memory ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/process_count",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Process ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/disk_bytes",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Disk ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/file_bytes",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "File ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/output_bytes_per_stream",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Stream output ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/output_bytes_total",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Total output ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/wall_millis",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Wall deadline.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/project_concurrency",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Project concurrency ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/agent_concurrency",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Agent concurrency ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/execution_budget_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Execution budget, separate from inference.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/limits/inference_budget_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Inference budget reference or explicit null.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/grant_id",
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "verification_strategy": "Authenticated envelope identifier excluded to avoid circular identity; envelope binds it to scope digest.",
+      "scenario_ids": [
+        "SC-002",
+        "SC-005"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/issuer_id",
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "verification_strategy": "Authenticated envelope principal checked against trusted issuer registry/policy.",
+      "scenario_ids": [
+        "SC-002",
+        "SC-005"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/scope_digest",
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "verification_strategy": "Digest output; inclusion would be circular.",
+      "scenario_ids": [
+        "SC-002",
+        "SC-005"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/expires_at",
+      "classification": "TRANSITIVELY BOUND",
+      "verification_strategy": "Authenticated envelope binds expiry to scope digest; checked at consumption.",
+      "scenario_ids": [
+        "SC-005",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/revocation_epoch",
+      "classification": "TRANSITIVELY BOUND",
+      "verification_strategy": "Trusted grant repository and revocation record checked transactionally.",
+      "scenario_ids": [
+        "SC-005",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/authorization/single_use",
+      "classification": "TRANSITIVELY BOUND",
+      "verification_strategy": "Authenticated envelope plus durable consumption ledger.",
+      "scenario_ids": [
+        "SC-005",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "grant issuer authentication/integrity",
+      "classification": "TRANSITIVELY BOUND",
+      "verification_strategy": "Trusted authorization repository verifies issuer, envelope integrity and applicability; digest alone grants no authority.",
+      "scenario_ids": [
+        "SC-005",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "backend-selected worker_id",
+      "classification": "CONSTRAINED LATE ASSIGNMENT",
+      "verification_strategy": "Pinned backend assigns after consumption; image, policy, capabilities and resources must match; assignment event precedes prepare.",
+      "scenario_ids": [
+        "SC-013",
+        "SC-019"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "external operation_id",
+      "classification": "CONSTRAINED LATE ASSIGNMENT",
+      "verification_strategy": "Unique per attempt/operation; identity alone adds no authority.",
+      "scenario_ids": [
+        "SC-013",
+        "SC-019"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "output destination",
+      "classification": "TRANSITIVELY BOUND",
+      "verification_strategy": "Must remain within writable_scopes; explicit output constraint schema field remains a dependency.",
+      "scenario_ids": [
+        "SC-005",
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/capability_qualification_bindings/*/capability_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Required capability qualification key.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/capability_qualification_bindings/*/qualification_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact qualification evidence identity.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Exact scope of qualified capability.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/output_constraints/*/destination_id",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Approved output destination identifier.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/output_constraints/*/writable_scope_ref",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Must reference a bound writable scope.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    },
+    {
+      "path": "/bindings/output_constraints/*/max_bytes",
+      "classification": "DIRECTLY BOUND",
+      "verification_strategy": "Output size ceiling.",
+      "scenario_ids": [
+        "SC-010"
+      ],
+      "status": "DOCUMENTED_AND_SCENARIO_SPECIFIED"
+    }
+  ],
+  "uncovered_requirements": [
+    "RFC 8785 digest known-answer vectors remain pending authoritative normative verification and implementation stage."
+  ],
+  "scenario_status": {
+    "implemented": false,
+    "executed": false,
+    "passed": false,
+    "independently_accepted": false
+  },
+  "recovery_b_capability_cases": {
+    "scenario_id": "SC-029",
+    "case_ids": [
+      "CAP-A-valid-simulated",
+      "CAP-B-simulated-flag-macos",
+      "CAP-B-simulated-flag-linux",
+      "CAP-B-simulated-flag-windows",
+      "CAP-C-real-flag-simulated-platform",
+      "CAP-D-consistent-real-macos",
+      "CAP-D-consistent-real-linux",
+      "CAP-D-consistent-real-windows",
+      "CAP-E-missing-platform-family",
+      "CAP-E-unknown-platform-family",
+      "CAP-E-unsupported-platform-family",
+      "CAP-F-simulated-qualification-for-real-request",
+      "CAP-G-expired",
+      "CAP-G-invalidated",
+      "CAP-G-untrusted",
+      "CAP-G-backend-mismatch",
+      "CAP-G-configuration-mismatch",
+      "CAP-G-qualification-digest-mismatch",
+      "CAP-D-real-record-blocked-by-synthetic-prototype",
+      "CAP-G-required-capability-scope-mismatch",
+      "CAP-G-platform-identity-mismatch",
+      "CAP-G-isolation-policy-mismatch",
+      "CAP-G-qualification-id-mismatch"
+    ],
+    "classification_directions": [
+      "simulated=true with SIMULATED succeeds",
+      "simulated=true with each supported real family rejects",
+      "simulated=false with SIMULATED rejects",
+      "simulated=false with each supported real family classification succeeds"
+    ],
+    "additional_cases": [
+      "missing/unknown/unsupported platform",
+      "simulated qualification for real request",
+      "real record blocked in synthetic-only prototype",
+      "expired/invalidated/untrusted/mismatched qualification and inadequate scope"
+    ],
+    "operation_records": "empty in every case",
+    "grant_consumption": "none in classification and all denial cases",
+    "implementation_execution_pass_independent_acceptance": false,
+    "case_count": 23
+  },
+  "recovery_c1_checkpoint": {
+    "status": "PARTIAL STATIC ORACLE CORRECTION; not independently accepted",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "inventory": "SCENARIO-ORACLE-INVENTORY.json",
+    "inventory_location": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/",
+    "scenario_ids_corrected": [
+      "SC-001"
+    ],
+    "case_variant_count": 0,
+    "oracle_requirements": "SC-001 exact pre-existing/new/final operation-record sets, four per-operation projections, ordered operation-local events, exact transition-event delta, and private-simulator/broker-visible fact separation",
+    "implemented": false,
+    "executed": false,
+    "passed": false,
+    "independently_accepted": false,
+    "remaining": "37 scenario IDs require review/correction or explicit no-change disposition; SC-029 operation oracle complete from Recovery B; ORACLE-01 remains open"
+  },
+  "recovery_c2_checkpoint": {
+    "status": "PARTIAL STATIC ORACLE CORRECTIONS; not independently accepted",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "scenario_ids_touched": [
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017"
+    ],
+    "complete_scenario_ids": [
+      "SC-001",
+      "SC-002",
+      "SC-011",
+      "SC-017",
+      "SC-029"
+    ],
+    "partial_scenario_ids": [
+      "SC-005"
+    ],
+    "complete_case_variant_ids": [
+      "SC-002-A",
+      "SC-002-B",
+      "SC-002-C",
+      "SC-005-A",
+      "SC-005-B"
+    ],
+    "deferred_case_variant_ids": [
+      "SC-005-C"
+    ],
+    "complete_case_variant_count": 5,
+    "total_scenario_count": 38,
+    "total_case_variant_count": 68,
+    "remaining_incomplete_or_deferred_scenario_count": 33,
+    "implemented": false,
+    "executed": false,
+    "passed": false,
+    "independently_accepted": false,
+    "finding_closed": false,
+    "grant_scope_paths_preserved": 61
+  },
+  "recovery_c3_checkpoint": {
+    "status": "SC-005-C BOUNDARY CORRECTION PROPOSED; P0 STAGE READINESS SPECIFIED; NOT INDEPENDENTLY ACCEPTED",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "scenario_ids_modified": [
+      "SC-005"
+    ],
+    "new_case_variants": [
+      "SC-005-C1",
+      "SC-005-C2"
+    ],
+    "scenario_oracle_complete_ids": [
+      "SC-001",
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017",
+      "SC-029"
+    ],
+    "case_variant_count": 69,
+    "grant_scope_paths_preserved": 61,
+    "implemented": false,
+    "executed": false,
+    "passed": false,
+    "independently_accepted": false,
+    "finding_closed": false,
+    "p0_scope": "P0-specific assertions separately projected; SC-036 is future distributed qualification and is not a P0 blocker"
+  }
+}

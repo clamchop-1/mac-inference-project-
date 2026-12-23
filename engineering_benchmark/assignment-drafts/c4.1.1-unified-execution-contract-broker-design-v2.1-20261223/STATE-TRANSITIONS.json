@@ -1,0 +1,752 @@
+{
+  "version": 3,
+  "authority": "Sole authoritative transition oracle. State names are from STATE-DIMENSIONS.json version 3. Record structures are from EXECUTION-CONTRACT-V2.schema.json version 2 plus its $defs runtime records. Transitions append durable events; prose cannot add transitions.",
+  "ordering": {
+    "linearization": "Broker durable_sequence assigned in a serializable transaction is authoritative for broker decisions. External occurrence timestamps are untrusted observations and do not establish order.",
+    "grant": "Revocation and consumption serialize on the grant record; revocation also serializes against T05/T07/T09 workload-producing intent commits and CALL_ATTEMPT_RECORDED. If revocation commits first, admission and later workload-producing intents reject. If consumption commits first, later revocation preserves irreversible consumption and operation history, atomically sets stop disposition for each nonterminal attempt, and blocks new workload-producing intents. A committed intent without a prior call-attempt marker may be recorded NOT_ATTEMPTED only with durable operation-bound proof that invocation never entered; absence of a marker or acknowledgement is insufficient. After the call marker, an effect is possible and the result remains UNKNOWN until reconciled. No database transaction atomically controls a backend call. Safety query, reconciliation, cancellation, termination, and disposal remain separately authorized.",
+    "cancel_dispatch": "T09 dispatch intent and T11 cancellation request serialize on attempt. If cancellation commits first, T09 is forbidden. If intent commits first, external dispatch may still occur; cancellation remains requested and termination requires its own intent. No local transaction atomically controls the backend call.",
+    "completion_timeout": "T12 timeout and T13 workload terminal observation append in broker order. Neither deletes the other; timeout is broker disposition, completion is an observation. If external order is uncertain, retain both and reconcile.",
+    "events": "Event ID duplicate with identical payload is idempotent. Conflicting duplicate or sequence gap is preserved and quarantined. Late events append as observations, never rewrite prior events. A late acknowledgement may refine operation outcome only through T19 reconciliation.",
+    "recovery": "After restart, every intent without durable definitive outcome is UNKNOWN until a qualified status query/reconciliation for the same operation ID. A status query is not operation replay. No workload-producing operation re-invocation or replacement is authorized within the same attempt for ALLOCATE, PREPARE, or DISPATCH, including after definite nonperformance. Backend epoch mismatch forces quarantine."
+  },
+  "parameterized_operation_protocol": {
+    "operation_types": [
+      "ALLOCATE",
+      "PREPARE",
+      "DISPATCH",
+      "TERMINATE",
+      "DISPOSE"
+    ],
+    "template": "For each operation create a unique operation_id and payload digest, append INTENT_DURABLE under a broker transaction, then record CALL_ATTEMPT_RECORDED before invoking backend. External outcome is NOT_ATTEMPTED, DEFINITELY_NOT_PERFORMED, DEFINITELY_PERFORMED, or UNKNOWN. ACK_RECEIVED and ACK_DURABLE are distinct. Operation-specific authorization/preconditions in T05-T10 and T14-T15/T22-T23 cannot be bypassed by the template.",
+    "unknown": "UNKNOWN requires quarantine, holds resources and forbids a new operation. Retry/query is permitted only with the same operation_id, exact immutable payload, backend configuration and epoch, and VERIFIED idempotency/query qualification. Otherwise remain quarantined.",
+    "immutable_after_intent": [
+      "operation_id",
+      "attempt_id",
+      "project_id",
+      "operation_type",
+      "authorized_scope_digest",
+      "payload_identity",
+      "backend_id",
+      "backend_configuration_digest",
+      "backend_epoch",
+      "required_capability_qualification_refs",
+      "intent_id",
+      "intent_sequence"
+    ],
+    "append_only_observations": [
+      "call attempted",
+      "side effect observed",
+      "ack received",
+      "ack durably recorded",
+      "external outcome",
+      "reconciliation decision",
+      "evidence references",
+      "quarantine disposition"
+    ]
+  },
+  "transitions": [
+    {
+      "id": "T01",
+      "event": "REQUEST_RECEIVED",
+      "initiator": "authenticated agent/principal requesting an authorized project",
+      "from": "none",
+      "to": "request_lifecycle=RECEIVED; attempt_lifecycle=CREATED",
+      "authorization": "Authenticate caller, establish trusted principal identity, and authorize requested-project access before T01; no grant consumption at this step.",
+      "preconditions": "bounded transport parse sufficient to identify requested project; current caller authentication and project authorization; only then tenant-scoped request ID and strict request bounds",
+      "durable_order": "After project authorization succeeds, insert request/attempt identity with unique constraints and append REQUEST_RECEIVED. Before authorization, perform no protected request/idempotency lookup and create no request/attempt execution-state record.",
+      "external_operation": "none",
+      "evidence": "For authorized T01 only: request bytes and caller identity digest; no protected target record is read before authorization.",
+      "idempotency": "same tenant key and content returns same request; changed content conflicts",
+      "failure": "Project authorization failure does not enter T01 and creates no project execution-state record; return opaque denial independent of target-record existence. Optional security audit is outside this transition and may use only separately authorized audit authority.",
+      "recovery": "deduplicate by scoped identity",
+      "invariants": [
+        "INV-24"
+      ]
+    },
+    {
+      "id": "T02",
+      "event": "VALIDATION_REJECTED",
+      "initiator": "trusted validator",
+      "from": "request_lifecycle=RECEIVED",
+      "to": "request_lifecycle=REJECTED",
+      "authorization": "none consumed",
+      "preconditions": "schema, policy, path, capability or scope validation fails",
+      "durable_order": "append rejection reason before response",
+      "external_operation": "none",
+      "evidence": "validation result and input digest",
+      "idempotency": "same rejection replay returns record",
+      "failure": "terminal request rejection",
+      "recovery": "no execution retry under same request without changed authorized content",
+      "invariants": [
+        "INV-15"
+      ]
+    },
+    {
+      "id": "T03",
+      "event": "VALIDATION_ACCEPTED",
+      "initiator": "trusted validator",
+      "from": "request_lifecycle=RECEIVED",
+      "to": "request_lifecycle=VALIDATED",
+      "authorization": "grant not yet consumed",
+      "preconditions": "strict schema and scope digest valid; capability statuses match exact identity",
+      "durable_order": "persist validated immutable bytes/projection/digest",
+      "external_operation": "none",
+      "evidence": "validation and digest records",
+      "idempotency": "same content idempotent",
+      "failure": "reject",
+      "recovery": "revalidate retained bytes; never reconstruct from mutable sources",
+      "invariants": [
+        "INV-14",
+        "INV-15"
+      ]
+    },
+    {
+      "id": "T04",
+      "event": "ADMIT_CONSUME_AND_RESERVE",
+      "initiator": "trusted execution authority",
+      "from": "request_lifecycle=VALIDATED; attempt_lifecycle=CREATED; grant_consumption=NOT_CONSUMED; grant_validity=VALID",
+      "to": "request_lifecycle=ADMITTED; attempt_lifecycle=RESERVED; grant_consumption=CONSUMED",
+      "authorization": "serializable transaction checks issuer authentication, scope digest, project/principal/agent, expiry, revocation epoch and single-use",
+      "preconditions": "required capability qualification is VERIFIED and exact; logical budget reservation available",
+      "durable_order": "atomic local transaction: lock grant, validate, consume, reserve, create attempt and admission event; commit before any backend call",
+      "external_operation": "none",
+      "evidence": "grant check and consumption receipt",
+      "idempotency": "unique grant consumption and tenant request key",
+      "failure": "rollback all local changes on transaction failure; no external operation",
+      "recovery": "consumed remains consumed; ambiguous postcommit state is quarantined, never replayed",
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-14",
+        "INV-15",
+        "INV-24",
+        "INV-20"
+      ]
+    },
+    {
+      "id": "T05",
+      "event": "ALLOCATE_INTENT",
+      "initiator": "broker lifecycle owner",
+      "from": "attempt_lifecycle=RESERVED; grant_consumption=CONSUMED",
+      "to": "attempt_lifecycle=ALLOCATING; worker_lifecycle=ALLOCATING",
+      "authorization": "consumed grant includes worker allocation scope",
+      "preconditions": "backend/configuration/qualification exact and current; no cancellation committed; revocation/cancel ordering checked and no earlier stop decision; transaction locks/serializes on the grant revocation record and attempt stop disposition; require authoritative revocation status known, grant_validity=VALID, and broker_disposition=NONE; abort if T30 commits first.",
+      "durable_order": "Serializable transaction checks grant_validity=VALID and no stop disposition, then commits this exact immutable workload-producing intent; T30 uses the same serialization boundary. If T30 is first, reject without intent. If intent is first, preserve that operation record; no later new workload-producing intent is allowed after T30.",
+      "external_operation": "ALLOCATE; no call before durable intent",
+      "evidence": "intent and capability references",
+      "idempotency": "unique operation ID; query/reconcile only, never same-attempt ALLOCATE re-invocation",
+      "failure": "no allocation if intent cannot persist",
+      "recovery": "Same-attempt allocation retry unsupported. Unresolved intent is reconciled by exact identity; uncertainty quarantines and holds resources.",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-21"
+      ]
+    },
+    {
+      "id": "T06",
+      "event": "ALLOCATE_RESULT",
+      "initiator": "backend adapter observation",
+      "from": "operation_type=ALLOCATE and operation record unresolved",
+      "to": "DEFINITELY_PERFORMED=>worker_lifecycle=ALLOCATED, attempt_lifecycle=PREPARING; DEFINITELY_NOT_PERFORMED=>worker_lifecycle=UNALLOCATED, attempt_lifecycle=RECONCILING with original intent and outcome retained; UNKNOWN=>worker_lifecycle=UNKNOWN, attempt_lifecycle=QUARANTINED",
+      "authorization": "existing consumed grant only",
+      "preconditions": "operation ID, backend epoch and payload match intent",
+      "durable_order": "append call attempt, observed result, ack received and ack durable as distinct events",
+      "external_operation": "allocation outcome; no implicit prepare",
+      "evidence": "backend receipt or uncertainty record",
+      "idempotency": "duplicate same event idempotent",
+      "failure": "unknown quarantines and holds budget",
+      "recovery": "same-attempt allocation retry unsupported; preserve intent, outcome, and consumed grant. Reconcile ownership and containment; close/retire only by existing lifecycle and release only under T28. Unknown remains quarantined with reservations held. A new execution requires distinct attempt and applicable new authorization; status query is not replay.",
+      "invariants": [
+        "INV-04",
+        "INV-17",
+        "INV-21",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T07",
+      "event": "PREPARE_INTENT",
+      "initiator": "broker lifecycle owner",
+      "from": "worker_lifecycle=ALLOCATED; attempt_lifecycle=PREPARING",
+      "to": "worker_lifecycle=PREPARING",
+      "authorization": "consumed grant includes exact preparation scope",
+      "preconditions": "worker image, policy, capability identity and allocated worker satisfy binding; no cancellation; revocation/cancel ordering checked and no earlier stop decision; transaction locks/serializes on the grant revocation record and attempt stop disposition; require authoritative revocation status known, grant_validity=VALID, and broker_disposition=NONE; abort if T30 commits first.",
+      "durable_order": "Serializable transaction checks grant_validity=VALID and no stop disposition, then commits this exact immutable workload-producing intent; T30 uses the same serialization boundary. If T30 is first, reject without intent. If intent is first, preserve that operation record; no later new workload-producing intent is allowed after T30.",
+      "external_operation": "PREPARE",
+      "evidence": "intent and worker identity binding",
+      "idempotency": "unique operation ID",
+      "failure": "block call if intent persistence fails",
+      "recovery": "Same-attempt preparation retry unsupported. Definite nonperformance proceeds only to authorized reconciliation and safe termination/disposal; ambiguous outcome quarantines.",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-21"
+      ]
+    },
+    {
+      "id": "T08",
+      "event": "PREPARE_RESULT",
+      "initiator": "backend adapter observation",
+      "from": "operation_type=PREPARE unresolved",
+      "to": "PERFORMED=>worker_lifecycle=PREPARED, attempt_lifecycle=READY; NOT_PERFORMED=>worker_lifecycle=ALLOCATED, attempt_lifecycle=RECONCILING; UNKNOWN=>worker_lifecycle=UNKNOWN, attempt_lifecycle=QUARANTINED",
+      "authorization": "same consumed grant",
+      "preconditions": "operation ID/epoch/payload match",
+      "durable_order": "append observation and ack milestones independently",
+      "external_operation": "preparation",
+      "evidence": "prepared identity receipt or uncertainty",
+      "idempotency": "unique operation ID; qualified status query/reconciliation only; same-attempt PREPARE re-invocation unsupported",
+      "failure": "unknown quarantine",
+      "recovery": "same-attempt preparation retry unsupported. Preserve original intent and outcome; reconcile. For definite nonperformance use authorized termination/disposal and lifecycle closure; for unknown quarantine and retain resources. New execution requires distinct attempt and new applicable authorization.",
+      "invariants": [
+        "INV-04",
+        "INV-21"
+      ]
+    },
+    {
+      "id": "T09",
+      "event": "DISPATCH_INTENT",
+      "initiator": "broker lifecycle owner",
+      "from": "attempt_lifecycle=READY; worker_lifecycle=PREPARED; no durable cancellation",
+      "to": "attempt_lifecycle=DISPATCHING",
+      "authorization": "consumed grant binds exact command and worker constraints",
+      "preconditions": "request digest recomputed; worker/backend/image/policy/capabilities unchanged; cancellation not ordered first; no prior revocation-triggered cancellation; transaction locks/serializes on grant revocation record and attempt stop disposition; require authoritative revocation status known, grant_validity=VALID, and broker_disposition=NONE; abort if T30/T11 commits first; same-attempt replacement dispatch is unsupported.",
+      "durable_order": "Serializable transaction checks grant_validity=VALID and no stop disposition, then commits this exact immutable workload-producing intent; T30 uses the same serialization boundary. If T30 is first, reject without intent. If intent is first, preserve that operation record; no later new workload-producing intent is allowed after T30.",
+      "external_operation": "DISPATCH",
+      "evidence": "intent, exact request digest and worker identity",
+      "idempotency": "unique operation ID; no replacement operation after definite nonperformance or unknown in the initial prototype",
+      "failure": "blocked by prior cancellation or mismatch",
+      "recovery": "unresolved intent becomes unknown/quarantine; reconcile exact operation only. Same-attempt replacement dispatch is unsupported.",
+      "invariants": [
+        "INV-01",
+        "INV-05",
+        "INV-15",
+        "INV-21"
+      ]
+    },
+    {
+      "id": "T10",
+      "event": "DISPATCH_RESULT",
+      "initiator": "backend adapter observation",
+      "from": "operation_type=DISPATCH unresolved",
+      "to": "PERFORMED=>attempt_lifecycle=RUNNING, worker_lifecycle=ACTIVE, execution_observation=RUNNING; NOT_PERFORMED=>attempt_lifecycle=RECONCILING, worker_lifecycle=PREPARED, execution_observation=NOT_STARTED; UNKNOWN=>attempt_lifecycle=QUARANTINED, worker_lifecycle=UNKNOWN, execution_observation=UNKNOWN",
+      "authorization": "same consumed grant; never reusable",
+      "preconditions": "matching operation ID/epoch/payload",
+      "durable_order": "append call attempt, side effect observation, ack receipt and durable ack separately",
+      "external_operation": "dispatch result",
+      "evidence": "backend receipt or uncertainty evidence",
+      "idempotency": "unknown cannot auto-dispatch again; same-attempt replacement dispatch unsupported even after definite nonperformance",
+      "failure": "unknown quarantine",
+      "recovery": "reconcile exact operation or remain quarantined; no same-attempt replacement dispatch in initial prototype. A later execution requires distinct attempt and applicable new authorization.",
+      "invariants": [
+        "INV-04",
+        "INV-05",
+        "INV-17"
+      ]
+    },
+    {
+      "id": "T11",
+      "event": "CANCEL_REQUESTED",
+      "initiator": "authorized operator or parent task authority",
+      "from": "attempt_lifecycle=RESERVED|ALLOCATING|PREPARING|READY|DISPATCHING|RUNNING",
+      "to": "broker_disposition=CANCEL_REQUESTED; attempt_lifecycle remains until operation result",
+      "authorization": "cancellation permission for attempt; does not grant execution",
+      "preconditions": "attempt identity and tenant scope match; transaction serializes against all workload-producing intents and T30",
+      "durable_order": "serialize with T09 and T30 on attempt and grant; this stop disposition blocks later workload-producing intent commits. If a dispatch intent already committed, preserve it and reconcile; cancellation does not imply invocation or termination.",
+      "external_operation": "none at this transition",
+      "evidence": "requester, reason, sequence",
+      "idempotency": "duplicate cancel is idempotent",
+      "failure": "record pending; never claim confirmed",
+      "recovery": "continue reconciliation/termination",
+      "invariants": [
+        "INV-06",
+        "INV-22"
+      ]
+    },
+    {
+      "id": "T12",
+      "event": "DEADLINE_EXPIRED",
+      "initiator": "trusted broker deadline monitor",
+      "from": "attempt not closed",
+      "to": "broker_disposition=TIMEOUT_DECLARED; execution observation unchanged",
+      "authorization": "deadline from consumed grant",
+      "preconditions": "broker monotonic deadline reached",
+      "durable_order": "append timeout disposition in attempt sequence",
+      "external_operation": "none; T14 needed for termination",
+      "evidence": "deadline source and monotonic observation",
+      "idempotency": "one timeout fact; duplicates idempotent",
+      "failure": "retain unknown if monitor/broker interrupted",
+      "recovery": "timeout does not imply stop",
+      "invariants": [
+        "INV-07",
+        "INV-22"
+      ]
+    },
+    {
+      "id": "T13",
+      "event": "WORKLOAD_TERMINAL_OBSERVED",
+      "initiator": "backend observer",
+      "from": "attempt_lifecycle=RUNNING|STOPPING|QUARANTINED|RECONCILING",
+      "to": "execution_observation=SUCCEEDED|FAILED|CANCELLED|TIMED_OUT|INCOMPLETE; lifecycle moves to COLLECTING unless quarantine remains",
+      "authorization": "same attempt grant history",
+      "preconditions": "observation bound to dispatch operation and worker identity",
+      "durable_order": "append observation; external occurrence time does not override broker order",
+      "external_operation": "none",
+      "evidence": "exit/result record and stream identities",
+      "idempotency": "event ID and digest",
+      "failure": "conflict or missing binding becomes UNKNOWN and quarantine",
+      "recovery": "retain competing observations and reconcile",
+      "invariants": [
+        "INV-08",
+        "INV-17",
+        "INV-22"
+      ]
+    },
+    {
+      "id": "T14",
+      "event": "TERMINATE_INTENT",
+      "initiator": "broker lifecycle owner",
+      "from": "broker_disposition=CANCEL_REQUESTED|TIMEOUT_DECLARED or policy stop; worker not confirmed stopped",
+      "to": "broker_disposition=TERMINATION_REQUESTED; worker_lifecycle=STOPPING",
+      "authorization": "termination within consumed grant/lifecycle policy",
+      "preconditions": "worker handle/identity or backend recovery handle; operation-specific capability",
+      "durable_order": "persist unique TERMINATE intent before call",
+      "external_operation": "TERMINATE",
+      "evidence": "intent and target identity",
+      "idempotency": "same operation ID only under qualified semantics",
+      "failure": "no call if intent not durable",
+      "recovery": "unknown termination quarantines",
+      "invariants": [
+        "INV-01",
+        "INV-06",
+        "INV-07",
+        "INV-21"
+      ]
+    },
+    {
+      "id": "T15",
+      "event": "TERMINATE_RESULT",
+      "initiator": "backend adapter observation",
+      "from": "operation_type=TERMINATE unresolved",
+      "to": "PERFORMED=>worker_lifecycle=STOPPED, broker_disposition=TERMINATION_CONFIRMED; NOT_PERFORMED=>worker_lifecycle=ACTIVE|UNKNOWN, quarantine; UNKNOWN=>worker_lifecycle=UNKNOWN, quarantine",
+      "authorization": "same lifecycle authority",
+      "preconditions": "matching operation identity",
+      "durable_order": "ack/observation separate and append-only",
+      "external_operation": "termination result",
+      "evidence": "termination receipt or unknown reason",
+      "idempotency": "duplicate observation idempotent",
+      "failure": "never equate request with confirmation",
+      "recovery": "query same operation or stay quarantine",
+      "invariants": [
+        "INV-04",
+        "INV-06",
+        "INV-07",
+        "INV-17"
+      ]
+    },
+    {
+      "id": "T16",
+      "event": "EVIDENCE_COLLECTION_STARTED",
+      "initiator": "trusted evidence collector",
+      "from": "attempt_lifecycle=COLLECTING|RECONCILING|QUARANTINED",
+      "to": "evidence_availability=PARTIAL; attempt_lifecycle=COLLECTING unless quarantined",
+      "authorization": "evidence collection scope only",
+      "preconditions": "read-only source handles and bounded output limits",
+      "durable_order": "record collection intent before reads",
+      "external_operation": "none unless backend fetch itself has operation intent",
+      "evidence": "stream offsets and source identities",
+      "idempotency": "resume from durable offsets only",
+      "failure": "retain partial and quarantine if source uncertain",
+      "recovery": "do not silently restart non-idempotent collection",
+      "invariants": [
+        "INV-09",
+        "INV-25"
+      ]
+    },
+    {
+      "id": "T17",
+      "event": "EVIDENCE_SEALED",
+      "initiator": "trusted evidence authority",
+      "from": "evidence_availability=PARTIAL|AVAILABLE",
+      "to": "evidence_seal=SEALED; completeness/integrity remain separately assessed",
+      "authorization": "evidence authority",
+      "preconditions": "manifest and hashes computed; partial evidence may be sealed as partial",
+      "durable_order": "seal record durable after referenced bytes",
+      "external_operation": "none",
+      "evidence": "manifest, hashes, truncation and missing-item flags",
+      "idempotency": "same manifest seal idempotent",
+      "failure": "unsealed/partial",
+      "recovery": "seal does not assert completeness or correctness",
+      "invariants": [
+        "INV-09"
+      ]
+    },
+    {
+      "id": "T18",
+      "event": "EVIDENCE_FAILURE",
+      "initiator": "collector or validator",
+      "from": "any evidence state before final acceptance",
+      "to": "evidence_completeness=INCOMPLETE or evidence_integrity=INVALID; attempt_lifecycle=QUARANTINED or RECONCILING",
+      "authorization": "trusted evidence authority",
+      "preconditions": "failure observation linked to evidence record",
+      "durable_order": "append reason and affected refs",
+      "external_operation": "none",
+      "evidence": "failure record",
+      "idempotency": "event ID",
+      "failure": "QA cannot accept",
+      "recovery": "retain evidence and classify unresolved",
+      "invariants": [
+        "INV-09",
+        "INV-19",
+        "INV-25"
+      ]
+    },
+    {
+      "id": "T19",
+      "event": "RECONCILE_ATTEMPT",
+      "initiator": "trusted reconciler",
+      "from": "attempt_lifecycle=RECONCILING|QUARANTINED|COLLECTING",
+      "to": "RECONCILING if operation facts incomplete; CLOSING only when all closure prerequisites are satisfied; otherwise QUARANTINED",
+      "authorization": "read-only reconciliation; release requires separate T21 authority",
+      "preconditions": "all durable events and backend epochs inspected; missing event gaps explicit",
+      "durable_order": "append reconciliation decision; do not overwrite observations",
+      "external_operation": "query same op ID only if exact qualified capability; query itself must be recorded if side effect possible",
+      "evidence": "per-operation resolution and unresolved list",
+      "idempotency": "reconciliation version/sequence",
+      "failure": "remain quarantined",
+      "recovery": "unknown stays unknown absent authoritative evidence",
+      "invariants": [
+        "INV-03",
+        "INV-04",
+        "INV-16",
+        "INV-17",
+        "INV-19",
+        "INV-22"
+      ]
+    },
+    {
+      "id": "T20",
+      "event": "QUARANTINE_PLACED",
+      "initiator": "broker, backend, security reviewer or independent QA",
+      "from": "any non-disposed attempt/worker",
+      "to": "attempt_lifecycle=QUARANTINED; worker_lifecycle=QUARANTINED or UNKNOWN; resource_eligibility=HELD",
+      "authorization": "safety authority; agent may request, not clear",
+      "preconditions": "uncertainty, violation, integrity conflict or policy finding",
+      "durable_order": "append quarantine reason before blocking new work",
+      "external_operation": "none",
+      "evidence": "reason, affected operations and resources",
+      "idempotency": "same reason/event ID",
+      "failure": "fail closed; retain hold",
+      "recovery": "only T21 can change disposition",
+      "invariants": [
+        "INV-11",
+        "INV-12",
+        "INV-18",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T21",
+      "event": "QUARANTINE_RESOLUTION_AUTHORIZED",
+      "initiator": "independent operator/security authority",
+      "from": "attempt_lifecycle=QUARANTINED",
+      "to": "RECONCILING for continued investigation or DISPOSING for retirement; never READY/RUNNING",
+      "authorization": "explicit resolution grant separate from agent output",
+      "preconditions": "evidence sufficient, credential revocation considered, authority and rationale recorded; otherwise no transition",
+      "durable_order": "resolution decision and reviewer identity durable before action",
+      "external_operation": "none directly; disposal requires T22",
+      "evidence": "review record and scope",
+      "idempotency": "resolution ID unique",
+      "failure": "remain quarantined; irreconcilable case permanently retired",
+      "recovery": "cannot release to work without a later separately qualified policy gate",
+      "invariants": [
+        "INV-18",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T22",
+      "event": "DISPOSAL_INTENT",
+      "initiator": "broker lifecycle owner after authorized closure/retirement",
+      "from": "worker_lifecycle=STOPPED|QUARANTINED|UNKNOWN; attempt_lifecycle=CLOSING|QUARANTINED",
+      "to": "worker_lifecycle=DISPOSING",
+      "authorization": "disposal authority, including quarantine resolution where applicable",
+      "preconditions": "target identity pinned; any unknown is retained in record",
+      "durable_order": "persist unique DISPOSE intent before call",
+      "external_operation": "DISPOSE",
+      "evidence": "intent and target handle identity",
+      "idempotency": "exact same operation ID only if qualified",
+      "failure": "hold resource and quarantine",
+      "recovery": "unknown disposal is not clean",
+      "invariants": [
+        "INV-01",
+        "INV-13",
+        "INV-21",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T23",
+      "event": "DISPOSAL_RESULT",
+      "initiator": "backend adapter observation",
+      "from": "operation_type=DISPOSE unresolved",
+      "to": "PERFORMED=>worker_lifecycle=DISPOSED; NOT_PERFORMED/UNKNOWN=>worker_lifecycle=QUARANTINED|UNKNOWN",
+      "authorization": "same disposal authority",
+      "preconditions": "matching operation identity/epoch",
+      "durable_order": "record observed and durable acknowledgement separately",
+      "external_operation": "disposal result",
+      "evidence": "disposal receipt or uncertainty",
+      "idempotency": "duplicate exact event idempotent",
+      "failure": "unknown remains held",
+      "recovery": "no reuse after disposed or unknown",
+      "invariants": [
+        "INV-04",
+        "INV-13",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T24",
+      "event": "ATTEMPT_CLOSED",
+      "initiator": "trusted broker reconciler",
+      "from": "attempt_lifecycle=RECONCILING|CLOSING",
+      "to": "attempt_lifecycle=CLOSED",
+      "authorization": "none new; historical grant retained",
+      "preconditions": "all required operations resolved; execution disposition recorded; evidence terminal disposition explicit; containment disposition explicit; worker safe/disposed or quarantine remains open instead; no unresolved side effect",
+      "durable_order": "close record commits after all prerequisites",
+      "external_operation": "none",
+      "evidence": "closure summary references records",
+      "idempotency": "close version",
+      "failure": "remain RECONCILING or QUARANTINED",
+      "recovery": "no inferred closure",
+      "invariants": [
+        "INV-03",
+        "INV-09",
+        "INV-19",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T25",
+      "event": "INDEPENDENT_QA_DECISION",
+      "initiator": "independent QA principal",
+      "from": "qa_status=NOT_REVIEWED|PENDING|INCONCLUSIVE",
+      "to": "qa_status=ACCEPTED|REJECTED|INCONCLUSIVE",
+      "authorization": "QA role scoped to project/evidence",
+      "preconditions": "accepted requires evidence SEALED, COMPLETE, VALID and independent reconciliation; QA cannot modify execution facts",
+      "durable_order": "append signed/identified review decision",
+      "external_operation": "none",
+      "evidence": "review identity, evidence refs, rationale",
+      "idempotency": "decision version; supersession append-only",
+      "failure": "inconclusive",
+      "recovery": "QA outcome never changes execution or containment",
+      "invariants": [
+        "INV-09",
+        "INV-10",
+        "INV-25"
+      ]
+    },
+    {
+      "id": "T26",
+      "event": "LATE_OBSERVATION",
+      "initiator": "backend adapter/reconciler",
+      "from": "any operation with unresolved or conflicting observation",
+      "to": "append observation; state changes only via T19",
+      "authorization": "same operation scope",
+      "preconditions": "event identity and source recorded; broker sequence assigned at receipt",
+      "durable_order": "append only; preserve external occurrence timestamp separately",
+      "external_operation": "none; this is observation",
+      "evidence": "raw observation digest and source",
+      "idempotency": "event ID plus payload digest",
+      "failure": "conflict quarantines",
+      "recovery": "may refine unknown only after reconciliation; never erase uncertainty history",
+      "invariants": [
+        "INV-04",
+        "INV-16",
+        "INV-17",
+        "INV-22"
+      ]
+    },
+    {
+      "id": "T27",
+      "event": "DUPLICATE_EVENT",
+      "initiator": "event intake",
+      "from": "existing event ID",
+      "to": "same payload=>no state change; conflicting payload=>QUARANTINED",
+      "authorization": "same tenant/attempt scope",
+      "preconditions": "compare immutable event digest",
+      "durable_order": "record duplicate receipt or conflict",
+      "external_operation": "none",
+      "evidence": "original and duplicate hashes",
+      "idempotency": "same event ID and digest only",
+      "failure": "conflict quarantine",
+      "recovery": "never overwrite first event",
+      "invariants": [
+        "INV-17",
+        "INV-24"
+      ]
+    },
+    {
+      "id": "T28",
+      "event": "RESOURCE_RELEASE",
+      "initiator": "trusted scheduler/resource authority",
+      "from": "resource_eligibility=HELD",
+      "to": "RELEASE_ELIGIBLE then RELEASED",
+      "authorization": "scheduler policy, separate from workload grant",
+      "preconditions": "all external operations resolved; worker stopped/disposed as required; quarantine resolved or resource explicitly retained; no shared-resource risk",
+      "durable_order": "record eligibility before release and release acknowledgement after",
+      "external_operation": "Resource release is a durable broker-ledger lease event only; backend worker cleanup remains T22/T23 DISPOSE.",
+      "evidence": "resource accounting record",
+      "idempotency": "resource lease identity",
+      "failure": "keep held",
+      "recovery": "unknown release remains quarantined/held",
+      "invariants": [
+        "INV-19",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T29",
+      "event": "GRANT_ISSUED",
+      "initiator": "trusted authorization issuer",
+      "from": "grant_validity=UNISSUED; grant_consumption=NOT_CONSUMED",
+      "to": "grant_validity=VALID",
+      "authorization": "issuer authority",
+      "preconditions": "authenticated issuer, exact immutable scope projection and expiry",
+      "durable_order": "grant envelope committed in trusted repository",
+      "external_operation": "none",
+      "evidence": "authenticated grant envelope identity",
+      "idempotency": "grant_id unique; content mismatch conflict",
+      "failure": "not issued",
+      "recovery": "never infer grant from digest alone",
+      "invariants": [
+        "INV-02",
+        "INV-15"
+      ]
+    },
+    {
+      "id": "T30",
+      "event": "GRANT_REVOKED",
+      "initiator": "authorized issuer or revocation authority",
+      "from": "grant_validity=VALID or REVOKED; any grant_consumption; duplicate revocation event is idempotent and does not duplicate stop disposition",
+      "to": "grant_validity=REVOKED; grant_consumption unchanged; each affected nonterminal attempt receives durable broker_disposition=CANCEL_REQUESTED unless an existing stronger stop disposition is present; attempt/worker/resource/evidence facts otherwise remain unchanged except explicit reconciliation facts",
+      "authorization": "issuer revocation authority",
+      "preconditions": "grant ID and issuer verified; transaction serializes with T04, T05, T07, T09, T11 and CALL_ATTEMPT_RECORDED; duplicate revocation is idempotent",
+      "durable_order": "One serializable transaction locks grant and affected attempt authorization rows, records revocation and stop disposition for every affected nonterminal attempt, and is mutually exclusive with T04/T05/T07/T09 intent commits. If T30 commits first, intent is rejected. If intent commits first, retain it and determine call boundary: before call-attempt marker, suppress only with durable broker/adapter proof that invocation was not entered; after marker, effect may be possible and remains UNKNOWN until reconciliation. No local transaction atomically prevents effect from a previously committed intent.",
+      "external_operation": "none",
+      "evidence": "revocation identity and reason",
+      "idempotency": "revocation event ID",
+      "failure": "revocation status unknown blocks admission and all new workload-producing intents",
+      "recovery": "retain all prior intent and observed-operation records; reconcile any operation whose invocation/effect is not definitively classified. Safety operations need their own authority. Revocation does not imply cancellation completion, termination, containment, evidence completeness, or resource release.",
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-16"
+      ]
+    },
+    {
+      "id": "T31",
+      "event": "GRANT_EXPIRED",
+      "initiator": "trusted authority clock/reconciler",
+      "from": "grant_validity=VALID; any grant_consumption",
+      "to": "grant_validity=EXPIRED; grant_consumption unchanged",
+      "authorization": "trusted clock policy",
+      "preconditions": "expiry reached by trusted time",
+      "durable_order": "T04 checks expiry at serialized commit; this transition records expiry fact without reversing consumption",
+      "external_operation": "none",
+      "evidence": "trusted time and expiry",
+      "idempotency": "grant state transition",
+      "failure": "clock uncertainty blocks admission",
+      "recovery": "consumed remains consumed",
+      "invariants": [
+        "INV-02",
+        "INV-03",
+        "INV-16"
+      ]
+    },
+    {
+      "id": "T32",
+      "event": "CAPABILITY_QUALIFICATION_INVALIDATED",
+      "initiator": "trusted qualification authority",
+      "from": "any admitted attempt depending on capability",
+      "to": "attempt_lifecycle=QUARANTINED when affected; worker state unchanged until separately observed",
+      "authorization": "no new workload authority; safety containment remains allowed",
+      "preconditions": "versioned impact assessment identifies affected capability/attempts; unknown impact invalidates affected capability scope",
+      "durable_order": "append invalidation and affected identity before blocking operation admission",
+      "external_operation": "none; T11/T14/T22/T23 handle cancellation, termination and disposal independently",
+      "evidence": "capability ID, old/new qualification digests, impact decision and authority",
+      "idempotency": "qualification event identity",
+      "failure": "unknown impact fails closed for affected scope",
+      "recovery": "requalification is separate; never resume or substitute backend automatically",
+      "invariants": [
+        "INV-14",
+        "INV-26"
+      ]
+    },
+    {
+      "id": "T33",
+      "event": "CREDENTIAL_SCOPE_REVOCATION_REQUESTED",
+      "initiator": "security authority or broker under safety policy",
+      "from": "credential_scope_status=ACTIVE|UNKNOWN",
+      "to": "credential_scope_status=REVOCATION_REQUESTED; attempt quarantine if exposure suspected",
+      "authorization": "narrow credential-containment authority only; no workload expansion",
+      "preconditions": "credential reference/scope and affected attempts identified; request recorded in trusted local credential authority",
+      "durable_order": "append request before attempting any provider action",
+      "external_operation": "none in initial local simulated prototype; remote-provider revocation is unsupported pending a separately qualified operation protocol",
+      "evidence": "credential reference only, reason and authority; no secret bytes",
+      "idempotency": "credential scope + revocation case ID",
+      "failure": "status UNKNOWN; quarantine worker/attempt and retain resource tracking",
+      "recovery": "do not claim revocation confirmed from request",
+      "invariants": [
+        "INV-27"
+      ]
+    },
+    {
+      "id": "T34",
+      "event": "CREDENTIAL_SCOPE_REVOCATION_CONFIRMED",
+      "initiator": "trusted credential authority",
+      "from": "credential_scope_status=REVOCATION_REQUESTED|UNKNOWN",
+      "to": "credential_scope_status=REVOKED",
+      "authorization": "credential authority receipt",
+      "preconditions": "authoritative receipt proves future credential use denied; secret value never recorded",
+      "durable_order": "append receipt identity and authority before status update",
+      "external_operation": "provider operation is outside current qualified scope; only trusted authority confirmation accepted",
+      "evidence": "redacted receipt identity/digest and time",
+      "idempotency": "revocation case and receipt identity",
+      "failure": "remain UNKNOWN/REVOCATION_REQUESTED and quarantined",
+      "recovery": "revocation does not prove worker stopped, copied secret erased or containment; separately terminate/dispose",
+      "invariants": [
+        "INV-27",
+        "INV-23"
+      ]
+    },
+    {
+      "id": "T35",
+      "event": "CALL_SUPPRESSED_AFTER_REVOCATION",
+      "initiator": "broker/adapter operation gate",
+      "from": "durable workload-producing intent exists; no invocation entered; T30 revocation committed before call gate",
+      "to": "operation external_outcome=NOT_ATTEMPTED; reconciliation_status=RECONCILED_NOT_PERFORMED; intent record remains immutable; attempt stop disposition unchanged",
+      "authorization": "no workload authority; suppression is mandatory enforcement of committed revocation",
+      "preconditions": "durable evidence tied to operation ID, attempt, adapter epoch and revocation sequence proves invocation gate was never crossed; absence of acknowledgement or CALL_ATTEMPT_RECORDED alone is insufficient",
+      "durable_order": "append event after T30 and against the exact durable intent; no external call occurs",
+      "external_operation": "none; records suppression only",
+      "evidence": "signed or integrity-protected adapter gate receipt / broker call-gate journal proving never-entered invocation state",
+      "idempotency": "same operation identity and evidence digest is idempotent; conflict quarantines",
+      "failure": "without sufficient proof retain UNKNOWN and reconcile; never assert NOT_ATTEMPTED",
+      "recovery": "preserve intent and revocation; perform only separately authorized safety operations; no replacement workload-producing intent",
+      "invariants": [
+        "INV-01",
+        "INV-02",
+        "INV-04",
+        "INV-21"
+      ]
+    }
+  ],
+  "terminal_reachability": {
+    "workload_terminal": "T10 performed -> T13 observation -> T16/T17 evidence -> T19; T12/T11 may lead T14/T15 and T13; unresolved paths remain quarantined.",
+    "attempt_closed": "T24 is reachable only after all required operations resolve, evidence and containment have explicit disposition, and worker is safe or disposed. Quarantine can remain terminally open when facts cannot be reconciled.",
+    "worker_disposed": "T22 -> T23 performed. Unknown disposal remains quarantined/unknown and is not treated as disposed.",
+    "qa_terminal": "T25 follows evidence sealing and reconciliation; QA disposition does not alter attempt execution facts.",
+    "scope": "This is design-level path inspection, not exhaustive formal model checking. Parameter combinations require future simulated conformance tests."
+  }
+}

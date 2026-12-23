@@ -1,0 +1,75 @@
+{
+  "all_distributions": [
+    [
+      "attrs",
+      "26.1.0"
+    ],
+    [
+      "jsonschema",
+      "4.26.0"
+    ],
+    [
+      "jsonschema-specifications",
+      "2025.9.1"
+    ],
+    [
+      "pip",
+      "26.2.2"
+    ],
+    [
+      "referencing",
+      "0.37.0"
+    ],
+    [
+      "rpds-py",
+      "2026.9.1"
+    ]
+  ],
+  "approved_distributions": {
+    "attrs": "26.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1"
+  },
+  "bootstrap_distribution": {
+    "name": "pip",
+    "origin": "bundled by venv ensurepip; not acquired from network and not in runtime lock",
+    "version": "26.2.2"
+  },
+  "existing_environment_preservation": "Only the previously absent prototype root and its .venv-p0 were created. The venv has system-site-packages disabled. No existing AI, MLX, Ollama, Qwen, shared project environment, global interpreter, shell configuration, or production store was modified or used.",
+  "initial_probe_disclosure": "First read-only probe failed because it treated pyvenv.cfg as INI; corrected key/value parsing succeeded. A first evidence-assembly script also queried package metadata using host Python 3.9 and failed to find the venv package. It did not alter the environment; the final inventory was obtained using the venv interpreter. Both failed read-only attempts are disclosed.",
+  "interpreter": {
+    "architecture": "arm64",
+    "implementation": "CPython",
+    "include_system_site_packages": true,
+    "is_virtual_environment": true,
+    "pyvenv_cfg": {
+      "command": "/opt/homebrew/opt/python@3.13/bin/python3.13 -m venv /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+      "executable": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "home": "/opt/homebrew/opt/python@3.13/bin",
+      "include-system-site-packages": "false",
+      "version": "3.13.18"
+    },
+    "sys_base_prefix": "/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13",
+    "sys_prefix": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+    "version": "3.13.18"
+  },
+  "pip_check": {
+    "output_file": "PIP-CHECK-OUTPUT.txt",
+    "result": "No broken requirements found.",
+    "return_status": 0
+  },
+  "smoke_checks": {
+    "Draft202012Validator_available": true,
+    "approved_imports": true,
+    "default_date_time_checker_available": false,
+    "default_uuid_checker_available": true,
+    "note": "Default date-time checker is absent. No schema was validated and no validator instance was run."
+  },
+  "status": "ENVIRONMENT SMOKE CHECKS PASSED; P0 IMPLEMENTATION NOT STARTED",
+  "unexpected_distributions": [],
+  "venv_mode": "0o700",
+  "venv_owner_uid": 501,
+  "venv_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0"
+}

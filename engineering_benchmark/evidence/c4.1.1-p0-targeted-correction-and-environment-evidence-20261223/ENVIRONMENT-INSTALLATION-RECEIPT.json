@@ -1,0 +1,18 @@
+{
+  "installation_invocation": "env -i PATH=/opt/homebrew/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 TMPDIR=/private/tmp /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python -m pip install --no-index --find-links /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/wheelhouse --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-REQUIREMENTS-LOCK.txt",
+  "lock_sha256": "db49b9a5f8db0122ef4eaeec2b88e079192e74797135fc15e19c271a3a349237",
+  "output_file": "PIP-INSTALL-OUTPUT.txt",
+  "restriction_observations": {
+    "dependency_expansion": false,
+    "hash_enforcement": true,
+    "network_index_disabled": true,
+    "only_verified_wheelhouse": true,
+    "pip_version_check_disabled": true,
+    "proxy_and_package_config_inherited": false,
+    "source_distributions_allowed": false
+  },
+  "return_status": 0,
+  "status": "SUCCESS",
+  "venv_creation_invocation": "umask 077; mkdir -m 700 engineering_benchmark/prototypes; mkdir -m 700 engineering_benchmark/prototypes/simulated_broker_v1; env -i PATH=/opt/homebrew/bin:/usr/bin:/bin PYTHONNOUSERSITE=1 PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 TMPDIR=/private/tmp /opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13 -m venv /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+  "wheelhouse_manifest_sha256": "0de71d2e4348c727e102d456ef60f1be127fefd0991779d27defb0b7b4d4d5a1"
+}

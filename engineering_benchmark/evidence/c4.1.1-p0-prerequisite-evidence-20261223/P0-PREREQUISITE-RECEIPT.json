@@ -1,0 +1,69 @@
+{
+  "status": "P0 PREREQUISITES PARTIAL — EXACT ACQUISITION AND INDEPENDENT VERIFICATION REQUIRED",
+  "authority_scope": "Read-only inventory, inert synthetic stored-byte hashing, and creation of separate nonproduction prerequisite evidence only. No install, download, venv creation, implementation, test, workload, or remote access.",
+  "baseline": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "c3_receipt_sha256": "c97b3dacbf66bb25ab5c58ffe6a52d06d10a7917e497cf5bcf7c3fc4e7ebee6e",
+    "c3_supplemental_manifest_sha256": "913f966ceddcd04596077b54141bedd5ef7a6ea2224d2c01ce4f7e16a3c47585",
+    "c3_updated_successor_inventory_sha256": "cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd",
+    "c3_staged_scenario_readiness_sha256": "080f7ed6033efd0916d545a9f97420dcbe3ada154f65b051b4b8bf53355b1514",
+    "c3_p0_assertion_projection_sha256": "9d3426a8d47c4fc0cee33228f860b6d34cad78de1d0a658c5810e8c25b3dadeb",
+    "canonical_known_answer_vectors_sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+    "p0_assignment_sha256": "2d92e8dcaa4d90ea988358abc2bdb48931d51114a17bfc48dc7c1cd4d3e004ef",
+    "c3_scenario_inventory_sha256": "93d7be0b532c221a86f87549165d4fa90c3814ed47d01c893f50e812671d4b80",
+    "c3_correction_plan_sha256": "750fac167ed23e0255a00de93730da0ddf3049f8b594a03ad5a6788b1d98de35",
+    "verified_successor_inventory": {"files": 35, "bytes": 664495, "manifest_entries": 34, "scenario_ids": 38, "case_variants": 69, "invariants": 27, "transitions": 35, "failure_recovery_entries": 27, "grant_scope_paths": 61},
+    "verification": "All 34 C3 supplemental manifest entries matched local SHA-256. All 35 successor inventory entries matched both SHA-256 and byte count. The frozen V2 identity was preserved in the C3 receipt; no V2 file was modified by this assignment."
+  },
+  "c2_plan_identity_adjudication": {
+    "relevant_file": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/SCENARIO-CORRECTION-PLAN-C2-B.md",
+    "actual_sha256": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75",
+    "recovery_c2_receipt_recorded_sha256": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75",
+    "c2_a_and_c2_b_checkpoint_receipts_match": true,
+    "finding": "No actual identity mismatch: the supplied C3 baseline identity and historical C2 receipts match the preserved C2-B plan. The prior C3 receipt incorrectly reported a different supplied value; that was a transcription/recording error in the C3 receipt, not a source-file discrepancy. The separate SCENARIO-CORRECTION-PLAN-C2.md is a different file (SHA-256 880038d981a8d571404f2bda437ecd2b02c380b66af91dcd41432e76776d8d93). Historical evidence was not edited."
+  },
+  "interpreter": {
+    "decision": "Select existing CPython 3.13.18 arm64 as P0 candidate; Python 3.12 is not an architectural requirement.",
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "compatibility": "jsonschema metadata Requires-Python >=3.10 and identifies Python 3.13; all selected dependency metadata permits 3.13; rpds-py wheel tag is cp313/cp313/macOS 11 arm64 and compatible with pip's reported host tags.",
+    "isolation": "The shared project .venv contains the AI/service stack and is not the P0 environment. Dedicated .venv-p0 was not created."
+  },
+  "dependency": {
+    "direct": "jsonschema==4.26.0",
+    "transitive_core": ["attrs==26.1.0", "jsonschema-specifications==2025.9.1", "referencing==0.37.0", "rpds-py==2026.9.1"],
+    "typing_extensions": "Excluded because referencing metadata marks it required only for Python <3.13.",
+    "optional_format_extra": "Excluded; use only explicit project format checkers.",
+    "distribution_archive_hashes": "Unavailable; no matching wheels or complete wheelhouse found.",
+    "lock_status": "INCOMPLETE; installed metadata is not archive provenance and cannot substitute for wheel hashes."
+  },
+  "schema_policy": "Explicit Draft202012Validator, check_schema before instances, strict byte/parser front end, allowlisted formats with unknown-format schema setup failure, schema-required/closed objects preserved, semantic checks separate, fragment-local refs only and no retrieval callback.",
+  "canonicalization": {
+    "existing_vector_count": 13,
+    "scope_path_count": 61,
+    "independent_jcs_implementation": "None found in bounded Python and Node installed-module checks.",
+    "digest_checks": "SHA-256 of two recorded digest_preimage strings and one recorded canonical_utf8 candidate matched stored expected digests. This checks only hashes of the stored candidate bytes, not whether a correct JCS canonicalizer would emit them.",
+    "blocking_vector_issues": ["No locally retained RFC 8785/RFC 8259 research artifact found; no external research performed.", "Existing missing-versus-null vector does not model a complete request and is contradictory to the required nullable field case.", "Existing scope-mutation vector changes backend_epoch, which is not one of the 61 grant-scope paths.", "Whitespace-independence, complete control escape coverage, and a separate domain-separation mutation do not have exact vectors.", "Several generic object examples are not demonstrated as valid contract projections."],
+    "status": "Independent vector review and applicable exact-byte KATs remain pending."
+  },
+  "fixture_boundary": "Proposed source root engineering_benchmark/prototypes/simulated_broker_v1/, broker_v1; dedicated .venv-p0; unique per-run/per-test temp fixtures under /private/tmp/c4-p0-fixtures; no production data, credentials, repositories, or host execution. Ownership/cleanup approval pending. Not an OS sandbox.",
+  "new_evidence_files": [
+    "P0-ENVIRONMENT-INVENTORY.json",
+    "P0-INTERPRETER-DECISION.md",
+    "P0-DEPENDENCY-LOCK-PROPOSAL.json",
+    "P0-OFFLINE-ACQUISITION-PLAN.md",
+    "P0-SCHEMA-VALIDATION-POLICY.md",
+    "P0-CANONICAL-VECTOR-VERIFICATION.json",
+    "P0-FIXTURE-BOUNDARY-POLICY.md",
+    "P0-IMPLEMENTATION-ASSIGNMENT.md",
+    "P0-FOCUSED-REVIEW-HANDOFF.md"
+  ],
+  "exact_remaining_operator_approvals": [
+    "Authorize acquisition from official PyPI of only jsonschema 4.26.0, attrs 26.1.0, jsonschema-specifications 2025.9.1, referencing 0.37.0 and rpds-py 2026.9.1 for CPython 3.13.18 arm64; authorize recording and review of their actual filenames and SHA-256 hashes. No installation is included.",
+    "Provide or separately authorize narrow retrieval of authoritative RFC 8785 and RFC 8259 evidence because no retained local source was found, then request genuine independent review of the applicable vectors. Any reference implementation acquisition requires its own explicit scope and approval.",
+    "Approve fixture owner, temporary root, quotas, evidence retention and exact-run-root cleanup policy.",
+    "Obtain focused reviewer approval of the P0 projection, dependency lock proposal, schema policy, vector corrections and implementation assignment; separately authorize implementation and environment installation after prerequisites."
+  ],
+  "qualification_preservation": "Stage A accepted only for fixed AD01–AD10 with authorization consumed. Stage B HOLD / NOT EXECUTED, authorization UNISSUED / UNCONSUMED. Phase 4D.1B and Track B NOT ACCEPTED. Phase 4D.2 and live inference HELD. Candidate skills remain CANDIDATE.",
+  "execution_record": "No external network, package installation, virtual environment creation, test execution, canonicalizer implementation, production store access, workload, process, VM or inference. Only bounded read-only metadata inspection and hashing of inert stored synthetic vector bytes occurred."
+}

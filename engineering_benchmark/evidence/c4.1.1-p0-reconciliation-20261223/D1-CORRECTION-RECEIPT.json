@@ -1,0 +1,64 @@
+{
+  "artifact_identity": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-VERIFICATION-RECEIPT.json",
+    "sha256": "86022d8d6fc52a3e4a2441c8872b343b4a3c09cfe155ddbf4551593bfae53737",
+    "sha256_verified_by_recomputation": true,
+    "manifest_entry_matches": true
+  },
+  "finding_id": "D1",
+  "finding_source": "Qwen4 focused P0 review",
+  "contradictory_fields": {
+    "field_a": {
+      "json_path": "$.interpreter.include_system_site_packages",
+      "value": true
+    },
+    "field_b": {
+      "json_path": "$.interpreter.pyvenv_cfg[\"include-system-site-packages\"]",
+      "value": "false"
+    },
+    "within_same_object": true
+  },
+  "direct_evidence": {
+    "method": "Read the live configuration file itself, not another receipt.",
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/pyvenv.cfg",
+    "relevant_line": "include-system-site-packages = false",
+    "observed_file": {
+      "home": "/opt/homebrew/opt/python@3.13/bin",
+      "include-system-site-packages": "false",
+      "version": "3.13.18",
+      "executable": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "command": "/opt/homebrew/opt/python@3.13/bin/python3.13 -m venv /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0"
+    }
+  },
+  "determination": {
+    "correct_value": false,
+    "basis": "The live pyvenv.cfg file is the direct evidence. Its value is false. The determination rests on that single authoritative source, not on agreement among receipts.",
+    "material_integrity_issue": false,
+    "environment_inherits_system_site_packages": false,
+    "materiality_rationale": "A true value would mean the prototype venv inherits host packages, which would invalidate the 'five approved distributions only' isolation claim. The direct evidence shows false, so the isolation claim stands. The defect is confined to a transcribed field."
+  },
+  "corroborating_receipts": [
+    {
+      "artifact": "CURRENT-ENVIRONMENT-INSPECTION-RECEIPT.json",
+      "value": "false",
+      "note": "Corroborating, not determinative."
+    },
+    {
+      "artifact": "P0-TARGETED-ENVIRONMENT-RECEIPT.json",
+      "field": "system_site_packages",
+      "value": false,
+      "note": "Corroborating, not determinative."
+    }
+  ],
+  "classification": "Transcription error in a security-relevant receipt field. The erroneous field is $.interpreter.include_system_site_packages. The correct value is false.",
+  "historical_limitations": [
+    "Corrected current-state evidence does not prove every historical configuration detail.",
+    "No venv-creation-time log or snapshot of pyvenv.cfg from the original installation instant was retained.",
+    "The original receipt was not re-run; its other recorded observations were not independently re-verified except where separately noted.",
+    "This receipt establishes the present configuration, not the configuration at the exact historical moment of installation."
+  ],
+  "original_preserved": true,
+  "original_modified": false,
+  "recorded_date": "2026-12-23",
+  "status": "D1 RECONCILED — CORRECTED VALUE FALSE CONFIRMED BY DIRECT EVIDENCE — NO MATERIAL INTEGRITY ISSUE"
+}

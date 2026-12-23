@@ -1,0 +1,126 @@
+{
+  "artifact_type": "P0-A pre-implementation readiness receipt",
+  "status": "READY FOR SEPARATE P0-A IMPLEMENTATION AUTHORIZATION",
+  "recorded_at_utc": "2026-12-23T20:27:41Z",
+  "scope": "isolated synthetic parser and typed-record component only",
+  "operator_decision": {
+    "interpreter": "CPython 3.13.18 arm64",
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "publisher_authenticity": "UNVERIFIED; prerequisite expressly superseded for this exact isolated P0 development/testing scope only",
+    "provenance_record": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/OPERATOR-INTERPRETER-PROVENANCE-DECISION.md"
+  },
+  "baseline_references": [
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2-20261221/EXECUTION-CONTRACT-V2.md",
+      "identity": "frozen V2 package manifest 857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d"
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/",
+      "identity": "partial Recovery C3 successor inventory cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/P0-SCENARIO-ASSERTION-PROJECTION-CORRECTED.json",
+      "sha256": "10dad4c0a1bafda2c3d8215404397401686d1bfb88bb67888d9e9bacf89a13c1"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+      "sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/RECONCILIATION-MANIFEST.sha256",
+      "sha256": "56cd5708c33aacf1c79f2dce653d4ffa6c91f8d6fe2b98e21114c6ad18785f2b"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/FIXTURE-ANCHOR-VERIFICATION-RECEIPT.json",
+      "sha256": "157c14552051688032620c2c5f7e3ccf68aabe6f6e5d751adff0794c8cad01a6",
+      "fixture": "REQ-NULL-01, 2512 UTF-8 bytes, SHA-256 dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/P0-SCHEMA-VALIDATION-POLICY-RESTRICTED-UTC-v2.md",
+      "sha256": "35ce3b720f5f4317fbd28ab4261393ea31ecae7e1b0dae8d922ceb1c4f7da14c"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/P0-TIMESTAMP-ACCEPTANCE-CASES.json",
+      "sha256": "985a6ad0028e70370c3ff3992b52a655c57c043555d128f72ac18e290139a5e8",
+      "cases": 19
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c3-evidence-20261223/P0-SCENARIO-ASSERTION-PROJECTION.json",
+      "status": "preserved historical C3 projection; superseded for P0-A by the corrected projection above"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/TIMESTAMP-FIELD-BINDING-TEST-SPECIFICATION.md",
+      "status": "historical specification preserved; FB-01 corrected by the successor specification in this evidence directory"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/INTERPRETER-SUPERSESSION-RECORD.md",
+      "status": "historical record preserved; publisher/signature prerequisite superseded by the explicit operator decision in this assignment"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/OPERATOR-DECISION-RECORD.md",
+      "status": "historical decisions preserved; not rewritten"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-reconciliation-20261223/QWEN4-EVALUATION-RECORD.json",
+      "sha256": "2d8f056407b61b5d697a9e452faeff485ff31c7d715d5d3cf6a0d423873de4f8"
+    },
+    {
+      "path": "prior Codex cross-model verification",
+      "status": "conversation evidence; GPT-6/Codex verifier distinct from reported Qwen4/Qwen Code author; organizational independence not established"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-operator-decision-checkpoint-preparation-20261223/TIMESTAMP-FIELD-BINDING-TEST-SPECIFICATION-CORRECTED.md",
+      "sha256": "694093fc70e08f12a023c1220196f9f2c217b2870fe8526759ca0bfb978ffa30",
+      "status": "successor corrects FB-01 rejection layer; five schema locations remain covered"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/CURRENT-ENVIRONMENT-INSPECTION-RECEIPT.json",
+      "sha256": "983d1ff76d1598496e6f490c670da2d6e691e456900c5bf84ec7e6efe9ff0ce1"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/PREFLIGHT-SEQUENCING-DEVIATION-DISPOSITION.json",
+      "sha256": "2635fe850fb71b11bf9cff72bbda8b3ec7aa2fd7020d15ca54b6fe3a237b71df",
+      "status": "historical deviation retained; not retroactively compliant"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-VERIFICATION-RECEIPT.json",
+      "sha256": "86022d8d6fc52a3e4a2441c8872b343b4a3c09cfe155ddbf4551593bfae53737"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-REQUIREMENTS-LOCK.txt",
+      "status": "five exact distributions, hash-pinned; wheel files excluded from proposed publication"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-WHEELHOUSE-INVENTORY.json",
+      "status": "archive identities and compatibility metadata retained; archive bytes excluded"
+    }
+  ],
+  "grant_scope": {
+    "path_count": 61,
+    "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/GRANT-SCOPE-FIELDS.json"
+  },
+  "implementation_readiness": "The listed parser and typed-record work has no known prerequisite blocker after this decision. A separate implementation authorization is still required.",
+  "acceptance_only_prerequisites": [
+    "Implement and verify the restricted date-time checker at all five schema locations; the corrected FB-01 oracle requires checker rejection for seconds 60.",
+    "Complete applicable canonicalization tests, including cross-implementation comparison.",
+    "Complete applicable P0 tests and independent review before P0 acceptance."
+  ],
+  "environment": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/",
+    "status": "existing environment verified in retained evidence; no environment modification occurred in this assignment",
+    "system_site_packages": false,
+    "historical_preflight_deviation": "retained; retrospective checks do not establish original preflight ordering compliance"
+  },
+  "non_authorizations": [
+    "No implementation authorization is issued by this receipt.",
+    "No production use, real-backend qualification, arbitrary generated-code execution, workload execution, or future interpreter upgrade is authorized."
+  ],
+  "timestamp_oracles": {
+    "schema_locations": 5,
+    "field_binding_cases": 10,
+    "FB_01_expected_rejection_layer": "restricted project-profile date-time checker; frozen lexical pattern accepts seconds 60",
+    "scalar_fixture_count": 19,
+    "tests_executed": false
+  }
+}

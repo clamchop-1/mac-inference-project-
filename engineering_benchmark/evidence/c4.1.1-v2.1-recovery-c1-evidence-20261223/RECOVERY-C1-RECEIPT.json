@@ -1,0 +1,115 @@
+{
+  "status": "PARTIAL RECOVERY C1 — STATIC SCENARIO ORACLE CORRECTION; V2-ORACLE-01 OPEN",
+  "baseline": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "recovery_a_receipt_sha256": "3be1e60d680a668c68fa571e753ce5b1fb41db566f599aec2150dd1417706caf",
+    "recovery_b_receipt_sha256": "64bd67f245e40fa7acf332cc9fa91f840ad7fbc533563bd62e4ae26ee8a4e0ef",
+    "recovery_b_manifest_sha256": "4f25c4c1d03fd78ad087b30eaa19f4630b3a2b16a2904b42543061de09130ee1",
+    "recovery_b_inventory_sha256": "b6b032f3432e65fd3f04598967132a5ecdb1ae7de3f34d5cadcdad632167720b",
+    "pre_c1_scenario_sha256": "e204aed984983bb46c3623ee4e2bf2030131ab87712a92eedd525c84f9ce9025"
+  },
+  "scenario_inventory": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/SCENARIO-ORACLE-INVENTORY.json",
+    "sha256": "2b4932d826990dccef94e4b4d4491629097fd04a42476c8eec7c2d940f1db70d",
+    "scenario_ids": 38,
+    "case_variants": 65,
+    "class_counts": {
+      "A": 22,
+      "B": 20,
+      "C": 11,
+      "D": 5,
+      "E": 16,
+      "F": 13,
+      "G": 3,
+      "H": 4
+    },
+    "already_complete_scenario_ids": [
+      "SC-029"
+    ],
+    "corrected_scenario_ids": [
+      "SC-001"
+    ]
+  },
+  "oracle_conventions": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/ORACLE-RECORD-CONVENTIONS.md",
+    "sha256": "f44d168fc36b2bfc32ac0325f287032bb1c3c7128c7bb1c7d0c5bdc25f15c055"
+  },
+  "correction_plan": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/SCENARIO-CORRECTION-PLAN.md",
+    "sha256": "478e383aa708eaeec649eafafd492fe613f5ec111fe5df5eee87018163c5da84"
+  },
+  "corrected_scenarios": {
+    "ids": [
+      "SC-001"
+    ],
+    "case_variant_count": 0,
+    "operation_types": [
+      "ALLOCATE",
+      "PREPARE",
+      "DISPATCH",
+      "DISPOSE"
+    ],
+    "removed_unsupported_observation": "TERMINATE",
+    "exact_record_set_comparison": true,
+    "exact_global_event_delta": true,
+    "simulator_private_and_broker_visible_facts_separated": true,
+    "removed_stale_transition_reference": "T29"
+  },
+  "modified_artifacts": {
+    "DESIGN-CONFORMANCE-SCENARIOS.json": {
+      "preserved_original_sha256": "e204aed984983bb46c3623ee4e2bf2030131ab87712a92eedd525c84f9ce9025",
+      "current_sha256": "ad10fe71d15afa06d6d9cff5bfea4f39f78c2a3044a24622762ee2e65045443a"
+    },
+    "FINDING-SCENARIO-TRACEABILITY.json": {
+      "preserved_original_sha256": "c27884d2e36eedfe281a5fd1521a8651318c5794d2e176502665df0d8d3a3fec",
+      "current_sha256": "35c5fbef6ad7cde4a2829e1e5cd3168bb4521c9694a23e4a1b69414de05431dc"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "preserved_original_sha256": "73bd975536bbee568a664f3be3974f9e9d7a7f94d67756279bdfc44c0e799d10",
+      "current_sha256": "b10c193f79bc1635a1c8581098a763805b4e22c567ee2bbcf4ad90ae2f27f2eb"
+    },
+    "README.md": {
+      "preserved_original_sha256": "f4e10f9bab503e6d76f795fe4d71b657b2088bccdd81a21e05f1c6c121b34626",
+      "current_sha256": "11497d5faf057b7c0863ceef02df3c5e5926855b304b18d4d2c48a5beb6db9f5"
+    }
+  },
+  "preservation_receipt_sha256": "d3b8d1c750b2003bd62788145d40ae5934cfd3039b2f067ff08cb0e5edb48a13",
+  "partial_manifest": {
+    "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-C1.sha256",
+    "sha256": "f6b70b36c72185f705d257bdda125afbc9dd15f4157eb7316dfe0f3b368a40cc",
+    "entries": 32,
+    "does_not_self_reference": true
+  },
+  "current_successor_inventory": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c1-evidence-20261223/UPDATED-PARTIAL-SUCCESSOR-INVENTORY-C1.json",
+    "sha256": "1a9492d40aeb0ff43f69a821bd687400f229b3a4fb8c9969b3e34d406ce3c4a1",
+    "file_count": 33,
+    "total_bytes": 629051
+  },
+  "static_verification": {
+    "json_parse": true,
+    "scenario_ids_38": true,
+    "case_variants_65": true,
+    "only_sc001_scenario_object_changed": true,
+    "sc001_record_types_exact": true,
+    "schema_field_projection_reviewed": true,
+    "references_checked": true,
+    "recovery_a_and_b_manifests_match": true,
+    "frozen_v2_unchanged": true,
+    "tests_executed": false,
+    "runtime_verified": false
+  },
+  "limitations": [
+    "SC-019, SC-021, SC-023, and SC-024 contain scenario-local contradiction or insufficient fixture detail and remain deferred; no authoritative contract change was made.",
+    "Only SC-001 operation oracle is corrected in C1; SC-029 remains complete from Recovery B.",
+    "No conformance tests, schema-validator execution, implementation, or runtime behavior was verified.",
+    "Recovery C1 is partial and not publication-authorized or independently accepted."
+  ],
+  "remaining_groups": [
+    "C2 authorization, replay, canonical, and no-operation cases",
+    "C3 interrupted, ambiguous, cancellation/timeout, and recovery cases",
+    "C4 termination/evidence-closure scenarios requiring fixture clarification",
+    "C5 evidence publication, chain recovery, capability invalidation, credential/shared-component failures",
+    "C6 future qualification scenarios"
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "base_fixture_identity": {
+    "input_utf8_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+    "note": "Exact complete schema-shaped fixture bytes are the input_representation field of REQ-NULL-01; this is not a canonical scope digest.",
+    "vector_id": "REQ-NULL-01"
+  },
+  "canonical_domain": "inspectaitrial.execution-grant-scope.v2",
+  "case_count": 31,
+  "case_count_definition": "Each concrete input represented by a vector counts once; operands in equivalence/mutation/domain comparisons count individually.",
+  "fixture_precision_additions": [
+    "UNKNOWN-01 pinned to REQ-NULL-01 and exact unknown member",
+    "ARRAY-ORDER-01 pinned to REQ-NULL-01 and exact arrays"
+  ],
+  "future_all_paths_requirement": "Acceptance must exercise all 61 authorization-bound paths from the unchanged grant-scope inventory; this artifact supplies representative direct-bound mutation, not exhaustive path coverage.",
+  "input_representation_count": 31,
+  "limitations": [
+    "No independent JCS implementation was found or acquired.",
+    "Manual exact canonical byte expectations require independent reviewer confirmation.",
+    "Stored digest values are not proof of canonical serialization.",
+    "Only DOMAIN-SEP-01 hashes are mechanically computed here, and only over their explicit stored preimage strings.",
+    "Full request fixture is complete schema-shaped declarative data; schema validator was not executed.",
+    "No production or prototype canonicalizer was created or executed."
+  ],
+  "restricted_project_domain": {
+    "arrays": "preserve order",
+    "digest": "SHA-256 over canonical domain-separated wrapper",
+    "duplicate_keys": "reject before ordinary mapping",
+    "encoding": "UTF-8",
+    "numbers": "integer only in [-9007199254740991,9007199254740991]; reject float spellings, negative zero, NaN and Infinity",
+    "objects": "RFC 8785 ordering and escaping within restricted domain",
+    "unicode": "valid scalar values only; preserve without normalization",
+    "unknown_fields": "reject by applicable closed schema"
+  },
+  "source_vector_sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+  "status": "SUCCESSOR CORRECTIONS PROPOSED — STATIC ONLY; INDEPENDENT CANONICALIZER ACCEPTANCE PENDING",
+  "supersedes": "current V2.1 CANONICAL-KNOWN-ANSWER-VECTORS.json for P0 review only; original preserved",
+  "supersedes_sha256": "64d143c434ea8e86aa7bbcedaefabba06f72147b599fda7d770ea78c53616837",
+  "vector_count": 21,
+  "vectors": [
+    {
+      "canonicalization": "only after validation and exact projection",
+      "expected_acceptance": true,
+      "expected_schema": "valid shape (format validation still applies)",
+      "expected_scope_value": null,
+      "id": "REQ-NULL-01",
+      "input_representation": "{\"contract_version\":2,\"digest_spec_version\":\"JCS-RFC8785-SHA256-DOMAIN-v1\",\"request_id\":\"11111111-1111-4111-8111-111111111111\",\"attempt_id\":\"22222222-2222-4222-8222-222222222222\",\"idempotency_key\":\"synthetic-key-0001\",\"project_id\":\"project-synthetic-1\",\"principal_id\":\"principal-synthetic-1\",\"agent\":{\"id\":\"agent-synthetic-1\",\"role\":\"validator\"},\"parent\":{\"task_id\":\"task-synthetic-1\",\"session_id\":\"session-synthetic-1\",\"sequence\":1},\"operation\":\"EXECUTE_ATTEMPT\",\"backend\":{\"backend_id\":\"simulated-broker\",\"implementation_version\":\"fixture-v1\",\"configuration_digest\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\"},\"required_capabilities\":[\"synthetic.validation\"],\"bindings\":{\"source_revision\":\"fixture-rev-1\",\"input_manifest_digest\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"executable_digest\":\"sha256:2222222222222222222222222222222222222222222222222222222222222222\",\"interpreter_identity\":{\"path\":\"/synthetic/python\",\"digest\":\"sha256:3333333333333333333333333333333333333333333333333333333333333333\",\"version\":\"3.13.18\"},\"argv\":[\"tool\",\"--check\"],\"cwd\":\"/synthetic/work\",\"environment_bindings\":{\"MODE\":\"test\"},\"writable_scopes\":[\"/synthetic/out\"],\"worker_image_digest\":\"sha256:4444444444444444444444444444444444444444444444444444444444444444\",\"isolation_policy_digest\":\"sha256:5555555555555555555555555555555555555555555555555555555555555555\",\"network_policy_id\":\"none\",\"credential_scope_id\":null,\"approved_policy_versions\":[\"policy-v1\"],\"approved_skill_versions\":[\"candidate-v1\"],\"capability_qualification_bindings\":[{\"capability_id\":\"synthetic.validation\",\"qualification_digest\":\"sha256:6666666666666666666666666666666666666666666666666666666666666666\",\"qualification_scope_digest\":\"sha256:7777777777777777777777777777777777777777777777777777777777777777\"}],\"output_constraints\":[{\"destination_id\":\"synthetic-output\",\"writable_scope_ref\":\"/synthetic/out\",\"max_bytes\":1024}]},\"limits\":{\"cpu_millis\":1000,\"memory_bytes\":1048576,\"process_count\":1,\"disk_bytes\":1048576,\"file_bytes\":262144,\"output_bytes_per_stream\":65536,\"output_bytes_total\":131072,\"wall_millis\":5000,\"project_concurrency\":1,\"agent_concurrency\":1,\"execution_budget_id\":\"budget-synthetic\",\"inference_budget_id\":null},\"authorization\":{\"grant_id\":\"33333333-3333-4333-8333-333333333333\",\"issuer_id\":\"issuer-synthetic\",\"scope_digest\":\"sha256:8888888888888888888888888888888888888888888888888888888888888888\",\"expires_at\":\"2030-01-01T00:00:00.000Z\",\"revocation_epoch\":0,\"single_use\":true}}",
+      "provenance": "execution contract schema and direct-bound scope inventory",
+      "purpose": "Complete schema-shaped request with explicitly permitted required nullable credential reference",
+      "scope_path": "/bindings/credential_scope_id",
+      "validation_layer": "strict parser + schema; semantic authority checks are separate",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": false,
+      "expected_canonical_bytes": null,
+      "expected_schema": "reject required-property omission",
+      "id": "REQ-MISSING-01",
+      "input_representation": "{\"contract_version\":2,\"digest_spec_version\":\"JCS-RFC8785-SHA256-DOMAIN-v1\",\"request_id\":\"11111111-1111-4111-8111-111111111111\",\"attempt_id\":\"22222222-2222-4222-8222-222222222222\",\"idempotency_key\":\"synthetic-key-0001\",\"project_id\":\"project-synthetic-1\",\"principal_id\":\"principal-synthetic-1\",\"agent\":{\"id\":\"agent-synthetic-1\",\"role\":\"validator\"},\"parent\":{\"task_id\":\"task-synthetic-1\",\"session_id\":\"session-synthetic-1\",\"sequence\":1},\"operation\":\"EXECUTE_ATTEMPT\",\"backend\":{\"backend_id\":\"simulated-broker\",\"implementation_version\":\"fixture-v1\",\"configuration_digest\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\"},\"required_capabilities\":[\"synthetic.validation\"],\"bindings\":{\"source_revision\":\"fixture-rev-1\",\"input_manifest_digest\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"executable_digest\":\"sha256:2222222222222222222222222222222222222222222222222222222222222222\",\"interpreter_identity\":{\"path\":\"/synthetic/python\",\"digest\":\"sha256:3333333333333333333333333333333333333333333333333333333333333333\",\"version\":\"3.13.18\"},\"argv\":[\"tool\",\"--check\"],\"cwd\":\"/synthetic/work\",\"environment_bindings\":{\"MODE\":\"test\"},\"writable_scopes\":[\"/synthetic/out\"],\"worker_image_digest\":\"sha256:4444444444444444444444444444444444444444444444444444444444444444\",\"isolation_policy_digest\":\"sha256:5555555555555555555555555555555555555555555555555555555555555555\",\"network_policy_id\":\"none\",\"approved_policy_versions\":[\"policy-v1\"],\"approved_skill_versions\":[\"candidate-v1\"],\"capability_qualification_bindings\":[{\"capability_id\":\"synthetic.validation\",\"qualification_digest\":\"sha256:6666666666666666666666666666666666666666666666666666666666666666\",\"qualification_scope_digest\":\"sha256:7777777777777777777777777777777777777777777777777777777777777777\"}],\"output_constraints\":[{\"destination_id\":\"synthetic-output\",\"writable_scope_ref\":\"/synthetic/out\",\"max_bytes\":1024}]},\"limits\":{\"cpu_millis\":1000,\"memory_bytes\":1048576,\"process_count\":1,\"disk_bytes\":1048576,\"file_bytes\":262144,\"output_bytes_per_stream\":65536,\"output_bytes_total\":131072,\"wall_millis\":5000,\"project_concurrency\":1,\"agent_concurrency\":1,\"execution_budget_id\":\"budget-synthetic\",\"inference_budget_id\":null},\"authorization\":{\"grant_id\":\"33333333-3333-4333-8333-333333333333\",\"issuer_id\":\"issuer-synthetic\",\"scope_digest\":\"sha256:8888888888888888888888888888888888888888888888888888888888888888\",\"expires_at\":\"2030-01-01T00:00:00.000Z\",\"revocation_epoch\":0,\"single_use\":true}}",
+      "provenance": "EXECUTION-CONTRACT-V2.schema.json required list",
+      "purpose": "Missing required nullable property",
+      "validation_layer": "schema",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": false,
+      "expected_canonical_bytes": null,
+      "expected_schema": "reject integer; permitted values are string or null",
+      "id": "REQ-TYPE-01",
+      "input_representation": "{\"contract_version\":2,\"digest_spec_version\":\"JCS-RFC8785-SHA256-DOMAIN-v1\",\"request_id\":\"11111111-1111-4111-8111-111111111111\",\"attempt_id\":\"22222222-2222-4222-8222-222222222222\",\"idempotency_key\":\"synthetic-key-0001\",\"project_id\":\"project-synthetic-1\",\"principal_id\":\"principal-synthetic-1\",\"agent\":{\"id\":\"agent-synthetic-1\",\"role\":\"validator\"},\"parent\":{\"task_id\":\"task-synthetic-1\",\"session_id\":\"session-synthetic-1\",\"sequence\":1},\"operation\":\"EXECUTE_ATTEMPT\",\"backend\":{\"backend_id\":\"simulated-broker\",\"implementation_version\":\"fixture-v1\",\"configuration_digest\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\"},\"required_capabilities\":[\"synthetic.validation\"],\"bindings\":{\"source_revision\":\"fixture-rev-1\",\"input_manifest_digest\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"executable_digest\":\"sha256:2222222222222222222222222222222222222222222222222222222222222222\",\"interpreter_identity\":{\"path\":\"/synthetic/python\",\"digest\":\"sha256:3333333333333333333333333333333333333333333333333333333333333333\",\"version\":\"3.13.18\"},\"argv\":[\"tool\",\"--check\"],\"cwd\":\"/synthetic/work\",\"environment_bindings\":{\"MODE\":\"test\"},\"writable_scopes\":[\"/synthetic/out\"],\"worker_image_digest\":\"sha256:4444444444444444444444444444444444444444444444444444444444444444\",\"isolation_policy_digest\":\"sha256:5555555555555555555555555555555555555555555555555555555555555555\",\"network_policy_id\":\"none\",\"credential_scope_id\":7,\"approved_policy_versions\":[\"policy-v1\"],\"approved_skill_versions\":[\"candidate-v1\"],\"capability_qualification_bindings\":[{\"capability_id\":\"synthetic.validation\",\"qualification_digest\":\"sha256:6666666666666666666666666666666666666666666666666666666666666666\",\"qualification_scope_digest\":\"sha256:7777777777777777777777777777777777777777777777777777777777777777\"}],\"output_constraints\":[{\"destination_id\":\"synthetic-output\",\"writable_scope_ref\":\"/synthetic/out\",\"max_bytes\":1024}]},\"limits\":{\"cpu_millis\":1000,\"memory_bytes\":1048576,\"process_count\":1,\"disk_bytes\":1048576,\"file_bytes\":262144,\"output_bytes_per_stream\":65536,\"output_bytes_total\":131072,\"wall_millis\":5000,\"project_concurrency\":1,\"agent_concurrency\":1,\"execution_budget_id\":\"budget-synthetic\",\"inference_budget_id\":null},\"authorization\":{\"grant_id\":\"33333333-3333-4333-8333-333333333333\",\"issuer_id\":\"issuer-synthetic\",\"scope_digest\":\"sha256:8888888888888888888888888888888888888888888888888888888888888888\",\"expires_at\":\"2030-01-01T00:00:00.000Z\",\"revocation_epoch\":0,\"single_use\":true}}",
+      "provenance": "EXECUTION-CONTRACT-V2.schema.json",
+      "purpose": "Invalid value for nullable string field",
+      "validation_layer": "schema",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "{\"a\":1,\"b\":2}",
+      "expected_relation": "same canonical bytes; same wrapper/preimage when projected value is the same",
+      "id": "JCS-ORDER-01",
+      "input_representation": "{\"b\":2,\"a\":1} versus {\"a\":1,\"b\":2}",
+      "provenance": "RFC 8785 section 3.2.3",
+      "purpose": "Object property order equivalence",
+      "validation_layer": "canonicalizer unit (not complete request)",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "{\"a\":1,\"b\":[2,3]}",
+      "expected_relation": "same canonical UTF-8, same domain-separated preimage, same SHA-256",
+      "id": "JCS-WS-01",
+      "input_representation": "{\"a\":1,\"b\":[2,3]} versus { \"a\" : 1 , \"b\" : [ 2 , 3 ] }",
+      "provenance": "RFC 8785 sections 3.2.1 and 3.2.4",
+      "purpose": "Insignificant JSON whitespace equivalence",
+      "validation_layer": "strict parser then canonicalizer unit",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "{\"😀\":2,\"\":1}",
+      "expected_relation": "supplementary U+1F600 key sorts before U+E000 under UTF-16 code units",
+      "id": "JCS-UTF16-01",
+      "input_representation": "{\"\":1,\"😀\":2}",
+      "provenance": "RFC 8785 section 3.2.3; manually specified byte form; reviewer must confirm",
+      "purpose": "UTF-16 code-unit property sorting",
+      "validation_layer": "canonicalizer unit",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "{\"s\":\"😀\"}",
+      "id": "JCS-SUPP-01",
+      "input_representation": "{\"s\":\"😀\"}",
+      "provenance": "RFC 8785 sections 3.2.2.2 and 3.2.4",
+      "purpose": "Supplementary scalar preservation",
+      "validation_layer": "canonicalizer unit",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": [
+        "{\"s\":\"é\"}",
+        "{\"s\":\"é\"}"
+      ],
+      "expected_relation": "two distinct scalar sequences and canonical byte strings; normalization forbidden",
+      "id": "JCS-NORM-01",
+      "input_representation": "{\"s\":\"é\"} versus {\"s\":\"é\"}",
+      "provenance": "RFC 8785 section 3.1",
+      "purpose": "No Unicode normalization",
+      "validation_layer": "canonicalizer unit",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "{\"s\":\"quote: \\\" slash: \\\\ controls: \\b\\t\\n\\f\\r\\u0000\\u001f\"}",
+      "id": "JCS-ESC-01",
+      "input_representation": "{\"s\":\"quote: \\\" slash: \\\\ controls: \\b\\t\\n\\f\\r\\u0000\\u001f\"}",
+      "provenance": "RFC 8785 section 3.2.2.2; exact JSON string form needs reviewer confirmation",
+      "purpose": "Quote, reverse solidus, short and remaining control escaping",
+      "validation_layer": "canonicalizer unit",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "JCS-DUP-01",
+      "input_representation": "{\"a\":1,\"a\":2}",
+      "provenance": "RFC 8785 section 3.1; RFC 8259 section 4; project fail-closed rule",
+      "purpose": "Duplicate member rejection",
+      "validation_layer": "strict parser before mapping",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "JCS-SURR-01",
+      "input_representation": "{\"s\":\"\\uD800\"}",
+      "provenance": "RFC 8785 sections 3.1 and 3.2.2.2",
+      "purpose": "Lone surrogate rejection",
+      "validation_layer": "strict parser / Unicode validity",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "JCS-UTF8-01",
+      "input_representation": "hex 7b2273223a22c0af227d",
+      "provenance": "RFC 8259 section 8.1",
+      "purpose": "Invalid UTF-8 rejection",
+      "validation_layer": "strict UTF-8 decode",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "-9007199254740991",
+      "id": "NUM-BOUND-NEG-MIN",
+      "input_representation": "-9007199254740991",
+      "provenance": "CANONICAL-ENCODING.md project safe-integer interval; not a general JCS restriction",
+      "purpose": "Project integer-range boundary case",
+      "validation_layer": "restricted JSON number parser / project numeric-domain check",
+      "verification_status": "NORMATIVE PROJECT RULE REVIEWED; FUTURE IMPLEMENTATION NOT TESTED"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": "9007199254740991",
+      "id": "NUM-BOUND-POS-MAX",
+      "input_representation": "9007199254740991",
+      "provenance": "CANONICAL-ENCODING.md project safe-integer interval; not a general JCS restriction",
+      "purpose": "Project integer-range boundary case",
+      "validation_layer": "restricted JSON number parser / project numeric-domain check",
+      "verification_status": "NORMATIVE PROJECT RULE REVIEWED; FUTURE IMPLEMENTATION NOT TESTED"
+    },
+    {
+      "expected_acceptance": false,
+      "expected_rejection": "Reject before projection and canonicalization because the absolute integer exceeds 9007199254740991.",
+      "id": "NUM-BOUND-NEG-OUT",
+      "input_representation": "-9007199254740992",
+      "provenance": "CANONICAL-ENCODING.md project safe-integer interval; not a general JCS restriction",
+      "purpose": "Project integer-range boundary case",
+      "validation_layer": "restricted JSON number parser / project numeric-domain check",
+      "verification_status": "NORMATIVE PROJECT RULE REVIEWED; FUTURE IMPLEMENTATION NOT TESTED"
+    },
+    {
+      "expected_acceptance": false,
+      "expected_rejection": "Reject before projection and canonicalization because the absolute integer exceeds 9007199254740991.",
+      "id": "NUM-BOUND-POS-OUT",
+      "input_representation": "9007199254740992",
+      "provenance": "CANONICAL-ENCODING.md project safe-integer interval; not a general JCS restriction",
+      "purpose": "Project integer-range boundary case",
+      "validation_layer": "restricted JSON number parser / project numeric-domain check",
+      "verification_status": "NORMATIVE PROJECT RULE REVIEWED; FUTURE IMPLEMENTATION NOT TESTED"
+    },
+    {
+      "expected_acceptance": false,
+      "id": "NUM-FLOAT-01",
+      "input_representation": "1.0, 1e0, -0, NaN, Infinity",
+      "provenance": "project-specific restriction; not claimed as general RFC 8785 requirement",
+      "purpose": "Unsupported numeric forms",
+      "validation_layer": "project parser",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_utf8": [
+        "[\"tool\",\"--check\"]",
+        "[\"--check\",\"tool\"]"
+      ],
+      "expected_digest_preimage_relation": "The exact canonical domain-wrapped projection preimages differ; no digest value claimed.",
+      "expected_projection_relation": "Same complete request fixture except ordered /bindings/argv values; projected arrays retain their respective order and differ.",
+      "expected_relation": "different canonical bytes and projection digests",
+      "id": "ARRAY-ORDER-01",
+      "input_representation": {
+        "base_fixture_input_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+        "base_fixture_vector_id": "REQ-NULL-01",
+        "case_a_exact_array": "[\"tool\",\"--check\"]",
+        "case_a_pointer": "/bindings/argv",
+        "case_b_exact_array": "[\"--check\",\"tool\"]",
+        "construction": "Replace only the /bindings/argv array in the base fixture with the exact arrays above."
+      },
+      "provenance": "RFC 8785 section 3.2.3 plus direct-bound argv path",
+      "purpose": "Array order preservation",
+      "validation_layer": "valid request projection/canonicalizer",
+      "verification_status": "RFC ARRAY ORDER RULE REVIEWED; FUTURE IMPLEMENTATION NOT TESTED"
+    },
+    {
+      "expected_acceptance": false,
+      "expected_schema": "reject unknown top-level property due closed object",
+      "id": "UNKNOWN-01",
+      "input_representation": {
+        "base_fixture_input_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+        "base_fixture_vector_id": "REQ-NULL-01",
+        "mutation": "Append one top-level member exactly: \"unexpected_p0\":0 (without changing any existing member)."
+      },
+      "provenance": "closed-object schema and scope inventory",
+      "purpose": "Unknown request property",
+      "validation_layer": "schema",
+      "verification_status": "SCHEMA EXPECTATION REVIEWED; FUTURE VALIDATOR NOT EXECUTED"
+    },
+    {
+      "expected_acceptance": true,
+      "expected_canonical_preimage_construction": "For each projection, canonicalize the exact production domain wrapper specified by CANONICAL-ENCODING.md. The two wrapper values differ only at the stated projected path, so their preimage byte strings must differ. No computed digest is asserted.",
+      "expected_projection_after": "The same projection with only /backend/configuration_digest changed from sha256:0000000000000000000000000000000000000000000000000000000000000000 to sha256:9999999999999999999999999999999999999999999999999999999999999999.",
+      "expected_projection_before": "The exact execution_scope_v2 projection derived from REQ-NULL-01 by the unchanged GRANT-SCOPE-FIELDS.json inventory.",
+      "expected_projection_delta": {
+        "after": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "all_other_projected_paths": "identical",
+        "before": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "path": "/backend/configuration_digest"
+      },
+      "expected_relation": "field is DIRECTLY BOUND; projected value and canonical preimage must differ; no computed scope digest supplied",
+      "expected_schema_result": {
+        "after": "valid request shape; digest string satisfies schema pattern",
+        "before": "valid request shape"
+      },
+      "id": "SCOPE-MUT-01",
+      "input_representation": {
+        "after_mutation": "Starting from the exact base input bytes, replace only the unique JSON string value sha256:0000000000000000000000000000000000000000000000000000000000000000 at /backend/configuration_digest with sha256:9999999999999999999999999999999999999999999999999999999999999999. All other bytes and values remain identical.",
+        "base_fixture_input_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+        "base_fixture_vector_id": "REQ-NULL-01"
+      },
+      "provenance": "GRANT-SCOPE-FIELDS.json direct-bound entry; complete fixture is schema-shaped",
+      "purpose": "Direct-bound backend configuration mutation changes projection and domain-separated preimage",
+      "qualification_boundary": "Schema/projection-only. Placeholder qualification fields do not establish that either configuration has a trusted or semantically matching qualification; do not infer admission or execution authority.",
+      "scope_path": "/backend/configuration_digest",
+      "validation_layer": "schema + pure execution_scope_v2 projection + canonical preimage relation; no qualification/admission validation",
+      "verification_status": "DIRECT-BOUND PATH VERIFIED; EXACT FIXTURE MUTATION PINNED; CANONICAL BYTES AWAIT INDEPENDENT REVIEW"
+    },
+    {
+      "alternate_domain": "urn:fixture:negative-test:alternate-domain",
+      "alternate_preimage_utf8": "{\"domain\":\"urn:fixture:negative-test:alternate-domain\",\"scope\":{\"a\":1,\"b\":2}}",
+      "alternate_sha256": "bbed798a9c017cf94b8ce4bd1ca7e7c7025cdfad16387248c4f0ae1944242a01",
+      "canonical_scope_bytes": "{\"a\":1,\"b\":2}",
+      "expected_acceptance": true,
+      "id": "DOMAIN-SEP-01",
+      "input_representation": "same scope object {\"a\":1,\"b\":2}; two literal wrapper strings",
+      "production_domain": "inspectaitrial.execution-grant-scope.v2",
+      "production_preimage_utf8": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"a\":1,\"b\":2}}",
+      "production_sha256": "1211ca38b4c2d0de823b5992e0c4647439afe7ad6bc9c98b74b12b1c6ee33880",
+      "provenance": "project domain-separation contract; alternate domain test-only and not authorized for production",
+      "purpose": "Production and comparative test-only domain prefixes",
+      "validation_layer": "isolated hash fixture",
+      "verification_method": "Python standard-library hashlib over the exact stored UTF-8 literals; confirms hashes of those literals only",
+      "verification_status": "MANUAL_EXPECTATION_PENDING_INDEPENDENT_REVIEW"
+    }
+  ]
+}

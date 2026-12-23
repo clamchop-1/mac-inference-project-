@@ -1,0 +1,48 @@
+{
+  "artifact_identity": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CORRECTION-CHECKPOINT-RECEIPTS.json",
+    "manifest_recorded_sha256": "80609cbed7804c91d2dbde881df93e925142f5fffe1d26836a588130ea60f2bc",
+    "original_preserved": true,
+    "original_modified": false
+  },
+  "finding_id": "D2",
+  "finding_source": "Qwen4 focused P0 review",
+  "defective_references": {
+    "locations": [
+      "$.checkpoints[\"P0-REV-02\"].successor_sha256",
+      "$.checkpoints[\"P0-REV-03\"].successor_sha256"
+    ],
+    "recorded_value": "c7671ceeb9aac8918b53e77bc004ec271e97a18260dfc4a0c96566dd44f48dd9",
+    "count_of_defective_lines": 2
+  },
+  "authoritative_identity": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+    "sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51",
+    "sha256_verified_by_recomputation": true,
+    "matches_expected_from_operator_assignment": true,
+    "matches_recorded_in_same_directory_manifest": true,
+    "matches_final_receipt_corrected_vectors_sha256": true,
+    "matches_review_handoff_table": true,
+    "vector_records": 21,
+    "input_representations": 31
+  },
+  "investigation": {
+    "question": "Does c7671cee refer to a recoverable intermediate artifact, or is it an incorrect reference?",
+    "method": "Full-workspace search for the exact digest string and for the c7671cee prefix across the entire repository, not only the evidence tree.",
+    "search_root": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+    "occurrences_of_prefix_outside_the_two_defective_lines": 0,
+    "occurrences_of_full_digest_outside_the_two_defective_lines": 0,
+    "determination": "INCORRECT REFERENCE",
+    "determination_rationale": "The digest matches no file anywhere in the repository. It appears only in the two defective lines themselves. It is self-referential: the only evidence for its existence is the claim of its existence. No intermediate artifact bearing it exists to be recovered.",
+    "provenance_invented": false,
+    "provenance_note": "The origin of this digest is NOT determined and is deliberately not guessed. No causal story is offered. It is recorded as an unexplained incorrect reference."
+  },
+  "internal_consistency_note": "The same file is inconsistent with its own directory manifest and with three other independent artifacts that all record d1390252. This is a manifest-versus-receipt divergence: the manifest protects file bytes, and the bytes are intact, but the manifest does not establish the semantic correctness of the references written inside a protected receipt.",
+  "limits": [
+    "This receipt identifies the authoritative artifact and the defective references. It does not explain how the incorrect digest was produced.",
+    "No historical receipt was modified to remove the defect; the defect remains visible in the preserved original.",
+    "The 21-vector / 31-input inventory is confirmed unchanged."
+  ],
+  "recorded_date": "2026-12-23",
+  "status": "D2 RECONCILED — c7671cee IS AN INCORRECT REFERENCE WITH NO RECOVERABLE INTERMEDIATE — AUTHORITATIVE ARTIFACT IS d1390252"
+}

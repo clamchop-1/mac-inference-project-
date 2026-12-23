@@ -1,0 +1,94 @@
+{
+  "components": [
+    {
+      "mode": "0o755",
+      "path": "/Users",
+      "resolved": "/Users",
+      "symlink": false,
+      "uid": 0
+    },
+    {
+      "mode": "0o750",
+      "path": "/Users/clamchop",
+      "resolved": "/Users/clamchop",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o755",
+      "path": "/Users/clamchop/Workspaces",
+      "resolved": "/Users/clamchop/Workspaces",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o755",
+      "path": "/Users/clamchop/Workspaces/AgentEval",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o700",
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o700",
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o700",
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o700",
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1",
+      "symlink": false,
+      "uid": 501
+    },
+    {
+      "mode": "0o700",
+      "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+      "resolved": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+      "symlink": false,
+      "uid": 501
+    }
+  ],
+  "current_account": "clamchop",
+  "current_findings": "No material owner, permission, symlink, path, or dependency-integrity problem observed. Prototype root contains only .venv-p0.",
+  "current_uid": 501,
+  "inspection_method": "Read-only lstat/path resolution, pyvenv.cfg inspection, existing pip check and package inventory; no install, deletion, or recreation.",
+  "limitation": "This is current-state inspection only. It does not satisfy or erase the pre-creation ordering omission.",
+  "status": "CURRENT ENVIRONMENT SUITABLE FOR P0 USE \u2014 HISTORICAL PREFLIGHT PROCESS DEVIATION RETAINED",
+  "venv": {
+    "installed_versions": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "pip": "26.2.2",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1"
+    },
+    "mode": "0o700",
+    "owner_uid": 501,
+    "path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+    "pip_check": "No broken requirements found.",
+    "pyvenv_cfg": {
+      "command": "/opt/homebrew/opt/python@3.13/bin/python3.13 -m venv /Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+      "executable": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+      "home": "/opt/homebrew/opt/python@3.13/bin",
+      "include-system-site-packages": "false",
+      "version": "3.13.18"
+    }
+  }
+}

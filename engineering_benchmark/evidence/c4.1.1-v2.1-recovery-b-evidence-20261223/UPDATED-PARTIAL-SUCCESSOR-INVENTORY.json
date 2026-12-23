@@ -1,0 +1,301 @@
+{
+  "status": "PARTIAL_RECOVERY_B_SUCCESSOR_INVENTORY_NOT_FOR_PUBLICATION",
+  "publication_authorized": false,
+  "successor": "c4.1.1-unified-execution-contract-broker-design-v2.1-20261223",
+  "manifest_name": "V2.1-MANIFEST-RECOVERY-B.sha256",
+  "manifest_sha256": "4f25c4c1d03fd78ad087b30eaa19f4630b3a2b16a2904b42543061de09130ee1",
+  "files": [
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BACKEND-CAPABILITIES.schema.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BACKEND-CAPABILITIES.schema.json",
+      "file_type": "regular",
+      "size_bytes": 7999,
+      "sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+      "git_blob_sha1": "3a524532a8bb81d0d5d8f9dbe19d1640f26927bb",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BROKER-STATE-MACHINE-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BROKER-STATE-MACHINE-V2.md",
+      "file_type": "regular",
+      "size_bytes": 10424,
+      "sha256": "ac36a344e2b296cd98b6636f8b3a7ad2a83feb2874437a2c6e4620e11f67a359",
+      "git_blob_sha1": "ee62d88d4ddeff7b05e54e0419f5b3cfd991e800",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANDIDATE-LESSONS-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANDIDATE-LESSONS-V2.md",
+      "file_type": "regular",
+      "size_bytes": 5638,
+      "sha256": "20d3698f02db207152f440bea9a575318c63b329a9212b58fc7d315029b86c80",
+      "git_blob_sha1": "ccb2ecca4fb48bc9466719a7b568619aad5158cb",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-ENCODING.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-ENCODING.md",
+      "file_type": "regular",
+      "size_bytes": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+      "git_blob_sha1": "067468a241f1d6e0445a1e9307656f73a3267e2e",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-KNOWN-ANSWER-VECTORS.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-KNOWN-ANSWER-VECTORS.json",
+      "file_type": "regular",
+      "size_bytes": 5835,
+      "sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+      "git_blob_sha1": "dd540bce325755302e02c42bff301f7adbdc588f",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CHANGES-FROM-V1.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CHANGES-FROM-V1.md",
+      "file_type": "regular",
+      "size_bytes": 2084,
+      "sha256": "f6dc56d3a06014c2910690540ff3a65921e08d6529be8d8761d10c44f69b060a",
+      "git_blob_sha1": "cf785d0d57aca86a0a7060afc569308c049db956",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "file_type": "regular",
+      "size_bytes": 314393,
+      "sha256": "e204aed984983bb46c3623ee4e2bf2030131ab87712a92eedd525c84f9ce9025",
+      "git_blob_sha1": "0b38747a53b56c83f588936365c00c7369c06dc9",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-MANIFEST.sha256",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/DESIGN-MANIFEST.sha256",
+      "file_type": "regular",
+      "size_bytes": 2121,
+      "sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+      "git_blob_sha1": "d6cc66a2038df4d0122a4768abc02baf5052d57d",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EVIDENCE-AND-RECOVERY-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EVIDENCE-AND-RECOVERY-V2.md",
+      "file_type": "regular",
+      "size_bytes": 10598,
+      "sha256": "1ab0065327749054c6afdefade0b4e80ec114f06cd448e16f08cb9017da3ea61",
+      "git_blob_sha1": "c7af253c5eeae42bd4b39ef974604e341ebb1023",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.md",
+      "file_type": "regular",
+      "size_bytes": 8248,
+      "sha256": "3596542e15571d40e9b1b7ea1bde0cf2bb1665db778054efd4d4cc076ed365de",
+      "git_blob_sha1": "4261c38231d16a5c8e0aca67a75e994fd0aa4bb8",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.schema.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.schema.json",
+      "file_type": "regular",
+      "size_bytes": 18828,
+      "sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+      "git_blob_sha1": "dfae60f8e32fcef577274bd6f6d4821b03cd874b",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXTERNAL-OPERATION-PROTOCOL.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXTERNAL-OPERATION-PROTOCOL.md",
+      "file_type": "regular",
+      "size_bytes": 9421,
+      "sha256": "b44dda1a5bdfc83c00bf34ac6188b980d7cccf47c912148a3f51f2f8f206b746",
+      "git_blob_sha1": "93521caeaff4602b25452fe2ce3d505db2515683",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FAILURE-RECOVERY-MATRIX-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FAILURE-RECOVERY-MATRIX-V2.md",
+      "file_type": "regular",
+      "size_bytes": 10775,
+      "sha256": "ad4e1fad1d2e764788f852a8d4b806723fcff886f7fd55f41c5cda1c1a82e98f",
+      "git_blob_sha1": "6f2c3465e7db3a80478d3cc584baee196bc337e5",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FINDING-SCENARIO-TRACEABILITY.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/FINDING-SCENARIO-TRACEABILITY.json",
+      "file_type": "regular",
+      "size_bytes": 42054,
+      "sha256": "c27884d2e36eedfe281a5fd1521a8651318c5794d2e176502665df0d8d3a3fec",
+      "git_blob_sha1": "0b2328be7dd2baae4759ddd6907d81f0e568ab31",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/GRANT-SCOPE-FIELDS.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/GRANT-SCOPE-FIELDS.json",
+      "file_type": "regular",
+      "size_bytes": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+      "git_blob_sha1": "2cc89bb9808bc1166e4655ab71b3c0f41d1f5bc0",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/OPEN-DECISIONS-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/OPEN-DECISIONS-V2.md",
+      "file_type": "regular",
+      "size_bytes": 4868,
+      "sha256": "7e78aa6a72667b5f945104d2d65865fe6c1b4ea376c71b32ba9e4efc887289c6",
+      "git_blob_sha1": "6ebf5d5d8e419c2bb30375d248dc153ddf7b3683",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/P0-ASSIGNMENT-V2.1.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/P0-ASSIGNMENT-V2.1.md",
+      "file_type": "regular",
+      "size_bytes": 3381,
+      "sha256": "2d92e8dcaa4d90ea988358abc2bdb48931d51114a17bfc48dc7c1cd4d3e004ef",
+      "git_blob_sha1": "afdfebe4a6897bbf9fdcb92f85a9a3aaface9403",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/QUALIFICATION-ROADMAP-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/QUALIFICATION-ROADMAP-V2.md",
+      "file_type": "regular",
+      "size_bytes": 5684,
+      "sha256": "5ffc4b8556b4be27495bfc10f89ea9ba7222cfd386245f22a67141f89a06203b",
+      "git_blob_sha1": "99482fba45f72ca80ddada4771f8b76724819c9e",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/README.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/README.md",
+      "file_type": "regular",
+      "size_bytes": 6421,
+      "sha256": "f4e10f9bab503e6d76f795fe4d71b657b2088bccdd81a21e05f1c6c121b34626",
+      "git_blob_sha1": "592e4898f9a02bdf5161acce358b67db2bced976",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/REVIEW-FINDING-CLOSURE.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/REVIEW-FINDING-CLOSURE.json",
+      "file_type": "regular",
+      "size_bytes": 7989,
+      "sha256": "73bd975536bbee568a664f3be3974f9e9d7a7f94d67756279bdfc44c0e799d10",
+      "git_blob_sha1": "f6321ca1f691730845290033e4ca11d750e847e1",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/SIMULATED-PROTOTYPE-SPECIFICATION.md",
+      "file_type": "regular",
+      "size_bytes": 15208,
+      "sha256": "762ba68e02c544f22d0840e751c02be5c5b6bd453cb2f08e6d04e66161d81af1",
+      "git_blob_sha1": "8446456480932f8314bcb5dc93111f3cf1c051fb",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-DIMENSIONS.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-DIMENSIONS.json",
+      "file_type": "regular",
+      "size_bytes": 11115,
+      "sha256": "2e010d1c54b552326493fb40c4bdc164e0ce45efdc75b137badd823c3066296e",
+      "git_blob_sha1": "643b529d6afd97703ac0062a53947e3074d03e51",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-INVARIANTS.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-INVARIANTS.md",
+      "file_type": "regular",
+      "size_bytes": 7109,
+      "sha256": "5f5fa9c214095fd2a5bfc48be1612de1c8c85a8c68a6ec84fc0c9a20fc32884e",
+      "git_blob_sha1": "0db2220f54c68d65017286bc1b7bb6de969a8895",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-TRANSITIONS.json",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATE-TRANSITIONS.json",
+      "file_type": "regular",
+      "size_bytes": 42208,
+      "sha256": "e4ce7704f8a221f4bfad10da6da834eeb6a1a59b3e5e0c599f674237575e0114",
+      "git_blob_sha1": "0dab7dd9fa8e7f54e1c4699bc83a591aee68b30d",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATIC-CONSISTENCY-REPORT.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/STATIC-CONSISTENCY-REPORT.md",
+      "file_type": "regular",
+      "size_bytes": 5580,
+      "sha256": "839e269c225bb17a0c4a2da364fd51724e8c3422d96d92b78e5f712bb44eb221",
+      "git_blob_sha1": "51c106a122b1d712c4ab2953a7001e8347a9bc81",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/THREAT-MODEL-V2.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/THREAT-MODEL-V2.md",
+      "file_type": "regular",
+      "size_bytes": 9316,
+      "sha256": "155e894a209fa188ecf5bbdb3cd91a5992ebaa69cf9ad8c923cab87f506e027f",
+      "git_blob_sha1": "fedad843c16215b4af5b0376b8b6d14df81bcff0",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-CHANGELOG.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-CHANGELOG.md",
+      "file_type": "regular",
+      "size_bytes": 2177,
+      "sha256": "da1db428827d718cbafd263a21c4d2fa63d3ea3d2317961d19441695d8e15865",
+      "git_blob_sha1": "30c65df9da32e089565c160b44f4cd13033272fa",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-IMPLEMENTATION-PREREQUISITES.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-IMPLEMENTATION-PREREQUISITES.md",
+      "file_type": "regular",
+      "size_bytes": 4950,
+      "sha256": "8e3f3d988ad143ba6895b6f9cf22ab25610489b81b7e7e5a18bedca7b6dd7c41",
+      "git_blob_sha1": "8480a3ba2f7ef746645c88a8ad359fff55278fc9",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-A.sha256",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-A.sha256",
+      "file_type": "regular",
+      "size_bytes": 2763,
+      "sha256": "4eb8ec532ff8be3f218cb180e91c1a36c4847e5b58fd03bc81dcac903ae463d0",
+      "git_blob_sha1": "11276b9511cb241fc978e1de8d246b1fe64ab2d4",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-B.sha256",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-B.sha256",
+      "file_type": "regular",
+      "size_bytes": 2861,
+      "sha256": "4f25c4c1d03fd78ad087b30eaa19f4630b3a2b16a2904b42543061de09130ee1",
+      "git_blob_sha1": "4bc6632140d66a96079176a599617a144470e4c4",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST.sha256",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST.sha256",
+      "file_type": "regular",
+      "size_bytes": 2676,
+      "sha256": "846f2dc3d411ada2d49837eb77ef471d764660c589e83c4aaf847f67f244d29a",
+      "git_blob_sha1": "0c6ce17a0c29558cb31b41f74e965ba725b08e9f",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    },
+    {
+      "canonical_source_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-REVIEW-HANDOFF.md",
+      "repository_relative_destination": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-REVIEW-HANDOFF.md",
+      "file_type": "regular",
+      "size_bytes": 2471,
+      "sha256": "7ef4a394f9e67a4a3a6133a277ea421690a721fbe186b73aa2f23e7da8d40a86",
+      "git_blob_sha1": "1495b15b636cc6525df7531e2d44a84664a5ee87",
+      "inclusion_rationale": "current partial V2.1 Recovery B successor inventory; publication not authorized"
+    }
+  ],
+  "file_count": 32,
+  "total_bytes": 602872,
+  "deletions": 0,
+  "unexpected_path_count": 0
+}

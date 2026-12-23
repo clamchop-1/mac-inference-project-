@@ -1,0 +1,128 @@
+{
+  "status": "PARTIAL RECOVERY C2 — STATIC SCENARIO ORACLE CORRECTIONS; V2-ORACLE-01 OPEN",
+  "baseline": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "c1_receipt_sha256": "a66fff2245f59fea5b41d548a1eeee5e7f037c4e8ef6b64535dfdc8fdfdc1804",
+    "c1_scenario_inventory_sha256": "2b4932d826990dccef94e4b4d4491629097fd04a42476c8eec7c2d940f1db70d",
+    "c1_plan_sha256": "478e383aa708eaeec649eafafd492fe613f5ec111fe5df5eee87018163c5da84",
+    "c1_oracle_conventions_sha256": "f44d168fc36b2bfc32ac0325f287032bb1c3c7128c7bb1c7d0c5bdc25f15c055",
+    "c1_manifest_sha256": "f6b70b36c72185f705d257bdda125afbc9dd15f4157eb7316dfe0f3b368a40cc",
+    "c1_successor_inventory_sha256": "1a9492d40aeb0ff43f69a821bd687400f229b3a4fb8c9969b3e34d406ce3c4a1",
+    "c1_scenario_artifact_sha256": "ad10fe71d15afa06d6d9cff5bfea4f39f78c2a3044a24622762ee2e65045443a"
+  },
+  "internal_group_receipts": {
+    "C2-A_current": "039a2a7c0077fed61f8996303a5fc58f6ec071802ed94c6239c5bacc7690918e",
+    "C2-A_reassessment_addendum": "3364d449dce253e230cb01b08c2f644658cc3970af0fea794b17d03ecaaa966a",
+    "C2-A_initial_preserved": "4e1b1e55669244e858c74ba54c84e5f8cef9567d08554af7111d77444af26c86",
+    "C2-B-C": "b7dababb36cc1e5a546fca2bd0074d4acbb7f5c0d835bd8e03cfc9c0d4e9d7fa"
+  },
+  "preservation_receipt_sha256": "f53053cc3e70e5e717285ec75d2e7f261574a10f26270393677933ac1c401d88",
+  "scenario_ids_touched": [
+    "SC-002",
+    "SC-005",
+    "SC-011",
+    "SC-017"
+  ],
+  "complete_scenario_ids": [
+    "SC-001",
+    "SC-002",
+    "SC-011",
+    "SC-017",
+    "SC-029"
+  ],
+  "partial_scenario_ids": [
+    "SC-005"
+  ],
+  "complete_case_variant_ids": [
+    "SC-002-A",
+    "SC-002-B",
+    "SC-002-C",
+    "SC-005-A",
+    "SC-005-B"
+  ],
+  "deferred_case_variant_ids": [
+    "SC-005-C"
+  ],
+  "complete_case_variant_count": 5,
+  "total_scenario_ids": 38,
+  "total_case_variants": 68,
+  "remaining_incomplete_or_deferred_scenario_count": 33,
+  "scenario_inventory": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/SCENARIO-ORACLE-INVENTORY-C2-FINAL.json",
+    "sha256": "d85d90bf16f9409fbc6b1f0be59d28514744c959f9c9ea4c4e82d2b23d334f1a"
+  },
+  "correction_plan": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/SCENARIO-CORRECTION-PLAN-C2-B.md",
+    "sha256": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75"
+  },
+  "modified_artifacts": {
+    "DESIGN-CONFORMANCE-SCENARIOS.json": {
+      "before_sha256": "ad10fe71d15afa06d6d9cff5bfea4f39f78c2a3044a24622762ee2e65045443a",
+      "current_sha256": "f00cc974b25f9f09c46ab06796ca951d552cea3969595c2b91b9f457a91eb58d"
+    },
+    "FINDING-SCENARIO-TRACEABILITY.json": {
+      "before_sha256": "35c5fbef6ad7cde4a2829e1e5cd3168bb4521c9694a23e4a1b69414de05431dc",
+      "current_sha256": "c13d9ed172c8e6b4bcfa5f1e3f7bd6f8d7ec916d124252776148485886cdace9"
+    },
+    "REVIEW-FINDING-CLOSURE.json": {
+      "before_sha256": "b10c193f79bc1635a1c8581098a763805b4e22c567ee2bbcf4ad90ae2f27f2eb",
+      "current_sha256": "9a54dca7e6797f840f253cc07758d3bd406b90f17d8e42d982f9eae8192c9b86"
+    },
+    "README.md": {
+      "before_sha256": "11497d5faf057b7c0863ceef02df3c5e5926855b304b18d4d2c48a5beb6db9f5",
+      "current_sha256": "136cae3aa8cc9b138c8f9f056e232c062330ebd34e0c402ba07b5653cfccab8a"
+    }
+  },
+  "partial_manifest": {
+    "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/V2.1-MANIFEST-RECOVERY-C2.sha256",
+    "sha256": "fd70354ad7447073bff6252b29d95e78d9a8850d9f1624e78ede3c9873b7f77b",
+    "entries": 33,
+    "self_reference": false
+  },
+  "successor_inventory": {
+    "path": "engineering_benchmark/evidence/c4.1.1-v2.1-recovery-c2-evidence-20261223/UPDATED-PARTIAL-SUCCESSOR-INVENTORY-C2.json",
+    "sha256": "2b263f218503487eea10c94857a48bb03a0c3298e5134f9900eeb4f805b38427",
+    "file_count": 34,
+    "total_bytes": 652179
+  },
+  "static_verification": {
+    "json_parse": true,
+    "38_scenario_ids": true,
+    "68_case_variants": true,
+    "only_authorized_scenario_objects_changed": [
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017"
+    ],
+    "preserved_scenarios": [
+      "SC-001",
+      "SC-029",
+      "SC-004",
+      "SC-018",
+      "SC-020",
+      "SC-021",
+      "SC-019",
+      "SC-023",
+      "SC-024"
+    ],
+    "operation_and_event_oracles_reviewed": true,
+    "references_resolve": true,
+    "authoritative_contract_and_state_artifacts_unchanged": true,
+    "frozen_v2_manifest_entries_verified": true,
+    "implementation_execution_pass_independent_acceptance": false
+  },
+  "remaining_ambiguities": [
+    "SC-005-C: contract prose requires project authorization before lookup/response; T01 caller authentication and request/attempt insertion does not specify that boundary. Exact durable request state and event are unverified.",
+    "SC-003 admission-guard denial event; SC-006 concurrent loser identity/audit outcome; SC-007 cross-project denial persistence/event behavior.",
+    "SC-008 and SC-009 canonical input-to-request/event mapping; SC-010 exact per-path mutation fixtures; SC-012 conflict audit representation; SC-015 retained record identities.",
+    "SC-014 and SC-016 pre-existing operation records and per-attempt event ordering.",
+    "SC-019, SC-021, SC-023, and SC-024 scenario-local state/trigger inconsistencies remain deferred."
+  ],
+  "proposed_next_groups": [
+    "C3-A: clarify/resolve SC-005-C plus inspect SC-003/006/007/008/009/010/012/015; complete only where existing semantics fully determine exact event/state.",
+    "C3-B: complete exact record oracles for SC-004, SC-018, SC-020, and SC-021 only after variant-state conflict resolution; preserve Recovery A.",
+    "C3-C: inspect SC-014 and SC-016 only with explicit existing-operation fixtures; otherwise defer.",
+    "Later groups: SC-022/038 acknowledgements/restart, evidence interruption and termination scenarios, capability/credential cases, and future qualifications."
+  ]
+}

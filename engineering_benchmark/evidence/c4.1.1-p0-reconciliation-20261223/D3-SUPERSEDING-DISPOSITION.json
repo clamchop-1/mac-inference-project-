@@ -1,0 +1,63 @@
+{
+  "supersedes_status_claim": {
+    "artifact": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/ENVIRONMENT-PREFLIGHT-RECEIPT.json",
+    "sha256": "4679e3dbe4c582f9c2bea6bccb938b3c309c424096063bf9bac122c8463b17b6",
+    "superseded_claim": "PREFLIGHT PASSED BEFORE ENVIRONMENT WRITE",
+    "original_preserved": true,
+    "original_modified": false
+  },
+  "finding_id": "D3",
+  "finding_source": "Qwen4 focused P0 review",
+  "five_distinct_states": {
+    "partial_preflight_performed_before_creation": {
+      "status": "CONFIRMED",
+      "checks": [
+        "verified account",
+        "canonical workspace path",
+        "interpreter identity",
+        "engineering_benchmark parent owner and mode",
+        "target absence",
+        "relevant environment variable names",
+        "lock hash",
+        "wheel hashes"
+      ]
+    },
+    "required_checks_omitted_before_creation": {
+      "status": "CONFIRMED OMITTED",
+      "checks": [
+        "individual owner/mode and symlink inspection for every ancestor component between /Users and the workspace"
+      ]
+    },
+    "retrospective_checks_performed_after_creation": {
+      "status": "PERFORMED",
+      "artifact": "ENVIRONMENT-PREFLIGHT-RECONCILIATION.json",
+      "sha256": "96eaad544dc3418d0ab078b1e25eec578d0ab0caa8db1d5119df802ddbd2f807",
+      "result": "Full nine-component chain inspected. /Users root-owned 0755. All remaining components clamchop UID 501. Workspace and engineering_benchmark mode 0700. No symlink components found.",
+      "evidentiary_weight": "Retrospective. Establishes current state only."
+    },
+    "historical_procedural_nonconformance": {
+      "status": "RETAINED AND UNRESOLVED",
+      "disposition": "The required ordering was not met at the time. This is a real nonconformance and is not excused by a clean retrospective result.",
+      "cannot_be_cured_by": [
+        "a passing retrospective inspection",
+        "recreating the environment to repeat the checks",
+        "the operator environment-retention approval in OPERATOR-DECISION-RECORD.md"
+      ]
+    },
+    "current_environment_suitability": {
+      "status": "SUITABLE",
+      "basis": "Verified current configuration, ownership, permissions, approved distribution versions, disabled system-site-packages, and clean pip check.",
+      "scope": "Present state only."
+    }
+  },
+  "superseding_status": "PREFLIGHT PARTIALLY PASSED BEFORE ENVIRONMENT WRITE — REQUIRED ANCESTOR-CHAIN CHECKS OMITTED BEFORE CREATION, COMPLETED RETROSPECTIVELY WITH NO UNEXPECTED RESULT — HISTORICAL PROCESS NONCONFORMANCE RETAINED — CURRENT ENVIRONMENT SUITABLE",
+  "replacement_of_overstated_claim": {
+    "overstatement": "The prior status line 'PREFLIGHT PASSED BEFORE ENVIRONMENT WRITE' asserts unqualified pre-write compliance.",
+    "correction": "Preflight was partial before the write. The unqualified 'passed' wording was inaccurate and is superseded by the five-state breakdown above.",
+    "concession": "The prior reconciliation record did disclose the ordering omission. The defect was in the preflight receipt's own status line, which was not reconciled with that disclosure."
+  },
+  "environment_not_recreated": true,
+  "history_not_rewritten": true,
+  "recorded_date": "2026-12-23",
+  "status": "D3 RECONCILED — FIVE STATES DISTINGUISHED — HISTORICAL NONCONFORMANCE RETAINED"
+}

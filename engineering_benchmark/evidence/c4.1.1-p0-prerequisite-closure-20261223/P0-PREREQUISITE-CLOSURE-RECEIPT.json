@@ -1,0 +1,167 @@
+{
+  "acquisition": {
+    "dependency_closure": "complete for declared core dependencies on CPython 3.13.18; typing-extensions marker inactive; optional format extras not selected",
+    "lock": "complete; exact five packages and hashes",
+    "package_code_executed": false,
+    "packages_installed": false,
+    "source_distributions": 0,
+    "venv_created": false,
+    "wheel_count": 5,
+    "wheel_sha256_values_match_official_pypi": true
+  },
+  "baseline": {
+    "c3_inventory": {
+      "bytes": 664495,
+      "case_variants": 69,
+      "failure_recovery_entries": 27,
+      "files": 35,
+      "grant_scope_paths": 61,
+      "invariants": 27,
+      "manifest_entries": 34,
+      "scenario_ids": 38,
+      "transitions": 35
+    },
+    "c3_receipt_sha256": "c97b3dacbf66bb25ab5c58ffe6a52d06d10a7917e497cf5bcf7c3fc4e7ebee6e",
+    "c3_successor_inventory_sha256": "cd2cb2634fa35412cd55bb366986564d12294e5103110f637310ef97d710b9bd",
+    "c3_supplemental_manifest_sha256": "913f966ceddcd04596077b54141bedd5ef7a6ea2224d2c01ce4f7e16a3c47585",
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "original_vectors_sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+    "prior_prerequisite_manifest_sha256": "7b71a960e24cd3488ba370230753b4ea6b7e482613238c52693ddb1e6fced333",
+    "prior_prerequisite_receipt_sha256": "998e222f049e50729af16a276c272f20d057364f7848b7957eab22b8fbe9a9ff"
+  },
+  "canonicalization": {
+    "acceptance": "pending focused independent review",
+    "domain_fixture_hashes": "SHA-256 computed over explicit stored literals only",
+    "independent_jcs_implementation": "not available/acquired; manual canonical serialization expectations require independent reviewer confirmation",
+    "original_vectors_preserved": true,
+    "rfc_source_sha256": {
+      "rfc8259": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "rfc8785": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240"
+    },
+    "successor_vector_count": 18
+  },
+  "evidence_files": [
+    {
+      "path": "CANONICAL-KNOWN-ANSWER-VECTORS-SUCCESSOR.json",
+      "sha256": "64d143c434ea8e86aa7bbcedaefabba06f72147b599fda7d770ea78c53616837",
+      "size_bytes": 19706
+    },
+    {
+      "path": "CANONICAL-VECTOR-CORRECTION-REPORT.md",
+      "sha256": "3cd20f2c5fe867d8af70358b419ccf91813a422756da6f5770ad9b55afd46db3",
+      "size_bytes": 4687
+    },
+    {
+      "path": "P0-DEPENDENCY-CLOSURE.json",
+      "sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+      "size_bytes": 2328
+    },
+    {
+      "path": "P0-FIXTURE-BOUNDARY-POLICY-SUCCESSOR.md",
+      "sha256": "be54d59dce02b0c9e095d6c35b000961308c8395f58177cdf562e3b703fa561b",
+      "size_bytes": 2051
+    },
+    {
+      "path": "P0-FOCUSED-REVIEW-HANDOFF.md",
+      "sha256": "a8b44c101784e451237f0e84213db02e0f723364f1a46cac8aeea327fe39f343",
+      "size_bytes": 1883
+    },
+    {
+      "path": "P0-IMPLEMENTATION-ASSIGNMENT.md",
+      "sha256": "f1befb8925a260c57f1566fc9ee3efcb306c61cbcf3d21a9d88d2febb27f06b7",
+      "size_bytes": 2223
+    },
+    {
+      "path": "P0-INTERPRETER-VERIFICATION.json",
+      "sha256": "29b50a79356e1a8ded3bc09bc22f40e4fc087d3b08d235a39bda8346b345deca",
+      "size_bytes": 1133
+    },
+    {
+      "path": "P0-OFFLINE-INSTALLATION-PROCEDURE.md",
+      "sha256": "a71ea6dcd6385315234109f723c0133f44a5d6e30dfe5d5833abcefa4f6d36fc",
+      "size_bytes": 1169
+    },
+    {
+      "path": "P0-REQUIREMENTS-LOCK.txt",
+      "sha256": "db49b9a5f8db0122ef4eaeec2b88e079192e74797135fc15e19c271a3a349237",
+      "size_bytes": 728
+    },
+    {
+      "path": "P0-SCHEMA-VALIDATION-POLICY.md",
+      "sha256": "508ef5f8f37f42431eb7c9242cccf60c6d447229dc42a5ff53b69cf4a9a66e7a",
+      "size_bytes": 2028
+    },
+    {
+      "path": "P0-WHEELHOUSE-INVENTORY.json",
+      "sha256": "79a08155bddee353b54bc22a6cdb1738210f954bd3df31b4845d908d0233da2c",
+      "size_bytes": 5616
+    },
+    {
+      "path": "RFC-SOURCE-INVENTORY.json",
+      "sha256": "0309be51dcc745020c2f04e38a1e72ee3c3a1e0d91b22511a0b27daf955f00ef",
+      "size_bytes": 3713
+    },
+    {
+      "path": "rfc-source/rfc8259.txt",
+      "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "size_bytes": 28360
+    },
+    {
+      "path": "rfc-source/rfc8785.txt",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "size_bytes": 41879
+    },
+    {
+      "path": "wheelhouse/attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "size_bytes": 67548
+    },
+    {
+      "path": "wheelhouse/jsonschema-4.26.0-py3-none-any.whl",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "size_bytes": 90630
+    },
+    {
+      "path": "wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "size_bytes": 18437
+    },
+    {
+      "path": "wheelhouse/referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "size_bytes": 26766
+    },
+    {
+      "path": "wheelhouse/rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858",
+      "size_bytes": 340514
+    }
+  ],
+  "fixture_policy": {
+    "fixture_tree_created": false,
+    "future_source_root_exists": false,
+    "future_venv_exists": false,
+    "owner": "clamchop UID 501, proposed subject to operator approval",
+    "temporary_parent_exists": false
+  },
+  "historical_c2_discrepancy": {
+    "actual_plan_sha256": "8d9a2e6a5f3124b3d46a845013d41e1d5ef3bcda4abc440c0af12ddabf1ced75",
+    "finding": "transcription error in prior C3 receipt; preserved C2 plan itself and C2 receipt agree",
+    "historical_receipts_modified": false
+  },
+  "interpreter": {
+    "architecture": "arm64",
+    "path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "version": "3.13.18"
+  },
+  "limitations": [
+    "No schema validator was executed.",
+    "No independent JCS implementation was acquired; exact canonical outputs remain pending review.",
+    "No venv or package installation occurred.",
+    "No P0 implementation or tests were created or run.",
+    "Full V2.1 successor remains partial and is neither frozen nor accepted."
+  ],
+  "recorded_date": "2026-12-23",
+  "status": "P0 PREREQUISITE ACQUISITION COMPLETE \u2014 FOCUSED REVIEW PENDING"
+}

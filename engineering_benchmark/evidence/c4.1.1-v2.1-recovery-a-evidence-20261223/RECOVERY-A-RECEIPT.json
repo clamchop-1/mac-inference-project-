@@ -1,0 +1,157 @@
+{
+  "status": "CORRECTION PROPOSED \u2014 STATIC RECONCILIATION COMPLETE",
+  "scope": "Recovery A: V2-REV-01 and V2-RETRY-01 only; no finding independently closed",
+  "baseline_identities_verified": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "partial_v2_1_manifest_sha256": "846f2dc3d411ada2d49837eb77ef471d764660c589e83c4aaf847f67f244d29a",
+    "original_change_record_sha256": "5722b9e19ea135bec8815ecf4ad5d9a0a5733e1fbe442b1602e2a56012184dcb",
+    "original_inventory_sha256": "27ddf8f4117fba8aa9ce44d057dd701a0a494f78de2ce4b238b14dd73025fc5c"
+  },
+  "frozen_v2": {
+    "files": 24,
+    "manifest_entries": 23,
+    "bytes": 416555,
+    "all_manifest_entries_verified": true,
+    "modified": false
+  },
+  "previous_partial_manifest_preserved_at": "prior-partial-V2.1-MANIFEST.sha256",
+  "previous_partial_manifest_sha256": "846f2dc3d411ada2d49837eb77ef471d764660c589e83c4aaf847f67f244d29a",
+  "recovery_a_manifest": {
+    "name": "V2.1-MANIFEST-RECOVERY-A.sha256",
+    "entries": 30,
+    "sha256": "4eb8ec532ff8be3f218cb180e91c1a36c4847e5b58fd03bc81dcac903ae463d0",
+    "label": "PARTIAL RECOVERY A CHECKPOINT; not final acceptance"
+  },
+  "modified_artifacts": [
+    {
+      "path": "STATE-TRANSITIONS.json",
+      "preserved_original_sha256": "9257b172e6d8264e74673a3bdac8facd951a96ffe3acc858766bcccb6326e835",
+      "current_sha256": "e4ce7704f8a221f4bfad10da6da834eeb6a1a59b3e5e0c599f674237575e0114",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "STATE-DIMENSIONS.json",
+      "preserved_original_sha256": "a52737e0a3fa8676370581476aa0fdd9e5e889a85aff03dcc8767afe120f754c",
+      "current_sha256": "2e010d1c54b552326493fb40c4bdc164e0ce45efdc75b137badd823c3066296e",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "STATE-INVARIANTS.md",
+      "preserved_original_sha256": "332e550ed61202a12e0dd78572b3d0ac1bf8aa7646591d178c582aec7c3f247b",
+      "current_sha256": "5f5fa9c214095fd2a5bfc48be1612de1c8c85a8c68a6ec84fc0c9a20fc32884e",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "EXTERNAL-OPERATION-PROTOCOL.md",
+      "preserved_original_sha256": "b6defb609cc35d847b1319a4edc245627487eafda454c83f5c02afa76c732d04",
+      "current_sha256": "b44dda1a5bdfc83c00bf34ac6188b980d7cccf47c912148a3f51f2f8f206b746",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "BROKER-STATE-MACHINE-V2.md",
+      "preserved_original_sha256": "1e834d981fb01b97d188d04086ecc9ca356eda011a40f9d97d834ef1e3a74aaa",
+      "current_sha256": "ac36a344e2b296cd98b6636f8b3a7ad2a83feb2874437a2c6e4620e11f67a359",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "EXECUTION-CONTRACT-V2.md",
+      "preserved_original_sha256": "42856c60220c6461bb0061b0d7d886326e661aeac274facb55900f882f16fde1",
+      "current_sha256": "879a46acda1f942ac15c4499e3d7eb6ea3738599dbcf3a12be5470bf9dcd1832",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "EXECUTION-CONTRACT-V2.schema.json",
+      "preserved_original_sha256": "2698781572215ff37c9c5da85526ab63ca467863b632ae374a5b56e45195b065",
+      "current_sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "FAILURE-RECOVERY-MATRIX-V2.md",
+      "preserved_original_sha256": "5ffaa3cc60b250e9fa6d6cfe37b68e52e5369652090adab2192a00d333318de5",
+      "current_sha256": "ad4e1fad1d2e764788f852a8d4b806723fcff886f7fd55f41c5cda1c1a82e98f",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "DESIGN-CONFORMANCE-SCENARIOS.json",
+      "preserved_original_sha256": "a227c979f0cd3b840277eafec6117b2f02135879cb3e99a10355e1921552fceb",
+      "current_sha256": "e77d72275e54db080b99f418f57f03bdbe284a501587d6896633d371138abd6d",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "FINDING-SCENARIO-TRACEABILITY.json",
+      "preserved_original_sha256": "ac54890ebfe270bb31f73042b8990a949e0910e2720371917b814bfb573a6e05",
+      "current_sha256": "80f81afd6145e820bf9b331fa5f65ea1a7b8353ac9a3f363c70148ac8b0d8093",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "REVIEW-FINDING-CLOSURE.json",
+      "preserved_original_sha256": "037a4a25408f8037453a2f2140ebfa182c5dea888de31fc4ee8656ea8c08d66c",
+      "current_sha256": "2c1df810597837aab85e9a04956ce7159b4d2147efd25feab504028a87a9c7ff",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "README.md",
+      "preserved_original_sha256": "5134d060564ea15a09c0d4852ce6d7e8d7db93530390f56a3e38be79e35bc375",
+      "current_sha256": "ff8bf53bbc04b2b3d876a68ec67e9a6423629b1d5d3662fd873c0e4dd1aeeecf",
+      "changed": true,
+      "preservation_copy_verified": true
+    }
+  ],
+  "authoritative_revocation_policy": "T30 serializes with T04/T05/T07/T09/T11 and CALL_ATTEMPT_RECORDED on grant/attempt. Revocation before consumption rejects admission. After consumption it preserves consumption, atomically marks REVOKED and CANCEL_REQUESTED for affected nonterminal attempts, blocks future workload-producing intents, and leaves committed operation records intact. Invocation effects already possible remain classified/reconciled; revocation does not prove termination, containment, evidence completeness or resource release.",
+  "call_suppression": "T35 and schema event CALL_SUPPRESSED_AFTER_REVOCATION require operation-bound durable proof that the call gate was never crossed. Missing acknowledgement or absent call marker alone is insufficient. Otherwise preserve UNKNOWN or observed outcome and reconcile.",
+  "retry_policy": "No same-attempt ALLOCATE/PREPARE/DISPATCH retry, even after definite nonperformance. Preserve intent/outcome/consumed grant; reconcile and use existing close/retire/release lifecycle. Ambiguous allocation quarantines and retains reservation. Qualified status query is not replay. Future retry requires separate reviewed design; new execution requires distinct attempt and applicable new authorization.",
+  "counts": {
+    "invariants": 27,
+    "transitions": 35,
+    "scenarios": 38,
+    "failure_matrix_rows": 27,
+    "grant_scope_paths": 61
+  },
+  "static_checks": {
+    "all_targeted_json_parsed": true,
+    "transition_invariant_refs_resolve": true,
+    "scenario_transition_invariant_matrix_refs_resolve": true,
+    "T05_T07_T09_require_valid_grant_and_serialize_with_T30": true,
+    "T35_present_in_transition_and_event_schemas": true,
+    "SC004_case_state_values_in_dimensions": true,
+    "same_attempt_workload_retry_branches_absent": true,
+    "scenario_count_preserved": true,
+    "grant_scope_projection_modified": false,
+    "runtime_behavior_verified": false
+  },
+  "remaining_targeted_discrepancies": [],
+  "deferred_recovery_b_scope": [
+    "V2-CAP-01 scenario and semantic validation cases"
+  ],
+  "deferred_recovery_c_scope": [
+    "V2-ORACLE-01 exact per-operation oracles for every scenario",
+    "full scenario inventory/traceability reconciliation",
+    "canonicalization vector completion and independent review",
+    "final V2.1 package freeze and reviewer acceptance"
+  ],
+  "other_pending_prerequisites": [
+    "Python/dependency selection and acquisition",
+    "P0 implementation authorization"
+  ],
+  "updated_partial_successor_inventory": {
+    "path": "UPDATED-PARTIAL-SUCCESSOR-INVENTORY.json",
+    "sha256": "20a1440bf9dcab0183a67a0e3213109b3c6621879e29ef41a29c2aebc1216b37",
+    "file_count": 31,
+    "total_bytes": 527485,
+    "publication_authorized": false
+  },
+  "publication_performed": false,
+  "qualification_dispositions_modified": false,
+  "checkpoint_verified_at": "2026-12-23 local static recovery"
+}

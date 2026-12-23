@@ -1,0 +1,15 @@
+{
+  "actual_order": "Before write: verified account, canonical workspace, interpreter, engineering_benchmark parent owner/mode, target absence, relevant environment variable names, lock and wheel hashes. Created prototypes and .venv-p0. Full /Users through .venv-p0 component chain lstat/owner/mode/symlink inspection occurred after creation.",
+  "checks_omitted_before_creation": [
+    "Individual owner/mode and symlink checks for every ancestor component between /Users and the workspace."
+  ],
+  "disposition_basis": "No current integrity/safety defect was found; no destructive recovery is indicated. Preserve the process deviation for focused review.",
+  "remaining_limitations": [
+    "Retrospective checks do not prove historical pre-creation compliance.",
+    "No broad search of personal or service directories was performed; the target was new and isolated under the approved workspace.",
+    "No P0 validator, canonicalizer, vector suite, or broker code was executed."
+  ],
+  "required_order": "Verify all existing parent ownership/permissions, canonical path and symlink boundaries before creating prototype directories or venv.",
+  "retrospective_results": "All chain components resolved to expected paths; /Users is root-owned mode 0755; user and workspace chain is clamchop-owned; workspace and engineering_benchmark are mode 0700; prototypes, simulated_broker_v1, and .venv-p0 are clamchop UID 501 mode 0700; no symlink components found; venv has system-site-packages=false; installed versions match; pip check clean.",
+  "status": "CURRENT ENVIRONMENT SUITABLE FOR P0 USE \u2014 HISTORICAL PREFLIGHT PROCESS DEVIATION RETAINED"
+}

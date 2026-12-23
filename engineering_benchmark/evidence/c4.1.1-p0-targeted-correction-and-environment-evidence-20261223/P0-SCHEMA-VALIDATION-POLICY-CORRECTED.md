@@ -1,0 +1,20 @@
+# P0 schema validation policy (proposed; not implemented)
+
+Use `jsonschema==4.26.0` with the explicit `Draft202012Validator` class. Before request validation, call the selected draft's schema-checking routine on the locally bundled, hash-pinned schema and fail closed if invalid. Resolve only locally registered schema resources and the known local `$id`; construct a `referencing.Registry` containing those resources and no retrieval callback. Reject unresolved references and prohibit network or automatic remote retrieval.
+
+The strict byte parser runs first: enforce a bounded UTF-8 byte input, strict UTF-8 decoding, reject duplicate object keys before mapping construction, reject lone surrogates and unsupported number tokens/values, and enforce depth/member/array limits. Then validate schema. Object schemas must remain closed via `additionalProperties: false`; required properties are not synthesized. Format validation is explicit: enumerate the schema format vocabulary before instance validation and require it to equal the configured checker-name set (`uuid`, `date-time`); any schema format with no registered checker is a configuration error. Do not assume the dependency’s default `FormatChecker` has a date-time checker: the approved wheel closure excludes optional `rfc3339-validator`, whose availability gates jsonschema’s built-in date-time registration. Explicitly register and verify the UUID checker and a project-profile date-time checker (a standard-library implementation is preferred where it can honor the profile). Validate the exact date-time profile and calendar semantics separately where schema patterns do not establish them. Do not enable optional format extras.
+
+Schema validity, schema instance validity, semantic consistency, trusted qualification, and request authorization are distinct stages. Semantic validation independently checks cross-field identity, exact backend/configuration/qualification bindings, platform/isolation identity, status/validity/expiry/invalidation, required scope, provenance, and requested execution class. A schema-valid capability is not trusted qualification and does not confer authority. Local schema reference resolution must never fetch remote content.
+
+No validator implementation, schema execution, installation, or test was performed in this assignment.
+
+
+## Required format-checker behavior and acceptance cases
+
+At validator construction, verify that the UUID and date-time checkers are actually registered and callable; fail configuration if either is absent. Walk all schema resources locally and fail if a `format` value is not in the explicitly configured checker set. Do not rely on JSON Schema's default annotation-only behavior or on optional extras.
+
+The UUID checker must validate the exact lexical form expected by the schema, with positive valid UUID forms and negative malformed length, non-hex, and separator cases. The date-time checker must enforce the schema's UTC `Z` profile and exactly three fractional digits, validate month/day against the calendar (including leap years), hour/minute/second ranges, required timezone, and reject invalid dates/times. Required acceptance cases include a valid ordinary UTC timestamp and negative cases for impossible calendar dates, invalid hour/minute/second, absent or non-UTC offset, missing fraction, and fractions of the wrong length.
+
+**Unresolved authoritative-profile edge:** the schema description refers to an RFC 3339 profile and requires calendar validity, but does not state the leap-second acceptance policy or provide a time-qualified leap-second data source. RFC 3339 permits `:60` only for an actual leap second; ordinary Python `datetime` parsing does not represent it. This policy does not silently accept or reject `:60`. The exact checker behavior for leap seconds remains blocked pending a project decision or a separately authorized authoritative time-data source. Do not implement the date-time checker until that edge is resolved. The remaining P0 environment can be prepared independently.
+
+These are future acceptance-test requirements only. No checker code or tests were created or executed here.

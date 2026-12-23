@@ -1,0 +1,292 @@
+{
+  "source_review": "C4.1.1-UNIFIED-EXECUTION-DESIGN-IR-V1-20261221",
+  "statuses": [
+    {
+      "id": "UEC-HIGH-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "BROKER-STATE-MACHINE-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EXTERNAL-OPERATION-PROTOCOL.md",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "SIMULATED-PROTOTYPE-SPECIFICATION.md",
+        "STATE-DIMENSIONS.json",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json"
+      ],
+      "static": "Recovery A provides static reconciliation of grant/attempt serialization, T35 suppression proof, and case-specific revocation states; no runtime verification and independent review required; finding remains proposed, not accepted."
+    },
+    {
+      "id": "UEC-HIGH-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "GRANT-SCOPE-FIELDS.json",
+        "CANONICAL-ENCODING.md",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EXECUTION-CONTRACT-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json",
+        "OPEN-DECISIONS-V2.md"
+      ],
+      "static": "Request schema field coverage mapped; grant envelope separated from scope projection; strict encoding and mutation rules specified. RFC 8785 normative verification and implementation vectors pending; independent review required; not independently closed."
+    },
+    {
+      "id": "UEC-HIGH-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "BROKER-STATE-MACHINE-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "EXECUTION-CONTRACT-V2.md",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "FINDING-SCENARIO-TRACEABILITY.json",
+        "STATE-DIMENSIONS.json",
+        "STATE-INVARIANTS.md",
+        "STATE-TRANSITIONS.json",
+        "STATIC-CONSISTENCY-REPORT.md"
+      ],
+      "static": "Recovery A explicitly prohibits same-attempt ALLOCATE/PREPARE/DISPATCH retries and preserves consumed authorization; runtime behavior and independent acceptance remain unverified."
+    },
+    {
+      "id": "UEC-MED-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXECUTION-CONTRACT-V2.md",
+        "STATE-TRANSITIONS.json",
+        "STATE-INVARIANTS.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FINDING-SCENARIO-TRACEABILITY.json"
+      ],
+      "static": "Tenant-scoped uniqueness, auth-before-lookup, opaque cross-project conflicts, and retained consumed-grant tombstones specified; transactional implementation not verified."
+    },
+    {
+      "id": "UEC-MED-02",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "EVIDENCE-AND-RECOVERY-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "FINDING-SCENARIO-TRACEABILITY.json"
+      ],
+      "static": "Append-only event identity/sequence and versioned SHA-256 chain specified with fork/rollback limitations; no signatures or protected external checkpoint implemented."
+    },
+    {
+      "id": "UEC-MED-03",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "BACKEND-CAPABILITIES.schema.json",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "EXECUTION-CONTRACT-V2.schema.json",
+        "FINDING-SCENARIO-TRACEABILITY.json",
+        "GRANT-SCOPE-FIELDS.json",
+        "README.md"
+      ],
+      "static": "Recovery B documents fail-closed semantic validation and SC-029 case expectations for bidirectional classification, execution-class boundaries, qualification validity/provenance/identity/scope. Schema classification constraints were inspected and preserved unchanged. No schema validator or conformance test was executed; no backend was qualified; independent review remains required."
+    },
+    {
+      "id": "UEC-MED-04",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "STATE-TRANSITIONS.json",
+        "STATE-INVARIANTS.md",
+        "BROKER-STATE-MACHINE-V2.md",
+        "FAILURE-RECOVERY-MATRIX-V2.md",
+        "DESIGN-CONFORMANCE-SCENARIOS.json",
+        "THREAT-MODEL-V2.md",
+        "STATIC-CONSISTENCY-REPORT.md"
+      ],
+      "static": "Independent quarantine authority, class-specific evidence, credential-scope status, stop/dispose/resource separation and permanent retirement paths proposed; no runtime proof."
+    },
+    {
+      "id": "UEC-LOW-01",
+      "status": "CORRECTION PROPOSED",
+      "artifacts": [
+        "SIMULATED-PROTOTYPE-SPECIFICATION.md",
+        "QUALIFICATION-ROADMAP-V2.md"
+      ]
+    }
+  ],
+  "batch2_checkpoint": {
+    "static_consistency": "request schema remains mapped to 61 scope paths",
+    "independent_acceptance": false,
+    "unresolved": [
+      "RFC 8785 normative text and vectors pending",
+      "capability qualification lifecycle runtime evidence pending"
+    ]
+  },
+  "batch3_checkpoint": {
+    "static_consistency": "declared syntax and references checked",
+    "request_scope_paths": 61,
+    "transition_ids": 34,
+    "invariants": 27,
+    "independent_acceptance": false,
+    "unresolved": [
+      "formal exhaustive reachability",
+      "RFC normative verification and implementation vectors",
+      "Batch 4 MEDIUM findings"
+    ]
+  },
+  "batch4_checkpoint": {
+    "status": "CORRECTION PROPOSED",
+    "independent_acceptance": false,
+    "medium_findings": [
+      "UEC-MED-01",
+      "UEC-MED-02",
+      "UEC-MED-03",
+      "UEC-MED-04"
+    ],
+    "limits": [
+      "No runtime durability or qualification evidence",
+      "Hash chain does not resist privileged full-chain replacement without external checkpoint",
+      "Remote credential-provider revocation is unsupported pending separately qualified protocol",
+      "RFC 8785 normative verification and digest vectors remain pending"
+    ]
+  },
+  "batch5_checkpoint": {
+    "status": "SCENARIOS_AND_IMPLEMENTATION_SPECIFIED_NOT_IMPLEMENTED",
+    "scenario_count": 38,
+    "scenario_status": {
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "invariants_covered": 27,
+    "transitions_covered": 34,
+    "grant_scope_paths_covered": 61,
+    "failure_matrix_rows_observed": 25,
+    "failure_matrix_rows_expected": 25,
+    "independent_acceptance": false,
+    "limitations": [
+      "RFC 8785 vectors pending",
+      "no runtime qualification",
+      "no exhaustive formal reachability"
+    ],
+    "failure_matrix_reconciliation": "Historical Batch 5 checkpoint: 25 actual rows; Recovery A additions are recorded separately below."
+  },
+  "recovery_a_checkpoint": {
+    "status": "CORRECTION PROPOSED — STATIC RECONCILIATION COMPLETE",
+    "scope": [
+      "UEC-HIGH-01 / V2-REV-01",
+      "UEC-HIGH-03 / V2-RETRY-01"
+    ],
+    "invariants": 27,
+    "transitions": 35,
+    "scenarios": 38,
+    "failure_matrix_rows": 27,
+    "grant_scope_paths": 61,
+    "scenario_status": {
+      "implemented": false,
+      "executed": false,
+      "passed": false,
+      "independently_accepted": false
+    },
+    "independent_acceptance": false,
+    "limitations": [
+      "Recovery A is not whole-package acceptance",
+      "CAP-01 and ORACLE-01 remain deferred",
+      "no runtime verification",
+      "future qualified workload retry requires separate design"
+    ]
+  },
+  "recovery_b_checkpoint": {
+    "status": "CORRECTION PROPOSED — STATIC RECONCILIATION; not independently accepted",
+    "finding": "UEC-MED-03 / V2-CAP-01",
+    "scenario": "SC-029",
+    "case_count": 23,
+    "schema_sha256_preserved": true,
+    "scenario_implementation": false,
+    "scenario_execution": false,
+    "scenario_pass": false,
+    "independent_acceptance": false,
+    "limitations": [
+      "no schema-validator execution",
+      "no actual backend qualification",
+      "no real execution authority",
+      "Recovery C oracle work remains pending"
+    ]
+  },
+  "recovery_c1_checkpoint": {
+    "status": "PARTIAL STATIC RECONCILIATION — SC-001 only",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "corrected_scenario_ids": [
+      "SC-001"
+    ],
+    "corrected_case_variant_count": 0,
+    "implementation": false,
+    "execution": false,
+    "passed": false,
+    "independent_acceptance": false,
+    "finding_closed": false,
+    "limitations": [
+      "only first bounded scenario group addressed",
+      "scenario-local contradictions in SC-019, SC-021, SC-023, and SC-024 deferred pending clarified fixtures",
+      "no conformance tests or runtime behavior verified",
+      "general per-operation oracle inventory remains incomplete until later groups are corrected"
+    ]
+  },
+  "recovery_c2_checkpoint": {
+    "status": "PARTIAL STATIC RECONCILIATION — C2-A/B/C bounded scenarios",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "scenario_ids_touched": [
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017"
+    ],
+    "complete_scenario_ids": [
+      "SC-001",
+      "SC-002",
+      "SC-011",
+      "SC-017",
+      "SC-029"
+    ],
+    "partial_scenario_ids": [
+      "SC-005"
+    ],
+    "complete_case_variant_count": 5,
+    "remaining_incomplete_or_deferred_scenario_count": 33,
+    "implementation": false,
+    "execution": false,
+    "passed": false,
+    "independent_acceptance": false,
+    "finding_closed": false,
+    "limitations": [
+      "SC-005-C is blocked by contract text ambiguity: project authorization before lookup/response versus T01 request/attempt persistence ordering.",
+      "SC-003, SC-006, and SC-007 have underdetermined denial event/identity behavior.",
+      "SC-008/009/010/012/014/015/016 remain deferred for case-specific input/event or existing-record details.",
+      "Scenario-local contradictions in SC-019, SC-021, SC-023, and SC-024 remain deferred.",
+      "No runtime behavior or conformance tests verified."
+    ]
+  },
+  "recovery_c3_checkpoint": {
+    "status": "PARTIAL STATIC RECONCILIATION; SC-005-C ordering specified; staged P0 readiness pending prerequisites",
+    "finding": "UEC-HIGH-03 / V2-ORACLE-01",
+    "modified_scenario_ids": [
+      "SC-005"
+    ],
+    "complete_scenario_ids": [
+      "SC-001",
+      "SC-002",
+      "SC-005",
+      "SC-011",
+      "SC-017",
+      "SC-029"
+    ],
+    "remaining_incomplete_or_deferred_scenario_count": 32,
+    "case_variant_count": 69,
+    "implementation": false,
+    "execution": false,
+    "passed": false,
+    "independent_acceptance": false,
+    "finding_closed": false,
+    "limitations": [
+      "No T01 execution-state event or persistence occurs before project authorization; optional audit remains out-of-band and implementation-dependent.",
+      "P0 interpreter/dependency acquisition and independent known-answer vectors remain pending.",
+      "All other incomplete scenario work remains staged; no P0-P6 runtime tests were run."
+    ]
+  }
+}

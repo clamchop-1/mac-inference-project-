@@ -1,0 +1,31 @@
+{
+  "retrieval_date": "2026-12-23",
+  "status": "AUTHORIZED RFC EDITOR PLAIN-TEXT SOURCES RETAINED AND HASHED",
+  "sources": [
+    {
+      "rfc": "RFC 8785",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8785.txt",
+      "retrieval_status": "HTTP 200; no redirect followed",
+      "local_artifact": "rfc-source/rfc8785.txt",
+      "sha256": "63d52294eb0e3f0014174288186d388b4ddbf2c67d1ce8af1d9726eb0c3ab240",
+      "size_bytes": 41879,
+      "relevant_sections": ["3.1 creation/input constraints", "3.2.1 whitespace", "3.2.2.1 literals", "3.2.2.2 strings", "3.2.2.3 numbers", "3.2.3 property sorting", "3.2.4 UTF-8 output", "5 security considerations", "Appendix B number serialization samples", "Appendix D big numbers"],
+      "normative_requirements_applicable": ["I-JSON input: no duplicate property names; Unicode-representable strings; numbers representable as IEEE-754 binary64; parsed string data unchanged.", "Emit no whitespace between tokens.", "Use ECMAScript serialization of literals, strings and numbers.", "Reject invalid Unicode such as lone surrogates.", "Escape U+0000–U+001F with lowercase \\uXXXX, except backspace/tab/linefeed/formfeed/carriage return as \\b, \\t, \\n, \\f, \\r; escape quote and reverse solidus; other valid Unicode is emitted as-is.", "Sort object property names lexicographically by UTF-16 code units.", "Encode canonical output as UTF-8."],
+      "project_restrictions_not_claimed_as_jcs_requirements": ["Reject every floating-point lexical representation including negative zero even though JCS defines binary64 number serialization.", "Restrict integer values to [-9007199254740991,9007199254740991].", "Closed contract schema and unknown-property rejection.", "Use a fixed execution_scope_v2 projection and the inspectaitrial.execution-grant-scope.v2 domain wrapper.", "Treat absent required fields and explicitly permitted null values at schema/semantic layer."],
+      "normative_contradiction": "None identified. Project number and schema restrictions define a narrower input domain. These sources do not make the project-specific projection/domain normative JCS features."
+    },
+    {
+      "rfc": "RFC 8259",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc8259.txt",
+      "retrieval_status": "HTTP 200; no redirect followed",
+      "local_artifact": "rfc-source/rfc8259.txt",
+      "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7",
+      "size_bytes": 28360,
+      "relevant_sections": ["4 objects", "6 numbers", "7 strings", "8.1 character encoding", "8.2 Unicode characters", "9 parsers"],
+      "normative_requirements_applicable": ["Object names SHOULD be unique; duplicate handling differs among implementations, supporting project fail-closed rejection before mapping.", "JSON number grammar permits fractions/exponents; this is broader than P0's project restriction.", "UTF-8 is required for JSON exchanged outside a closed ecosystem.", "Unicode edge cases including unpaired surrogate escapes can produce unpredictable interoperability; project rejects lone surrogates."],
+      "project_restrictions_not_claimed_as_rfc8259_requirements": ["Duplicate-key rejection is elevated to a mandatory project rule and is also required by the JCS I-JSON input profile.", "All float forms and negative zero are rejected by the project profile.", "The safe-integer interval is the project profile."],
+      "normative_contradiction": "None identified; RFC 8259 JSON grammar is broader than the JCS I-JSON/project accepted domain."
+    }
+  ],
+  "retrieval_boundary": "Only the two explicitly authorized RFC Editor plain-text URLs were retrieved. No other external research or reference implementation was accessed."
+}

@@ -1,0 +1,100 @@
+{
+  "classification": "CANDIDATE LOCAL-MODEL TECHNICAL QA EVALUATION — NONAUTHORITATIVE",
+  "review_subject": "C4.1.1 P0 targeted corrections and environment evidence",
+  "provenance": {
+    "source_of_values": "Values below were supplied by the operator in the reconciliation assignment. They are operator-observed telemetry or operator restatement, not values the reviewer can verify about itself.",
+    "model": "qwen4:latest",
+    "ollama_model_id_prefix": "8669a5d169d3",
+    "inference_provider": "local Ollama",
+    "ollama_version": "0.40.25",
+    "qwen_code_version": "0.31.0",
+    "runner": "MLX",
+    "reported_gpu_offload": "100%",
+    "reported_context_capacity": 262144,
+    "initial_reported_model_allocation": "24 GB",
+    "initial_system_memory_availability_indicator": "78%",
+    "self_report_boundary": "The reviewer cannot confirm its own model identity, provider, version, or telemetry from within the session. Every value above is operator-asserted. The reviewer's only first-hand observation is the tool-visible statement 'Qwen Code version: 0.31.0'.",
+    "memory_indication_warning": "The 78% figure is an initial availability indicator at session start. It is NOT peak memory consumption and must not be used as one.",
+    "transcript_availability": "The complete original review transcript is not available as a preserved artifact. Findings below are reconstructed from the reconciliation assignment's restatement of them. This reconstruction is explicitly NOT verbatim transcript evidence.",
+    "transcript_limitation_recorded": true
+  },
+  "findings_verification": [
+    {
+      "finding_id": "anchor-uncomputed",
+      "reported": "The REQ-NULL-01 anchor digest was asserted rather than mechanically computed.",
+      "verdict": "PARTIALLY CONFIRMED",
+      "confirmed_part": "The anchor had never been exercised by a computed check, and the source file's own limitations section states only DOMAIN-SEP-01 hashes are mechanically computed.",
+      "rejected_part": "The review's framing implied the anchor was unreliable. Mechanical computation during this reconciliation reproduces dce7268b… exactly at 2512 bytes. The anchor is verified.",
+      "evidence": "FIXTURE-ANCHOR-VERIFICATION-RECEIPT.json"
+    },
+    {
+      "finding_id": "D1",
+      "reported": "ENVIRONMENT-VERIFICATION-RECEIPT.json contradicts itself on system-site-packages.",
+      "verdict": "CONFIRMED",
+      "detail": "The contradiction exists and is load-bearing. Direct evidence from the live pyvenv.cfg establishes the correct value as false. Not a material integrity issue.",
+      "evidence": "D1-CORRECTION-RECEIPT.json"
+    },
+    {
+      "finding_id": "D2",
+      "reported": "CORRECTION-CHECKPOINT-RECEIPTS.json references a successor digest c7671cee that matches no file.",
+      "verdict": "CONFIRMED",
+      "detail": "Full-workspace search found the digest only on the two defective lines. It is an incorrect reference with no recoverable intermediate artifact. Origin deliberately not invented.",
+      "evidence": "D2-RECONCILIATION-RECEIPT.json"
+    },
+    {
+      "finding_id": "D3",
+      "reported": "ENVIRONMENT-PREFLIGHT-RECEIPT.json status overstates pre-write compliance.",
+      "verdict": "CONFIRMED",
+      "detail": "Preflight was partial before the write; the unqualified 'passed' wording was inaccurate. Five states now distinguished.",
+      "evidence": "D3-SUPERSEDING-DISPOSITION.json"
+    },
+    {
+      "finding_id": "timestamp-schema-premise",
+      "reported": "The policy described all five date-time fields as carrying a lexical pattern; only one does.",
+      "verdict": "CONFIRMED",
+      "detail": "Exactly five date-time declarations exist; only /properties/authorization/properties/expires_at carries a pattern. The other four rely on the checker alone.",
+      "evidence": "P0-SCHEMA-VALIDATION-POLICY-RESTRICTED-UTC-v2.md"
+    },
+    {
+      "finding_id": "timestamp-no-field-binding",
+      "reported": "No fixture bound a timestamp case to a schema field.",
+      "verdict": "CONFIRMED",
+      "detail": "All 19 scalar cases are bare strings with no field association. Field-binding coverage now specified in ten cases.",
+      "evidence": "TIMESTAMP-FIELD-BINDING-TEST-SPECIFICATION.md"
+    },
+    {
+      "finding_id": "interpreter-not-authorized",
+      "reported": "The 3.13.18 selection was documented but not authorized.",
+      "verdict": "CONFIRMED",
+      "detail": "P0-INTERPRETER-VERIFICATION.json is stamped 'OPERATOR APPROVAL PENDING' and no authorization record existed. Now resolved by explicit operator decision.",
+      "evidence": "OPERATOR-DECISION-RECORD.md and INTERPRETER-SUPERSESSION-RECORD.md"
+    },
+    {
+      "finding_id": "stale-requirements-count",
+      "reported": "Two stale 3.12.x requirements remain.",
+      "verdict": "PARTIALLY REJECTED — UNDERCOUNTED",
+      "detail": "Four distinct stale 3.12.x requirement statements were found, not two, spanning P0-ASSIGNMENT-V2.1.md prerequisites 1 and 2 and V2.1-IMPLEMENTATION-PREREQUISITES.md interpreter and closure-table sections. Two further artifacts state 3.12 unavailability as observation, not requirement.",
+      "evidence": "INTERPRETER-SUPERSESSION-RECORD.md"
+    }
+  ],
+  "verification_summary": {
+    "confirmed": 6,
+    "partially_confirmed": 1,
+    "partially_rejected": 1,
+    "rejected": 0,
+    "note": "Two self-critical corrections are recorded against the reviewer's own earlier report: the anchor overstatement and the undercounted stale requirements."
+  },
+  "independence": {
+    "organizational_independence_demonstrated": false,
+    "authoritative_acceptance_role": false,
+    "statement": "This is a candidate cross-model defect-detection evaluation. The reviewer is a local model operating under operator direction and does not demonstrate organizational independence. It must not be promoted to an authoritative acceptance role."
+  },
+  "method_limits": [
+    "Findings are reconstructed from the assignment's restatement, not from a preserved transcript.",
+    "The reviewer did not re-derive every historical observation in the corrected artifacts.",
+    "No validator, canonicalizer, or vector suite was executed at any point.",
+    "All verification was read-only against preserved artifacts plus the two mechanical computations recorded in this package."
+  ],
+  "recorded_date": "2026-12-23",
+  "status": "CANDIDATE EVALUATION RECORDED — NOT AUTHORITATIVE — NOT INDEPENDENTLY ACCEPTED"
+}

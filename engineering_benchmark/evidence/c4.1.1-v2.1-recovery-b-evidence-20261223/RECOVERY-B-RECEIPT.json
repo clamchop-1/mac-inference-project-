@@ -1,0 +1,173 @@
+{
+  "status": "CORRECTION PROPOSED \u2014 STATIC RECONCILIATION COMPLETE",
+  "scope": "Recovery B V2-CAP-01 only; finding remains proposed and is not independently closed",
+  "baseline_identities_verified": {
+    "frozen_v2_manifest_sha256": "857b9da5dd9c7d13ba25c71d64a0bb31f4538a5898df8e140159a82effc4e15d",
+    "recovery_a_receipt_sha256": "3be1e60d680a668c68fa571e753ce5b1fb41db566f599aec2150dd1417706caf",
+    "recovery_a_manifest_sha256": "4eb8ec532ff8be3f218cb180e91c1a36c4847e5b58fd03bc81dcac903ae463d0",
+    "recovery_a_inventory_sha256": "20a1440bf9dcab0183a67a0e3213109b3c6621879e29ef41a29c2aebc1216b37"
+  },
+  "modified_artifacts": [
+    {
+      "path": "EXECUTION-CONTRACT-V2.md",
+      "preserved_original_sha256": "879a46acda1f942ac15c4499e3d7eb6ea3738599dbcf3a12be5470bf9dcd1832",
+      "current_sha256": "3596542e15571d40e9b1b7ea1bde0cf2bb1665db778054efd4d4cc076ed365de",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "DESIGN-CONFORMANCE-SCENARIOS.json",
+      "preserved_original_sha256": "e77d72275e54db080b99f418f57f03bdbe284a501587d6896633d371138abd6d",
+      "current_sha256": "e204aed984983bb46c3623ee4e2bf2030131ab87712a92eedd525c84f9ce9025",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "FINDING-SCENARIO-TRACEABILITY.json",
+      "preserved_original_sha256": "80f81afd6145e820bf9b331fa5f65ea1a7b8353ac9a3f363c70148ac8b0d8093",
+      "current_sha256": "c27884d2e36eedfe281a5fd1521a8651318c5794d2e176502665df0d8d3a3fec",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "REVIEW-FINDING-CLOSURE.json",
+      "preserved_original_sha256": "2c1df810597837aab85e9a04956ce7159b4d2147efd25feab504028a87a9c7ff",
+      "current_sha256": "73bd975536bbee568a664f3be3974f9e9d7a7f94d67756279bdfc44c0e799d10",
+      "changed": true,
+      "preservation_copy_verified": true
+    },
+    {
+      "path": "README.md",
+      "preserved_original_sha256": "ff8bf53bbc04b2b3d876a68ec67e9a6423629b1d5d3662fd873c0e4dd1aeeecf",
+      "current_sha256": "f4e10f9bab503e6d76f795fe4d71b657b2088bccdd81a21e05f1c6c121b34626",
+      "changed": true,
+      "preservation_copy_verified": true
+    }
+  ],
+  "preserved_original_identities": [
+    {
+      "path": "BACKEND-CAPABILITIES.schema.json",
+      "preserved_copy": "originals/BACKEND-CAPABILITIES.schema.json",
+      "sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+      "size_bytes": 7999
+    },
+    {
+      "path": "EXECUTION-CONTRACT-V2.md",
+      "preserved_copy": "originals/EXECUTION-CONTRACT-V2.md",
+      "sha256": "879a46acda1f942ac15c4499e3d7eb6ea3738599dbcf3a12be5470bf9dcd1832",
+      "size_bytes": 6455
+    },
+    {
+      "path": "DESIGN-CONFORMANCE-SCENARIOS.json",
+      "preserved_copy": "originals/DESIGN-CONFORMANCE-SCENARIOS.json",
+      "sha256": "e77d72275e54db080b99f418f57f03bdbe284a501587d6896633d371138abd6d",
+      "size_bytes": 249200
+    },
+    {
+      "path": "FINDING-SCENARIO-TRACEABILITY.json",
+      "preserved_copy": "originals/FINDING-SCENARIO-TRACEABILITY.json",
+      "sha256": "80f81afd6145e820bf9b331fa5f65ea1a7b8353ac9a3f363c70148ac8b0d8093",
+      "size_bytes": 39183
+    },
+    {
+      "path": "REVIEW-FINDING-CLOSURE.json",
+      "preserved_copy": "originals/REVIEW-FINDING-CLOSURE.json",
+      "sha256": "2c1df810597837aab85e9a04956ce7159b4d2147efd25feab504028a87a9c7ff",
+      "size_bytes": 7163
+    },
+    {
+      "path": "README.md",
+      "preserved_copy": "originals/README.md",
+      "sha256": "ff8bf53bbc04b2b3d876a68ec67e9a6423629b1d5d3662fd873c0e4dd1aeeecf",
+      "size_bytes": 4578
+    }
+  ],
+  "schema_preserved_unchanged": true,
+  "schema_sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+  "permitted_platform_families": [
+    "MACOS",
+    "LINUX",
+    "WINDOWS"
+  ],
+  "simulated_platform_family": "SIMULATED",
+  "correction_rationale": "Both schema directions already enforce mutually exclusive SIMULATED versus explicitly supported real platform family. Schema success remains structural only; contract semantics independently require exact trusted qualification and request-class match.",
+  "semantic_validation_requirements": [
+    "simulated/platform family consistency",
+    "exact backend and implementation identity",
+    "backend configuration digest and qualification ID/digest",
+    "platform, worker-image and isolation-policy identity",
+    "VERIFIED qualification status and CURRENT validity",
+    "required capability scope",
+    "expiry, refresh-due, invalidation, supersession and revocation at trusted evaluation time",
+    "trusted qualification provenance",
+    "requested execution-class compatibility; simulated qualification cannot satisfy real execution"
+  ],
+  "scenario_coverage": {
+    "scenario_id": "SC-029",
+    "case_count": 23,
+    "case_ids": [
+      "CAP-A-valid-simulated",
+      "CAP-B-simulated-flag-macos",
+      "CAP-B-simulated-flag-linux",
+      "CAP-B-simulated-flag-windows",
+      "CAP-C-real-flag-simulated-platform",
+      "CAP-D-consistent-real-macos",
+      "CAP-D-consistent-real-linux",
+      "CAP-D-consistent-real-windows",
+      "CAP-E-missing-platform-family",
+      "CAP-E-unknown-platform-family",
+      "CAP-E-unsupported-platform-family",
+      "CAP-F-simulated-qualification-for-real-request",
+      "CAP-G-expired",
+      "CAP-G-invalidated",
+      "CAP-G-untrusted",
+      "CAP-G-backend-mismatch",
+      "CAP-G-configuration-mismatch",
+      "CAP-G-qualification-digest-mismatch",
+      "CAP-D-real-record-blocked-by-synthetic-prototype",
+      "CAP-G-required-capability-scope-mismatch",
+      "CAP-G-platform-identity-mismatch",
+      "CAP-G-isolation-policy-mismatch",
+      "CAP-G-qualification-id-mismatch"
+    ],
+    "all_operation_record_sets_empty": true,
+    "denial_grant_consumption": "none",
+    "classification_only_events": "none; existing authorized denial audit retained only where applicable"
+  },
+  "static_verification": {
+    "relevant_json_parses": true,
+    "both_schema_directions_inspected": true,
+    "schema_validator_executed": false,
+    "37_unrelated_scenarios_unchanged": true,
+    "scenario_count": 38,
+    "invariants": 27,
+    "transitions": 35,
+    "failure_matrix_rows": 27,
+    "grant_scope_paths": 61,
+    "grant_scope_semantics_modified": false,
+    "actual_backend_qualified": false,
+    "runtime_behavior_verified": false,
+    "frozen_v2_modified": false,
+    "recovery_a_receipts_modified": false
+  },
+  "recovery_b_manifest": {
+    "name": "V2.1-MANIFEST-RECOVERY-B.sha256",
+    "entry_count": 31,
+    "sha256": "4f25c4c1d03fd78ad087b30eaa19f4630b3a2b16a2904b42543061de09130ee1",
+    "label": "PARTIAL RECOVERY B CHECKPOINT; not final acceptance"
+  },
+  "updated_partial_successor_inventory": {
+    "path": "UPDATED-PARTIAL-SUCCESSOR-INVENTORY.json",
+    "sha256": "b6b032f3432e65fd3f04598967132a5ecdb1ae7de3f34d5cadcdad632167720b",
+    "file_count": 32,
+    "total_bytes": 602872,
+    "publication_authorized": false
+  },
+  "remaining_limitations": [
+    "No JSON Schema validator was executed.",
+    "No actual backend was qualified.",
+    "No conformance scenario was executed or passed.",
+    "Recovery A and full V2.1 package are not independently accepted.",
+    "General V2-ORACLE-01 work remains for Recovery C."
+  ]
+}
