@@ -1,0 +1,297 @@
+{
+  "status": "PARTIAL SOURCE REVIEW; NO INDEPENDENT JCS IMPLEMENTATION FOUND; NO CANONICALIZER IMPLEMENTED",
+  "source_vector_path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-KNOWN-ANSWER-VECTORS.json",
+  "source_vector_sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+  "canonical_encoding_sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+  "scope_inventory_sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+  "scope_path_count": 61,
+  "retained_rfc_research_evidence": "No local RFC 8785/RFC 8259 research artifact was found in the inspected evidence tree. External research is prohibited in this assignment; normative comparison therefore remains unverified here.",
+  "rfc_normative_vs_project_rules": {
+    "jcs_basis": "RFC 8785 canonical JSON rules are the proposed basis; this record does not claim full JCS support.",
+    "project_restrictions": [
+      "reject duplicate keys before ordinary mapping conversion",
+      "reject all floating-point syntax and negative zero",
+      "restrict integers to [-9007199254740991,9007199254740991]",
+      "reject unknown contract properties",
+      "use the fixed 61-path scope projection",
+      "domain-separate with inspectaitrial.execution-grant-scope.v2",
+      "preserve arrays and Unicode without normalization"
+    ]
+  },
+  "independent_implementation_search": {
+    "python_modules_checked": [
+      "jcs",
+      "rfc8785",
+      "canonicaljson",
+      "json_canonicalizer"
+    ],
+    "result": "not installed in selected interpreter",
+    "node": "Node 24.23.0 exists; require.resolve checks found none of canonicalize, json-canonicalize, jcs, rfc8785 in the checked global module paths",
+    "trusted_reference_available": false
+  },
+  "vectors": [
+    {
+      "id": "scope-order-equivalence",
+      "exact_source_vector": {
+        "id": "scope-order-equivalence",
+        "input_json": [
+          "{\"scope\":{\"b\":2,\"a\":1}}",
+          "{\"scope\":{\"a\":1,\"b\":2}}"
+        ],
+        "accepted": true,
+        "canonical_utf8": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"a\":1,\"b\":2}}",
+        "scope_projection": {
+          "a": 1,
+          "b": 2
+        },
+        "digest_preimage": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"a\":1,\"b\":2}}",
+        "expected_sha256": "1211ca38b4c2d0de823b5992e0c4647439afe7ad6bc9c98b74b12b1c6ee33880",
+        "justification": "JCS sorts object properties; project domain wrapper is an additional binding rule.",
+        "provenance": "manually derived restricted-domain vector; SHA-256 checked with shasum and openssl",
+        "independent_verification": "digest independently recomputed; canonical bytes not checked with an independent JCS implementation"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": "1211ca38b4c2d0de823b5992e0c4647439afe7ad6bc9c98b74b12b1c6ee33880",
+      "candidate_sha256_matches_recorded_expected": true,
+      "review_status": "PARTIAL: recorded candidate preimage SHA-256 matches; serialization is manual, and scope keys a/b are not a complete legal execution scope.",
+      "remaining_requirement": "Need independent JCS comparison and a full valid contract fixture or explicitly label as primitive serializer-only vector.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "utf16-property-order",
+      "exact_source_vector": {
+        "id": "utf16-property-order",
+        "input_json": "{\"scope\":{\"\\uE000\":1,\"😀\":2}}",
+        "accepted": true,
+        "canonical_utf8": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"😀\":2,\"\":1}}",
+        "scope_projection": {
+          "😀": 2,
+          "": 1
+        },
+        "digest_preimage": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"😀\":2,\"\":1}}",
+        "expected_sha256": "0738e52ac67ba8e645f625c64fc6afb8aeb60b66474bbec286b002ccba6ad521",
+        "justification": "UTF-16 code-unit ordering places D83D before E000; differs from Unicode scalar ordering.",
+        "provenance": "manually derived restricted-domain vector; SHA-256 checked with shasum and openssl",
+        "independent_verification": "digest independently recomputed; canonical bytes not independently JCS verified"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": "0738e52ac67ba8e645f625c64fc6afb8aeb60b66474bbec286b002ccba6ad521",
+      "candidate_sha256_matches_recorded_expected": true,
+      "review_status": "PARTIAL: recorded preimage SHA-256 matches; UTF-16 ordering rationale is manually derived, not checked with an independent JCS implementation; synthetic keys are not actual contract fields.",
+      "remaining_requirement": "Independent JCS byte review; distinguish primitive serialization vector from admitted scope.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "unicode-normalization-preserved",
+      "exact_source_vector": {
+        "id": "unicode-normalization-preserved",
+        "input_json": [
+          "{\"scope\":{\"label\":\"é\"}}",
+          "{\"scope\":{\"label\":\"é\"}}"
+        ],
+        "accepted": true,
+        "expected_relation": "distinct canonical UTF-8 and distinct scope digest; no normalization",
+        "justification": "project-specific preservation rule consistent with RFC 8785 Unicode preservation",
+        "provenance": "manual specification",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "PARTIAL: input pair is explicit and no-normalization relation is project-specific; no expected canonical bytes or digest.",
+      "remaining_requirement": "Independent canonical bytes for both; full fixture if digest is claimed.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "escaped-control",
+      "exact_source_vector": {
+        "id": "escaped-control",
+        "input_json": "{\"scope\":{\"label\":\"\\n\"}}",
+        "accepted": true,
+        "canonical_utf8": "{\"domain\":\"inspectaitrial.execution-grant-scope.v2\",\"scope\":{\"label\":\"\\n\"}}",
+        "expected_sha256": "e309e426cb802b71852a90f7deabc8eeff5d5b34726afc17e170de1cd181d640",
+        "justification": "RFC 8785 JSON string escaping",
+        "independent_verification": "digest checked with shasum and openssl; canonical byte oracle pending independent review"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": "e309e426cb802b71852a90f7deabc8eeff5d5b34726afc17e170de1cd181d640",
+      "candidate_sha256_matches_recorded_expected": true,
+      "review_status": "PARTIAL: SHA-256 of the stored canonical_utf8 candidate matches expected_sha256; no digest_preimage field, and label is not shown to be a legal scope field. No independent serialization check.",
+      "remaining_requirement": "Independent byte review, explicit preimage, and either valid scope field or primitive-only label.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "duplicate-properties",
+      "exact_source_vector": {
+        "id": "duplicate-properties",
+        "input_json": "{\"scope\":{\"a\":1,\"a\":2}}",
+        "accepted": false,
+        "reason": "duplicate-key rejection before ordinary mapping conversion",
+        "justification": "RFC 8785 requires I-JSON input; project explicitly rejects duplicate keys",
+        "independent_verification": "not applicable"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "REJECTION INTENT SPECIFIED: duplicate names must be rejected before map conversion; no canonical output applies.",
+      "remaining_requirement": "No additional digest needed; future parser assertion.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "lone-surrogate",
+      "exact_source_vector": {
+        "id": "lone-surrogate",
+        "input_json": "{\"scope\":{\"x\":\"\\uD800\"}}",
+        "accepted": false,
+        "reason": "invalid Unicode scalar sequence",
+        "justification": "RFC 8785 requires strings representable as Unicode; project rejects lone surrogates",
+        "independent_verification": "not applicable"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "REJECTION INTENT SPECIFIED: escaped lone surrogate must fail Unicode scalar validation.",
+      "remaining_requirement": "No additional digest needed; verify parser representation and rejection without emitting invalid UTF-8.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "invalid-utf8",
+      "exact_source_vector": {
+        "id": "invalid-utf8",
+        "input_utf8_hex": "7b2278223a22c0af227d",
+        "accepted": false,
+        "reason": "invalid UTF-8",
+        "justification": "RFC 8785 output/input domain uses UTF-8; malformed encoding rejected",
+        "independent_verification": "not applicable"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "REJECTION INTENT SPECIFIED for hex input 7b2278223a22c0af227d.",
+      "remaining_requirement": "No additional digest needed; verify strict byte decoder.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "integer-boundary",
+      "exact_source_vector": {
+        "id": "integer-boundary",
+        "input_json": [
+          "{\"scope\":{\"n\":9007199254740991}}",
+          "{\"scope\":{\"n\":9007199254740992}}"
+        ],
+        "accepted": [
+          true,
+          false
+        ],
+        "reason_for_rejection": "project safe-integer boundary",
+        "justification": "project restriction; narrower than RFC numeric domain",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "PARTIAL: acceptance boundary is stated; exact canonical bytes/digest and complete scope context are absent.",
+      "remaining_requirement": "Independent accepted boundary byte vector and explicit rejected adjacent value.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "unsupported-numbers",
+      "exact_source_vector": {
+        "id": "unsupported-numbers",
+        "input_json": [
+          "{\"scope\":{\"n\":1.0}}",
+          "{\"scope\":{\"n\":1e0}}",
+          "{\"scope\":{\"n\":-0}}"
+        ],
+        "accepted": false,
+        "reason": "project rejects all non-integer numeric spellings and negative zero",
+        "justification": "project-specific restriction; RFC 8785 itself defines ECMAScript number serialization",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "PROJECT RESTRICTION SPECIFIED: rejects decimal/exponent forms and negative zero; RFC JCS itself serializes IEEE-754 numbers, so this is a narrower project rule.",
+      "remaining_requirement": "Add exact parser tokens/paths and no digest for rejected inputs.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "ordered-array-mutation",
+      "exact_source_vector": {
+        "id": "ordered-array-mutation",
+        "input_json": [
+          "{\"scope\":{\"argv\":[\"python\",\"-I\"]}}",
+          "{\"scope\":{\"argv\":[\"-I\",\"python\"]}}"
+        ],
+        "accepted": true,
+        "expected_relation": "distinct canonical bytes and digest; array order preserved",
+        "justification": "RFC 8785 does not reorder arrays",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "PARTIAL: array order distinction is stated; exact canonical bytes/preimages/digests absent.",
+      "remaining_requirement": "Independent bytes for both values and full valid binding fixture or primitive-only label.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "missing-versus-null",
+      "exact_source_vector": {
+        "id": "missing-versus-null",
+        "input_json": [
+          "{\"scope\":{} }",
+          "{\"scope\":{\"x\":null}}"
+        ],
+        "accepted": [
+          true,
+          false
+        ],
+        "reason": "x is a required typed scope member in the second projected form; missing and null are distinct",
+        "justification": "project schema and scope projection",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "CONTRADICTORY/INSUFFICIENT: vector says empty scope accepted and x:null rejected; does not match actual required nullable request fields.",
+      "remaining_requirement": "Replace with full fixtures, e.g. missing /bindings/credential_scope_id rejected versus explicit null valid, with exact projected bytes/digest only after independent verification.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "unknown-field",
+      "exact_source_vector": {
+        "id": "unknown-field",
+        "input_json": "{\"scope\":{\"approved\":true,\"unexpected\":1}}",
+        "accepted": false,
+        "reason": "closed projected scope",
+        "justification": "project-specific closed-object schema",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "REJECTION INTENT SPECIFIED for closed projected object; example is not demonstrated as a valid complete scope.",
+      "remaining_requirement": "Use a complete valid request fixture and one unknown field; reject before digest.",
+      "canonicalizer_independent": false
+    },
+    {
+      "id": "scope-mutation",
+      "exact_source_vector": {
+        "id": "scope-mutation",
+        "input_json": [
+          "approved scope",
+          "same scope with backend_epoch changed"
+        ],
+        "accepted": true,
+        "expected_relation": "changed bound field changes projection and digest",
+        "justification": "project grant-binding field definition; do not change field inventory",
+        "independent_verification": "pending"
+      },
+      "candidate_sha256_recomputed_over_recorded_bytes": null,
+      "candidate_sha256_matches_recorded_expected": null,
+      "review_status": "CONTRADICTORY/INSUFFICIENT: uses backend_epoch, which is not among the 61 inventoried scope paths.",
+      "remaining_requirement": "Use an existing directly-bound field such as /backend/configuration_digest; preserve all 61 classifications and verify projection mutation.",
+      "canonicalizer_independent": false
+    }
+  ],
+  "overall_gaps": [
+    "No independent canonical serialization implementation available.",
+    "No local RFC source/research evidence found; no external retrieval performed.",
+    "Several examples are generic serializer inputs rather than valid full request projections.",
+    "Control escaping inventory is incomplete: newline is present, but remaining U+0000–U+001F and quote/backslash byte cases lack exact vectors.",
+    "Whitespace independence is not isolated by an exact pair differing only in insignificant whitespace.",
+    "Domain-separation mutation does not have a separate exact known-answer case.",
+    "Missing/null and scope-mutation source vectors need correction before P0 acceptance.",
+    "No digest is claimed unless a stored candidate byte string was hashed directly; matching hash does not independently establish canonical serialization."
+  ],
+  "independent_review_needed": "A reviewer not responsible for producing the vector values must compare the exact bytes and project restrictions against retained authoritative RFC 8785 and RFC 8259 text. A separately installed/acquired reference implementation would require separate authorization; none may be downloaded in this assignment."
+}

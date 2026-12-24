@@ -1,0 +1,25 @@
+{
+  "artifact_type": "public disclosure review for proposed scoped checkpoint",
+  "repository": "clamchop-1/mac-inference-project-",
+  "branch": "main",
+  "scope_review": "Reviewed accepted implementation, sanitized acceptance summaries, declarative contract/projection/canonical encoding and verified vector artifact. No credentials/secrets, raw session transcript, raw Qwen transcript, raw runtime output, environment dump, private operational data, virtual environment, model/VM artifacts or backup content included. Heuristic scanning is not a guarantee; reviewer also inspected content categories and path scope.",
+  "excluded": [
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224/CODEX-SESSION-A09-A10-SUBMISSION-EXCERPT.jsonl",
+      "reason": "raw Codex session excerpt; user explicitly excludes raw session transcripts"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224/runtime/",
+      "reason": "complete private runtime outputs, command captures and environment-specific records omitted; local package remains authoritative and hash-referenced"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224/runtime/*/xcrun_db",
+      "reason": "private operational side artifacts omitted"
+    },
+    {
+      "path": "Qwen4 original review transcript",
+      "reason": "not located; only operator-attributed summary is included"
+    }
+  ],
+  "effect": "Remote users can inspect accepted source, spec, projected accepted disposition and artifact hashes, but cannot reproduce every local outer/inner execution from the public checkpoint alone; the local immutable package retains complete evidence."
+}

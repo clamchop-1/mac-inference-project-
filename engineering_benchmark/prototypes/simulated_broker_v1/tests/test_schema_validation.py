@@ -280,6 +280,10 @@ class SchemaValidationTests(unittest.TestCase):
         value = request_fixture(); value["operation"] = "UNSUPPORTED_OPERATION"
         self.assertFalse(self.bundle.validate_request(value).valid)
         value = request_fixture(); value["backend"]["backend_id"] = ""
+        self.assertTrue(self.bundle.validate_request(value).valid)
+        value = request_fixture(); del value["backend"]["backend_id"]
+        self.assertFalse(self.bundle.validate_request(value).valid)
+        value = request_fixture(); value["backend"]["backend_id"] = 1
         self.assertFalse(self.bundle.validate_request(value).valid)
         # The authoritative schema specifies item type, minItems, and
         # uniqueItems here, but no item minLength. Empty strings therefore

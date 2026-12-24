@@ -1,0 +1,74 @@
+{
+  "artifact_type": "formal project P0-B acceptance record",
+  "disposition": "P0-B ACCEPTED FOR THE VERIFIED SYNTHETIC PURE-TEST SCOPE; NONBLOCKING FOLLOW-UPS F-02/F-03 RETAINED",
+  "runtime_evidence": {
+    "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224",
+    "manifest_sha256": "9e7d4f2e8e28a35657236fe250a403d2c036b600a49257de816954dfc434b403",
+    "entries": 59,
+    "bytes": 434159,
+    "all_entries_verified": true
+  },
+  "qualification": {
+    "A09_P0B": {
+      "attempt_id": "c4-p0b-runtime-correction-20261224-A09",
+      "profile_sha256": "47f4cb2d8b0499652b70d05c21b8fb557991eecbc1532ead016952d336006775",
+      "authorized": 24,
+      "executed": 24,
+      "passed": 24,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "outer_exit": 0,
+      "inner_exit": 0,
+      "timeout": false,
+      "seven_previous_failures": "all passed",
+      "mutable_configuration_regression": "passed"
+    },
+    "A10_P0A": {
+      "attempt_id": "c4-p0a-runtime-correction-20261224-A10",
+      "profile_sha256": "9c61a5077775c4953c5a0300cf90247c9dab4c5eb9dd2e99906aedb32034aa93",
+      "authorized": 33,
+      "executed": 33,
+      "passed": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "outer_exit": 0,
+      "inner_exit": 0,
+      "timeout": false,
+      "conditional_gate": "A09 complete success verified before A10 authorization consumption"
+    }
+  },
+  "separate_historical_qualification": {
+    "controller_pure_methods": {
+      "count": 34,
+      "status": "previously accepted in separate runs"
+    }
+  },
+  "combined_unique_pure_method_coverage": {
+    "count": 91,
+    "composition": {
+      "P0A_parser": 33,
+      "P0B_schema": 17,
+      "P0B_semantic": 7,
+      "controller_pure": 34
+    },
+    "same_execution_claim": false
+  },
+  "not_accepted_or_qualified": [
+    "seven real-process integration methods",
+    "Track B",
+    "real-backend qualification",
+    "VM isolation",
+    "production readiness",
+    "live benchmark inference",
+    "organizationally independent certification",
+    "independent backup",
+    "P0-C implementation",
+    "P0-D/P1 and later"
+  ]
+}

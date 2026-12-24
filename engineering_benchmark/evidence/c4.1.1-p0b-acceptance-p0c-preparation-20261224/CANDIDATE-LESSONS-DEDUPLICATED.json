@@ -1,0 +1,106 @@
+{
+  "artifact_type": "deduplicated candidate engineering knowledge record",
+  "status": "CANDIDATE; NOT PROMOTED TO POLICY OR EXECUTABLE SKILL",
+  "map_to_existing_roadmap": [
+    "unified execution broker: strict parser, schema/semantic validation, P0-C canonicalization/projection/digest and later admission boundaries",
+    "intelligent multi-agent orchestration: complete-chain bindings, durable receipts, compact summaries and recovery without replay"
+  ],
+  "lessons": [
+    {
+      "lesson": "format callbacks can receive non-string values",
+      "provenance": "P0-B corrected adapter source and A09 results",
+      "applicability": "jsonschema adapter boundary; strings get strict UUID/UTC check while schema enforces types/nullability",
+      "limitations": "Dependency versions and validator APIs may differ; verify against pinned implementation",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "P0-B format adapter and tests"
+    },
+    {
+      "lesson": "schema type and format checks have distinct jobs",
+      "provenance": "P0-B schema and A09 positive/negative controls",
+      "applicability": "locations with format must carry suitable type constraints",
+      "limitations": "Does not grant semantic or execution authority",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "P0-B schemas"
+    },
+    {
+      "lesson": "public mutable validation objects must not weaken authoritative validation",
+      "provenance": "P0-B mutable checker regression passed in A09",
+      "applicability": "detached public checker vs authoritative validator",
+      "limitations": "Only the covered mutation scenarios are evidenced",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "P0-B checker encapsulation"
+    },
+    {
+      "lesson": "test expectations must match exact schema location",
+      "provenance": "A09 corrected backend_id and required_capabilities cases",
+      "applicability": "request backend_id string has no minLength; keep separate external record constraint",
+      "limitations": "Schema-valid empty identifiers do not imply authorization/eligibility",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "P0-C and future validation tests"
+    },
+    {
+      "lesson": "map failures to exact executed source and traceback; separate reached from latent assertions",
+      "provenance": "A07/A09 retained records and F-01 correction",
+      "applicability": "runtime failure attribution and acceptance review",
+      "limitations": "Do not generalize beyond preserved source version",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "qualification evidence process"
+    },
+    {
+      "lesson": "bind complete execution chain and per-process env/cwd",
+      "provenance": "A07 recovery and A09/A10 profiles",
+      "applicability": "outer runner and inner unittest are separate processes",
+      "limitations": "Not general descendant containment",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "execution profile format"
+    },
+    {
+      "lesson": "derive repeated hashes/attempt identities from verified bytes and reconcile nested fields",
+      "provenance": "profile reconciliations and consumption records",
+      "applicability": "single-source preparation and pre-consumption gates",
+      "limitations": "Never repair consumed records",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "authorization/profile preparation"
+    },
+    {
+      "lesson": "prepare exact submission args before consuming authorization",
+      "provenance": "A07 orchestration failure analysis",
+      "applicability": "single-use execution authorization",
+      "limitations": "Submission intent is not actual submission",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "orchestration boundary"
+    },
+    {
+      "lesson": "do not parse possibly truncated tool output as whole structured artifact",
+      "provenance": "A07 recovered orchestration JSON parse failure",
+      "applicability": "bounded tool-output interface",
+      "limitations": "Validate complete local bytes; report compact summaries",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "orchestration transport"
+    },
+    {
+      "lesson": "separate bootstrap, submission, workload launch and workload completion",
+      "provenance": "A07/A09/A10 evidence",
+      "applicability": "runtime state classification",
+      "limitations": "Missing evidence stays unresolved; no replay after ambiguous consumption",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "runner evidence schema"
+    },
+    {
+      "lesson": "persist bounded outer and inner evidence outside model context; recover narrow session records",
+      "provenance": "A09/A10 outer captures and recovered A07 records",
+      "applicability": "context resilience",
+      "limitations": "No crash-proof durability or general containment claim",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "existing test_evidence runner invocation/capture"
+    },
+    {
+      "lesson": "preserve exact historical paths and sidecar failures separately from authoritative workload evidence",
+      "provenance": "Qwen4 F-02/F-03 and A09 records",
+      "applicability": "provenance; metadata is ancillary",
+      "limitations": "Do not edit historical files; transient writer fix only before reuse",
+      "related_existing_knowledge": "Deduplicates candidate notes in prior P0-B correction/runtime and A07 recovery packages; not an authoritative skill.",
+      "suggested_location": "reporting/orchestration records"
+    }
+  ]
+}

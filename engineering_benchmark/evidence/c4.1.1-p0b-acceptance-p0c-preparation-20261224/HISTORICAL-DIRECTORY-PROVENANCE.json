@@ -1,0 +1,31 @@
+{
+  "artifact_type": "historical execution directory provenance clarification",
+  "status": "HISTORICAL PATHS PRESERVED; NO RENAME OR REWRITE",
+  "relationships": [
+    {
+      "item": "A07 recovery preparation",
+      "attempt_id": "c4-p0b-runtime-correction-20261224-A07",
+      "note": "A07 was consumed; orchestration failed before outer workload submission; it is not A09 execution evidence."
+    },
+    {
+      "item": "A09 finalized P0-B execution profile",
+      "attempt_id": "c4-p0b-runtime-correction-20261224-A09",
+      "profile_sha256": "47f4cb2d8b0499652b70d05c21b8fb557991eecbc1532ead016952d336006775"
+    },
+    {
+      "item": "A10 finalized conditional P0-A profile",
+      "attempt_id": "c4-p0a-runtime-correction-20261224-A10",
+      "profile_sha256": "9c61a5077775c4953c5a0300cf90247c9dab4c5eb9dd2e99906aedb32034aa93"
+    },
+    {
+      "item": "actual A09/A10 execution paths",
+      "note": "Historical HOME/TMPDIR and command records include A07-named preparation directory. This name is provenance, not an attempt-identity substitution."
+    },
+    {
+      "item": "consolidated runtime evidence",
+      "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224",
+      "manifest_sha256": "9e7d4f2e8e28a35657236fe250a403d2c036b600a49257de816954dfc434b403"
+    }
+  ],
+  "future_naming": "Use attempt-specific preparation, HOME/TMPDIR and evidence directory names; derive references from the finalized profile and verified attempt identity."
+}

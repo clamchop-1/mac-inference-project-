@@ -1,0 +1,140 @@
+{
+  "artifact_type": "accepted P0-A/P0-B implementation and prerequisite identity inventory",
+  "status": "HASHES VERIFIED AGAINST WORKSPACE BYTES",
+  "qualification_scope": "synthetic pure-test qualification only",
+  "source_test_files": [
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+      "bytes": 14528,
+      "sha256": "ef69b5f4ac9657ae4bc1dcd2d160447272182415e5cf385a789a03f70a289461",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py",
+      "bytes": 20015,
+      "sha256": "8bc7fafef0e8e7662cfbf7c460bcf21a4c06c040cf50fc105934adbc28ffcbc9",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/semantic_validation.py",
+      "bytes": 3579,
+      "sha256": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py",
+      "bytes": 4662,
+      "sha256": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/__init__.py",
+      "bytes": 85,
+      "sha256": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/__init__.py",
+      "bytes": 967,
+      "sha256": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/types.py",
+      "bytes": 2804,
+      "sha256": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/validation.py",
+      "bytes": 14532,
+      "sha256": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_request_parsing.py",
+      "bytes": 12220,
+      "sha256": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91",
+      "verified": true
+    }
+  ],
+  "authoritative_and_prerequisite_artifacts": [
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/EXECUTION-CONTRACT-V2.schema.json",
+      "bytes": 18828,
+      "sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/BACKEND-CAPABILITIES.schema.json",
+      "bytes": 7999,
+      "sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/GRANT-SCOPE-FIELDS.json",
+      "bytes": 10156,
+      "sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-ENCODING.md",
+      "bytes": 7521,
+      "sha256": "ea616a21b6c479e74be98d7036a87566ab78d8752f2becfb9ed9e02c6ffb7078",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/assignment-drafts/c4.1.1-unified-execution-contract-broker-design-v2.1-20261223/CANONICAL-KNOWN-ANSWER-VECTORS.json",
+      "bytes": 5835,
+      "sha256": "c57b997cb7bb6fb9f5f0ed907dfbd8fcfe822c02976ec6090579a6cc4123f9b0",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+      "bytes": 25435,
+      "sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-evidence-20261223/P0-CANONICAL-VECTOR-VERIFICATION.json",
+      "bytes": 16379,
+      "sha256": "a7f286dfa6271231933a6801440357a54c3c3599175b2569c3a240b189fb2234",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-DEPENDENCY-CLOSURE.json",
+      "bytes": 2328,
+      "sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+      "verified": true
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0-final-targeted-correction-evidence-20261223/P0-TIMESTAMP-ACCEPTANCE-CASES.json",
+      "bytes": 4239,
+      "sha256": "985a6ad0028e70370c3ff3992b52a655c57c043555d128f72ac18e290139a5e8",
+      "verified": true
+    }
+  ],
+  "runtime_package": {
+    "path": "engineering_benchmark/evidence/c4.1.1-a09-a10-runtime-qualification-20261224",
+    "manifest_sha256": "9e7d4f2e8e28a35657236fe250a403d2c036b600a49257de816954dfc434b403",
+    "entries": 59,
+    "bytes": 434159,
+    "all_entries_verified": true
+  },
+  "runtime_profiles": {
+    "A09": {
+      "attempt_id": "c4-p0b-runtime-correction-20261224-A09",
+      "sha256": "47f4cb2d8b0499652b70d05c21b8fb557991eecbc1532ead016952d336006775",
+      "methods": 24
+    },
+    "A10": {
+      "attempt_id": "c4-p0a-runtime-correction-20261224-A10",
+      "sha256": "9c61a5077775c4953c5a0300cf90247c9dab4c5eb9dd2e99906aedb32034aa93",
+      "methods": 33
+    }
+  },
+  "limits": [
+    "No runtime claim beyond the retained A09/A10 package",
+    "No real-process integration, backend, VM, production, live inference, or authority qualification"
+  ]
+}

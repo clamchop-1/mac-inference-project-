@@ -1,0 +1,42 @@
+{
+  "artifact_type": "P0-B formal acceptance and P0-C preparation evidence manifest",
+  "entry_count": 7,
+  "total_bytes": 25472,
+  "entries": [
+    {
+      "path": "ACCEPTED-IMPLEMENTATION-INVENTORY.json",
+      "bytes": 5910,
+      "sha256": "e2940e5bd947eb52acf10931821587dd36072879c6183dc9797e5eb8ce839343"
+    },
+    {
+      "path": "CANDIDATE-LESSONS-DEDUPLICATED.json",
+      "bytes": 6954,
+      "sha256": "add330d818ca9d328505886c40b5dfffadc2decdf058d8175b21e36e6c8d6f88"
+    },
+    {
+      "path": "FORMAL-P0B-ACCEPTANCE.json",
+      "bytes": 2284,
+      "sha256": "8ae6c64c2db45fe85613d976d775430147acea5982298889f9a521f26279f934"
+    },
+    {
+      "path": "HISTORICAL-DIRECTORY-PROVENANCE.json",
+      "bytes": 1496,
+      "sha256": "c53f404027b43bb71dc01006d31c33bd07cffe04cbb5a9efedd2c27b2398f86a"
+    },
+    {
+      "path": "P0-C-IMPLEMENTATION-ASSIGNMENT.md",
+      "bytes": 5042,
+      "sha256": "a3d6af5cd81ff3319f8dbf631706fd46d375ad7447419e9b75b9ffa869c5d484"
+    },
+    {
+      "path": "PUBLIC-DISCLOSURE-REVIEW.json",
+      "bytes": 1757,
+      "sha256": "8e5f249c886a75860fcfde09d6396d4aabdf4e7ef82ee85536e7121490e79b98"
+    },
+    {
+      "path": "QWEN4-ACCEPTANCE-AND-FINDINGS.json",
+      "bytes": 2029,
+      "sha256": "77db894350befdedb94ee4eb337b7f1d15eb2331a745c994f1800ec3187cabe8"
+    }
+  ]
+}
