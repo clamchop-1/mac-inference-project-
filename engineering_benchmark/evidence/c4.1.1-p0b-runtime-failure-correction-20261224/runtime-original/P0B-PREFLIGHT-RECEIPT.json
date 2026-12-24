@@ -1,0 +1,381 @@
+{
+  "artifact_type": "P0-B exact-attempt preflight receipt",
+  "recorded_at_utc": "2026-12-24T01:30:11Z",
+  "status": "PREFLIGHT COMPLETE \u2014 AUTHORIZATION NOT YET CONSUMED \u2014 NO TEST PROCESS STARTED",
+  "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+  "profile_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-EXECUTION-PROFILE-FINAL.json",
+  "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "authorization_id": "c4-p0b-runtime-recovery-20261224-auth-A01",
+  "authorization_status": "authorized, not consumed",
+  "argv": [
+    "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority",
+    "test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values",
+    "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators"
+  ],
+  "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+  "actual_working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "execution_tool_workdir_verified": true,
+  "inventory": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/P0-B-TEST-INVENTORY-SUCCESSOR.json",
+    "sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa",
+    "methods": 24,
+    "explicit_ids": [
+      "test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+      "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker",
+      "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker",
+      "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format",
+      "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema",
+      "test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+      "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+      "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority",
+      "test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values",
+      "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators"
+    ]
+  },
+  "source_test_identities": {
+    "broker_v1/contract/schema_validation.py": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+    "broker_v1/contract/semantic_validation.py": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46",
+    "tests/test_schema_validation.py": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19",
+    "tests/test_semantic_validation.py": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+  },
+  "interpreter": {
+    "approved_executable_path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "approved_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "venv_executable_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "venv_resolved_executable": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "venv_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "implementation": "CPython",
+    "version": "3.13.18",
+    "architecture": "arm64",
+    "system_site_packages": false,
+    "dependency_closure_path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-DEPENDENCY-CLOSURE.json",
+    "dependency_closure_sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+    "dependencies": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1"
+    }
+  },
+  "tools": {
+    "timeout": {
+      "executable": "/usr/bin/timeout",
+      "sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d",
+      "argv": [
+        "-v",
+        "-k",
+        "2s",
+        "30s"
+      ]
+    },
+    "capture": {
+      "executable": "/usr/bin/head",
+      "sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777",
+      "argv": [
+        "-c",
+        "1048577"
+      ],
+      "sentinel_bytes": 1
+    },
+    "shell": {
+      "executable": "/bin/zsh",
+      "pipefail": true
+    }
+  },
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1:/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+    "HOME": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01",
+    "TMPDIR": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01"
+  },
+  "limits": {
+    "timeout_seconds": 30,
+    "kill_after_seconds": 2,
+    "output_bytes_including_sentinel": 1048577
+  },
+  "evidence_destination": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01",
+  "destination_uid": 501,
+  "destination_mode": "0700",
+  "destination_empty": true,
+  "destination_symlink": false,
+  "eligibility": "Static eligibility assessment reviewed against current exact tests/imports: bounded synthetic, process-free; no subprocess/controller/backend/network/VM/production/live grant/model path. Local schema references only; the remote reference case rejects before retrieval.",
+  "baseline_manifests": [
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/RUNTIME-EVIDENCE-MANIFEST.json",
+      "sha256": "669d7a28577fc126580afb6d3c5ef49e1eeae5f9169d7d5bdb1732eee398e625",
+      "entries": 5,
+      "bytes": 11382,
+      "verified_entries": [
+        {
+          "manifest_path": "QWEN4-FOCUSED-REVIEW-SUMMARY.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/QWEN4-FOCUSED-REVIEW-SUMMARY.md",
+          "bytes": 1442,
+          "sha256": "d532ec81ede81c93b7c8a739eedd0b62c01edbacadc14d024bafd75b356efda7"
+        },
+        {
+          "manifest_path": "P0B-PREFLIGHT-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/P0B-PREFLIGHT-RECEIPT.json",
+          "bytes": 6350,
+          "sha256": "f8b508c5aa238db6a9b6c0e458665f7dcfd053e3e27675782dcac25557a0f215"
+        },
+        {
+          "manifest_path": "P0B-AUTHORIZATION-CONSUMPTION.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/P0B-AUTHORIZATION-CONSUMPTION.json",
+          "bytes": 1187,
+          "sha256": "26fe7fcdb9079500965d0eee9d7eb1f4dea0ca7ca87d7175f40854d644b5b161"
+        },
+        {
+          "manifest_path": "P0B-ATTEMPT-01-STOP-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/P0B-ATTEMPT-01-STOP-RECEIPT.json",
+          "bytes": 1437,
+          "sha256": "bfc8ac52270ee88308fe85627b7b09dc07658821e4508cbcd281e03822134e04"
+        },
+        {
+          "manifest_path": "FINAL-DISPOSITION.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-corrected-runtime-qualification-20261224/FINAL-DISPOSITION.json",
+          "bytes": 966,
+          "sha256": "296e2835379d4c58840971fe5ac7b37f62f739a3f4a108e470023229c9ad923e"
+        }
+      ]
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/EVIDENCE-MANIFEST.json",
+      "sha256": "abaa4ed4d3d200afd295f468036327700bdd3c9136a195a5d387e3508d319aee",
+      "entries": 12,
+      "bytes": 76417,
+      "verified_entries": [
+        {
+          "manifest_path": "PREFLIGHT-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/PREFLIGHT-RECEIPT.json",
+          "bytes": 3460,
+          "sha256": "0e4411d9b50cdea740fbe8630d126bdc57917835480756ddadcfa083468b28ff"
+        },
+        {
+          "manifest_path": "schema_validation.py.original",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/schema_validation.py.original",
+          "bytes": 13777,
+          "sha256": "584099866a632ede13e1f3aee025dfd8ddd2a7ab8e54294a1469ec8c445d5777"
+        },
+        {
+          "manifest_path": "test_schema_validation.py.original",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/test_schema_validation.py.original",
+          "bytes": 16641,
+          "sha256": "68a86b70a4d526b852b1fe419bb77afea12a9ee7dbf8ef43bcb49f056fef9c15"
+        },
+        {
+          "manifest_path": "DEFECT-ANALYSIS.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/DEFECT-ANALYSIS.md",
+          "bytes": 2756,
+          "sha256": "ad716070c1e0ea624248f781c72456ae76d80383f4153573e2fcf618dd9960cc"
+        },
+        {
+          "manifest_path": "PREVIOUS-AUTHORIZATION-DISPOSITION.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/PREVIOUS-AUTHORIZATION-DISPOSITION.json",
+          "bytes": 892,
+          "sha256": "bcdf6cdfb5f959b293371f1b23135565d514229cfdddafa6c0cde872246600a8"
+        },
+        {
+          "manifest_path": "P0-B-TEST-INVENTORY-SUCCESSOR.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/P0-B-TEST-INVENTORY-SUCCESSOR.json",
+          "bytes": 16165,
+          "sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa"
+        },
+        {
+          "manifest_path": "REGRESSION-COVERAGE-MATRIX.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/REGRESSION-COVERAGE-MATRIX.json",
+          "bytes": 1752,
+          "sha256": "c8860d8337cf1cd067d8b12f1602f1c776aafa7107a07ae05a9bd1dfeb3e5f6c"
+        },
+        {
+          "manifest_path": "FOCUSED-QWEN4-REVIEW-ASSIGNMENT.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/FOCUSED-QWEN4-REVIEW-ASSIGNMENT.md",
+          "bytes": 2417,
+          "sha256": "e8a0d16025d90655190f4011343f971b2ee69779f490808fe2f434c3c3436abc"
+        },
+        {
+          "manifest_path": "SUCCESSOR-RUNTIME-QUALIFICATION-PROPOSAL.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/SUCCESSOR-RUNTIME-QUALIFICATION-PROPOSAL.json",
+          "bytes": 12170,
+          "sha256": "885b71e6fdadcc0287fa1007c59e0c88a033bfa62b219b4bc2083cf23429cd3c"
+        },
+        {
+          "manifest_path": "STATIC-VERIFICATION-REPORT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/STATIC-VERIFICATION-REPORT.json",
+          "bytes": 3109,
+          "sha256": "32a0e8db8fb6234cd5e8142cc82ef67b311bf46d76702eb6ecae8739cc542dac"
+        },
+        {
+          "manifest_path": "CORRECTION-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/CORRECTION-RECEIPT.json",
+          "bytes": 2459,
+          "sha256": "8829516f839d3d1d9a8d6956b9f1aea0eac4209f1774a92382275dbbf9ea4888"
+        },
+        {
+          "manifest_path": "CANDIDATE-LESSONS.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/CANDIDATE-LESSONS.md",
+          "bytes": 819,
+          "sha256": "c2e7a161237b616c4985230c9d40d4f9259291341188ea82c85d5e0fc8f9bf78"
+        }
+      ]
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0B-EVIDENCE-MANIFEST.json",
+      "sha256": "e185846e33a597838842fea5c73ca63f2a21a3ad8a3633d60417d5abbcb12c84",
+      "entries": 16,
+      "bytes": 87467,
+      "verified_entries": [
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/BOUNDED-P0B-RUNTIME-QUALIFICATION-PROPOSAL.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/BOUNDED-P0B-RUNTIME-QUALIFICATION-PROPOSAL.md",
+          "bytes": 3795,
+          "sha256": "934cbe24f16a5021e8449aa50e9a67921aba6aced00d18f0fe4485da946d45fb"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/CANDIDATE-ENGINEERING-LESSONS.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/CANDIDATE-ENGINEERING-LESSONS.md",
+          "bytes": 1225,
+          "sha256": "c65ea7f159ce44a77266110747f20775a9f854f3f5c5db5b23a29b1b796146dc"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/IMPLEMENTATION-REPORT.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/IMPLEMENTATION-REPORT.md",
+          "bytes": 3674,
+          "sha256": "2bc2078c3259b4af63256e84e8903c9fdedd76c87a20a03773b10aa202faab04"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-A-REGRESSION-TEST-INVENTORY.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-A-REGRESSION-TEST-INVENTORY.json",
+          "bytes": 2965,
+          "sha256": "110af418f99ad7507b70e874c35e6194d60c2c65b24da6462f721465248e203c"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-B-IMPLEMENTATION-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-B-IMPLEMENTATION-RECEIPT.json",
+          "bytes": 3621,
+          "sha256": "16c6b1f78cdefa00236a92d622f1eb1c882a2d8dd9184022723515fad203d946"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-B-TEST-INVENTORY.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/P0-B-TEST-INVENTORY.json",
+          "bytes": 14800,
+          "sha256": "1c540881f8f013625efe0024b843ec4e8a5ae4f291f71fd9be1f8802049aea9c"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/PREFLIGHT-RECEIPT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/PREFLIGHT-RECEIPT.json",
+          "bytes": 5103,
+          "sha256": "e55fbe98cf4f594e9f7ae2223b4db8e7b9e5ca5cc61c094e22f4bebf1b0ae49b"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/QWEN4-SOURCE-REVIEW-ASSIGNMENT.md",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/QWEN4-SOURCE-REVIEW-ASSIGNMENT.md",
+          "bytes": 2419,
+          "sha256": "09112dbc66eb78427852adc4735a9ca9bd667a690e6c0d9bb2602bb1163f98dd"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/REQUIREMENT-SOURCE-TEST-MATRIX.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/REQUIREMENT-SOURCE-TEST-MATRIX.json",
+          "bytes": 3435,
+          "sha256": "98f3434a97b9668405034e50c533ab5ff77d53b6162286492bb55962f9db07bd"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/SEMANTIC-RULE-MATRIX.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/SEMANTIC-RULE-MATRIX.json",
+          "bytes": 2995,
+          "sha256": "b7799a36735e7c38321e799ca0111484cf506e27c2df9c702af07562d913af41"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/STATIC-VERIFICATION-REPORT.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/STATIC-VERIFICATION-REPORT.json",
+          "bytes": 1958,
+          "sha256": "ceaad2560b7b0a49a08dd8a81a145d48157ecd17c4d6dd4f189058e75d5a188e"
+        },
+        {
+          "manifest_path": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/TIMESTAMP-COVERAGE-MATRIX.json",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-implementation-evidence-20261223/TIMESTAMP-COVERAGE-MATRIX.json",
+          "bytes": 2818,
+          "sha256": "655afe8785e6e075a3638e1855248222477480bf7ce540ff1fefb868e3328193"
+        },
+        {
+          "manifest_path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/schema_validation.py.original",
+          "bytes": 13777,
+          "sha256": "584099866a632ede13e1f3aee025dfd8ddd2a7ab8e54294a1469ec8c445d5777"
+        },
+        {
+          "manifest_path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/semantic_validation.py",
+          "verified_from": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/semantic_validation.py",
+          "bytes": 3579,
+          "sha256": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46"
+        },
+        {
+          "manifest_path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py",
+          "verified_from": "engineering_benchmark/evidence/c4.1.1-p0b-mutable-validation-correction-20261224/test_schema_validation.py.original",
+          "bytes": 16641,
+          "sha256": "68a86b70a4d526b852b1fe419bb77afea12a9ee7dbf8ef43bcb49f056fef9c15"
+        },
+        {
+          "manifest_path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py",
+          "verified_from": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py",
+          "bytes": 4662,
+          "sha256": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+        }
+      ]
+    }
+  ],
+  "historical_manifest_note": "P0-B original manifest entries for the subsequently corrected schema module and schema tests were verified against the exact original snapshots retained by the correction package; all other entries verified at original paths.",
+  "prior_attempt_disposition": {
+    "previous_p0b": "consumed without launch; permanently ineligible",
+    "previous_p0a": "unconsumed and superseded",
+    "automatic_retry": false
+  },
+  "completion": {
+    "launched": false,
+    "consumption_written": false
+  }
+}

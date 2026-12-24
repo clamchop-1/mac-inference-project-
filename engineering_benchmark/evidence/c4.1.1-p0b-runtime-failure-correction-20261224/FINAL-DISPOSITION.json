@@ -1,0 +1,31 @@
+{
+  "artifact_type": "final P0-B runtime failure correction disposition",
+  "disposition": "A. ALL SEVEN OBSERVED FAILURES ADDRESSED — READY FOR FOCUSED CORRECTION REVIEW",
+  "distinct_confirmed_root_causes": 2,
+  "failures_by_cause": {
+    "P0B-RC-01": [
+      "test_schema_validation_preserves_required_nullable_values",
+      "test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+      "test_schema_validation_accepts_complete_capability_record",
+      "test_semantic_validation_accepts_consistent_simulated_classification",
+      "test_semantic_validation_rejects_simulated_qualification_for_real_request",
+      "test_semantic_validation_never_grants_real_execution_authority"
+    ],
+    "P0B-RC-02": [
+      "test_schema_validation_enforces_enums_and_string_array_bounds"
+    ]
+  },
+  "corrections": [
+    "Format callbacks accept non-string instances at the format layer and delegate string instances to unchanged strict project UUID/date-time validators; schema type constraints remain authoritative.",
+    "Nullable capability and attempt-event assertions cover null date-time and UUID values.",
+    "The required_capabilities test now matches the schema: empty string is accepted; empty array, non-string items, and duplicates are rejected."
+  ],
+  "changed_files": [
+    "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+    "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py"
+  ],
+  "test_count": {"schema": 17, "semantic": 7, "total": 24},
+  "runtime_status": "CORRECTED TESTS NOT EXECUTED; no runtime pass is claimed",
+  "remaining_uncertainty": "Only runtime behavior of the corrected code remains unverified. No specification contradiction was found.",
+  "authorization_status": "The failed P0-B attempt remains consumed and ineligible for reuse. P0-A remains unconsumed and unlaunched. Successor profiles are proposals only and require fresh authorization."
+}

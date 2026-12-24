@@ -1,0 +1,53 @@
+{
+  "artifact_type": "P0-B bounded pure-test execution receipt",
+  "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+  "authorization_id": "c4-p0b-runtime-recovery-20261224-auth-A01",
+  "consumption_id": "c4-p0b-runtime-recovery-20261224-consume-A01",
+  "status": "EXECUTED \u2014 FAILURES \u2014 STOP; NO RETRY",
+  "profile_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-EXECUTION-PROFILE-FINAL.json",
+  "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "preflight_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-PREFLIGHT-RECEIPT.json",
+  "preconsumption_check_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-PRECONSUMPTION-BINDING-CHECK.json",
+  "consumption_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-AUTHORIZATION-CONSUMPTION.json",
+  "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "actual_tool_workdir_verified": true,
+  "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+  "expected": 24,
+  "loaded_and_executed": 24,
+  "passed": 17,
+  "failed": 7,
+  "errors": 0,
+  "skips": 0,
+  "loader_errors": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "test_reported_elapsed_seconds": 0.06,
+  "exit_status": 1,
+  "timeout_triggered": false,
+  "output": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01/runner-output.bin",
+    "bytes": 9956,
+    "sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12",
+    "under_cap": true,
+    "complete_unittest_summary": true
+  },
+  "failed_tests": [
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority"
+  ],
+  "mutable_configuration_regression": "test_public_format_checker_mutations_do_not_weaken_authoritative_validators \u2014 PASS",
+  "direct_runner_cleanup": {
+    "timeout_reported_child_pid": 38847,
+    "timeout_reported_exit_status": 1,
+    "post_run_ps_listing_absent": true,
+    "no_timeout_escalation_reported": true,
+    "no_general_descendant_containment_claim": true
+  },
+  "secondary_collection_note": "A post-run shasum display command contained a misspelled evidence-directory path and returned an error; the existing runner-output file was subsequently hashed at its correct path. This did not alter the captured output or test execution.",
+  "P0A": "Not eligible; conditional on full P0-B pass, so no P0-A authorization was consumed or launch attempted."
+}

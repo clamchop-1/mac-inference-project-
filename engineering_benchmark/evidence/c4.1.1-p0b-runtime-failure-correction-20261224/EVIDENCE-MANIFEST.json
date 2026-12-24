@@ -1,0 +1,123 @@
+{
+  "artifact_type": "P0-B runtime failure correction evidence manifest",
+  "status": "TARGETED CORRECTION COMPLETE; FOCUSED REVIEW PENDING; CORRECTED TESTS NOT EXECUTED",
+  "entry_count": 23,
+  "total_bytes": 163041,
+  "entries": [
+    {
+      "path": "CANDIDATE-ENGINEERING-LESSONS.md",
+      "bytes": 1159,
+      "sha256": "fa4dcfe779bd52175b387ccc6af77060cb1363e0162b060f78de604a50a9874e"
+    },
+    {
+      "path": "CORRECTION-RECEIPT.json",
+      "bytes": 3224,
+      "sha256": "20e2c7b5c49a34de54f515fddbc9726cf1ce5d2c1c5db0af30ec8589222295d5"
+    },
+    {
+      "path": "CORRECTION-REPORT.md",
+      "bytes": 3825,
+      "sha256": "b7814e89e0e411d58c45ef8c82ec18bc1ae2f7860f35a8ab4b6521a49d60a1a2"
+    },
+    {
+      "path": "FINAL-DISPOSITION.json",
+      "bytes": 1987,
+      "sha256": "8a4863fbdb07f238e42b3cbd98fec69cc9713ce1b4c042be5326cd154b5d3393"
+    },
+    {
+      "path": "FINAL-STATIC-VERIFICATION.json",
+      "bytes": 1646,
+      "sha256": "e1f1d63fffe11da7c1f8dca32ffbe7d817c84a5b4703f704e7d99656fe3b8c00"
+    },
+    {
+      "path": "FOCUSED-QWEN4-REVIEW-ASSIGNMENT.md",
+      "bytes": 1965,
+      "sha256": "f4f5891fc2a9e35ca3ac917e3daf678cb79aa521bc8ddddf7dddb84e6bc4d372"
+    },
+    {
+      "path": "P0-B-TEST-INVENTORY-SUCCESSOR.json",
+      "bytes": 16430,
+      "sha256": "00ae45d13e9f848a1f90e083cdf96a9f60d713485be395cfe46eeadb858a7314"
+    },
+    {
+      "path": "P0A-REGRESSION-EXECUTION-PROFILE-FINAL.json",
+      "bytes": 11457,
+      "sha256": "fecd7ddbe213e171da792875107193b976ff093ec766f0ffe39c29da73cf1a82"
+    },
+    {
+      "path": "P0B-EXECUTION-PROFILE-FINAL.json",
+      "bytes": 10887,
+      "sha256": "96d7dbe551ff923f3ce52cab8bac49788fb6a9c020718f19798187056234213b"
+    },
+    {
+      "path": "PREFLIGHT-RECEIPT.json",
+      "bytes": 2609,
+      "sha256": "14ebb8e4326915ba3ba84d246af2fbea7c8c942a67c12a30dcc6273c23c879d6"
+    },
+    {
+      "path": "ROOT-CAUSE-MATRIX.json",
+      "bytes": 6605,
+      "sha256": "9dd2270cd489a338365bb531e87b0ff35ff34eeb5c148a0f4056a1cfa9c1f07c"
+    },
+    {
+      "path": "STATIC-VERIFICATION-REPORT.json",
+      "bytes": 2502,
+      "sha256": "6606f9a8b198461316a90decb53f2ec50bc0988b127407d2d1e3fdb29bd82db1"
+    },
+    {
+      "path": "SUCCESSOR-RUNTIME-QUALIFICATION-PROPOSAL.json",
+      "bytes": 4819,
+      "sha256": "3863a9627e1ff999e7ba31a67fdff1a0a22d385f23e59d82702499addc9ebbc5"
+    },
+    {
+      "path": "originals/schema_validation.py",
+      "bytes": 14089,
+      "sha256": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde"
+    },
+    {
+      "path": "originals/test_schema_validation.py",
+      "bytes": 18778,
+      "sha256": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19"
+    },
+    {
+      "path": "runtime-original/P0B-AUTHORIZATION-CONSUMPTION.json",
+      "bytes": 1272,
+      "sha256": "bb3119ec888e80e63e867deb4a71d23843534fa5536ae24a7465537cf584a43a"
+    },
+    {
+      "path": "runtime-original/P0B-AUTHORIZATION.json",
+      "bytes": 2807,
+      "sha256": "fc397c362ecc4b19ca3c99fa4ca3739c5c749cc23e5dafbc2213a04186c24add"
+    },
+    {
+      "path": "runtime-original/P0B-EXECUTION-PROFILE-FINAL.json",
+      "bytes": 10797,
+      "sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63"
+    },
+    {
+      "path": "runtime-original/P0B-EXECUTION-RECEIPT.json",
+      "bytes": 3449,
+      "sha256": "3bc152c64f10e818d26e1cfec5223a546c15700787640613089eadc353f9e958"
+    },
+    {
+      "path": "runtime-original/P0B-PRECONSUMPTION-BINDING-CHECK.json",
+      "bytes": 2116,
+      "sha256": "dce004ba5a429f61abe97549e3689f0e483b9d29cb4f01b64774fecb25eb652f"
+    },
+    {
+      "path": "runtime-original/P0B-PREFLIGHT-RECEIPT.json",
+      "bytes": 24206,
+      "sha256": "020aaf4bea5ca96f99a45a22e813e6d4149963bb7fe0e05a9ac7b6a837623cfe"
+    },
+    {
+      "path": "runtime-original/P0B-RESULT-INVENTORY.json",
+      "bytes": 6456,
+      "sha256": "c168fa63109b82d0240881f9140bb62f173cdd71653d0ec7185386de017029ab"
+    },
+    {
+      "path": "runtime-original/runner-output.bin",
+      "bytes": 9956,
+      "sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12"
+    }
+  ]
+}

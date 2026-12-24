@@ -1,0 +1,63 @@
+{
+  "artifact_type": "P0-B runtime failure targeted correction receipt",
+  "status": "ALL SEVEN OBSERVED FAILURES ADDRESSED — STATIC CHECKS COMPLETE — FOCUSED CORRECTION REVIEW PENDING",
+  "runtime_baseline": {
+    "manifest_sha256": "0d67f174b5eab155a13ac6f6551aa7a065efb59627d3b238b81d9d84754f5d34",
+    "manifest_entries": 18,
+    "manifest_bytes": 106036,
+    "output_sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12",
+    "output_bytes": 9956,
+    "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+    "observed_result": "24 executed; 17 passed; 7 failed; 0 errors; 0 skips; no timeout; exit 1; 0.060 seconds",
+    "mutable_configuration_regression": "passed",
+    "p0b_attempt_consumed_and_not_reusable": true,
+    "conditional_p0a_attempt_unconsumed_and_unlaunched": true
+  },
+  "root_cause_disposition": {
+    "distinct_confirmed_causes": 2,
+    "format_callback_nonstring_handling": "one implementation/integration defect explains six failed positive-control assertions; nullable UUID has the same static code-path concern and is now covered but was not reached in the failed run",
+    "required_capability_empty_item": "one incorrect test expectation; authoritative schema permits empty string items and defines minItems, item type, and uniqueItems"
+  },
+  "changed_files": [
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+      "before_sha256": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+      "after_sha256": "ef69b5f4ac9657ae4bc1dcd2d160447272182415e5cf385a789a03f70a289461"
+    },
+    {
+      "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py",
+      "before_sha256": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19",
+      "after_sha256": "49d98a9a7ea617efd461510329bb7d84650c47b58170bdacc0aed70f7c0bee7a"
+    }
+  ],
+  "changed_test_methods": [
+    "test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation_enforces_enums_and_string_array_bounds"
+  ],
+  "test_method_inventory": {
+    "schema": 17,
+    "semantic": 7,
+    "total": 24,
+    "methods_added": 0,
+    "methods_deleted": 0
+  },
+  "preserved": {
+    "all_five_accepted_p0a_files": true,
+    "semantic_validation_source_and_tests": true,
+    "authoritative_schemas": true,
+    "19_scalar_timestamp_fixtures": true,
+    "10_field_binding_assertions_and_five_schema_locations": true,
+    "mutable_checker_regression": true,
+    "interpreter_and_dependency_closure": true,
+    "local_only_reference_resolution_and_no_authority_boundary": true
+  },
+  "verification": {
+    "ast_parse": "PASS for four P0-B source/test modules",
+    "test_inventory_reconciled_to_ast": "PASS, all 24 method identifiers",
+    "source_and_schema_hashes": "PASS",
+    "runtime_tests_after_correction": false,
+    "imports_or_diagnostic_execution_after_correction": false,
+    "runtime_success_claimed": false
+  },
+  "next_step": "Focused Qwen4 review of the two causes and corrections; a later separate operator authorization is required for a fresh exact 24-method P0-B attempt and conditional 33-method P0-A attempt."
+}

@@ -1,0 +1,19 @@
+{
+  "artifact_type": "single-use P0-B authorization consumption record",
+  "consumption_id": "c4-p0b-runtime-recovery-20261224-consume-A01",
+  "consumed_at_utc": "2026-12-24T01:33:31Z",
+  "status": "BOUND AND CONSUMED \u2014 LAUNCH NOT YET VERIFIED",
+  "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+  "profile_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-EXECUTION-PROFILE-FINAL.json",
+  "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "authorization_id": "c4-p0b-runtime-recovery-20261224-auth-A01",
+  "authorization_sha256": "fc397c362ecc4b19ca3c99fa4ca3739c5c749cc23e5dafbc2213a04186c24add",
+  "preflight_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-PREFLIGHT-RECEIPT.json",
+  "preflight_sha256": "020aaf4bea5ca96f99a45a22e813e6d4149963bb7fe0e05a9ac7b6a837623cfe",
+  "preconsumption_check_sha256": "dce004ba5a429f61abe97549e3689f0e483b9d29cb4f01b64774fecb25eb652f",
+  "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+  "inventory_sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa",
+  "expected_methods": 24,
+  "launch_started": false,
+  "retry_permitted": false
+}

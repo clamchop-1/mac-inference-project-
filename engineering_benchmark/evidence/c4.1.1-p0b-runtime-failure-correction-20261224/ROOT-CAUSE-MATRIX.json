@@ -1,0 +1,95 @@
+{
+  "artifact_type": "P0-B seven-failure root-cause matrix",
+  "runtime_output": {
+    "path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01/runner-output.bin",
+    "bytes": 9956,
+    "sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12",
+    "executed": 24,
+    "passed": 17,
+    "failed": 7,
+    "errors": 0,
+    "skips": 0,
+    "loader_errors": 0,
+    "exit_status": 1
+  },
+  "distinct_confirmed_root_causes": 2,
+  "causes": [
+    {
+      "root_cause_id": "P0B-RC-01",
+      "classification": ["IMPLEMENTATION DEFECT", "SCHEMA/FORMAT-CHECKER INTEGRATION DEFECT"],
+      "source": "broker_v1/contract/schema_validation.py:create_project_format_checker",
+      "dependency_source_evidence": {
+        "path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/lib/python3.13/site-packages/jsonschema/_format.py",
+        "sha256": "96bb3553b892076657f59d846a5b113987909b577d91e7f0d822e8d3c1bc3f8b",
+        "static_observation": "FormatChecker.check fetches and invokes the registered callback directly; it does not first test the instance type."
+      },
+      "mechanism": "The registered project callbacks directly call is_project_datetime/is_project_uuid. The installed jsonschema 4.26.0 FormatChecker calls the registered callback for the instance without first requiring a string. These functions return false for null. Authoritative schemas combine type string|null with date-time for capability validity.expires_at, capability validity.refresh_due_at, and externalOperationEvent.external_occurrence_time; attemptEvent.previous_event_id is string|null with uuid. Therefore allowed null values fail format validation.",
+      "authoritative_requirement": "Apply project format rules to strings while preserving values allowed by the schema type union. Type validation remains responsible for rejecting non-string values where null is not allowed.",
+      "observed_scope_note": "The six recorded failures are directly explained by nullable date-time values. The same callback defect also affects schema-declared nullable attemptEvent.previous_event_id UUID data; that path was not reached in the failed run because the timestamp assertion stopped the method first. The extra assertion covers this same code path and is not counted as a separate observed root cause.",
+      "failures": [
+        {
+          "method": "test_schema_validation_preserves_required_nullable_values",
+          "assertion": "self.assertTrue(self.bundle.validate_capability_record(capability).valid)",
+          "actual": false,
+          "expected": true,
+          "fixture": "capability_record_fixture has validity.expires_at=null and validity.refresh_due_at=null; request nullable assertions passed before the capability assertion."
+        },
+        {
+          "method": "test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+          "assertion": "self.assertTrue(self.bundle.validate_contract_definition(\"externalOperationEvent\", event).valid)  # FB-04",
+          "actual": false,
+          "expected": true,
+          "fixture": "_operation_event has external_occurrence_time=null and otherwise contains all required externalOperationEvent fields."
+        },
+        {
+          "method": "test_schema_validation_accepts_complete_capability_record",
+          "assertion": "self.assertTrue(result.valid)",
+          "actual": false,
+          "expected": true,
+          "fixture": "Complete capability_record_fixture with the two nullable date-time fields set to null."
+        },
+        {
+          "method": "test_semantic_validation_accepts_consistent_simulated_classification",
+          "assertion": "self.assertTrue(self.schemas.validate_capability_record(record).valid)",
+          "actual": false,
+          "expected": true,
+          "fixture": "simulated=true and os_family=SIMULATED; failure occurs at the schema positive control before semantic validation."
+        },
+        {
+          "method": "test_semantic_validation_rejects_simulated_qualification_for_real_request",
+          "assertion": "self.assertTrue(self.schemas.validate_capability_record(record).valid)",
+          "actual": false,
+          "expected": true,
+          "fixture": "Schema-valid simulated capability positive control fails before the semantic mismatch assertion."
+        },
+        {
+          "method": "test_semantic_validation_never_grants_real_execution_authority",
+          "assertion": "self.assertTrue(self.schemas.validate_capability_record(record).valid)",
+          "actual": false,
+          "expected": true,
+          "fixture": "Schema-valid real-platform classification data fails before the semantic no-authority assertions."
+        }
+      ],
+      "minimum_correction": "Register wrappers that accept non-string format instances and delegate strings to the existing strict UUID/date-time functions. Add an authoritative-schema positive assertion for an attemptEvent with its nullable UUID and nullable timestamp fields set to null."
+    },
+    {
+      "root_cause_id": "P0B-RC-02",
+      "classification": ["INCORRECT TEST EXPECTATION"],
+      "source": "tests/test_schema_validation.py:test_schema_validation_enforces_enums_and_string_array_bounds",
+      "mechanism": "The test sets required_capabilities=[\"\"] and expects rejection. The authoritative schema specifies minItems=1, uniqueItems=true, and items type=string; it does not specify minLength for those strings. The empty string item is schema-valid.",
+      "authoritative_requirement": "Enforce the schema exactly; do not add an unstated minLength constraint.",
+      "failure": {
+        "assertion": "self.assertFalse(self.bundle.validate_request(value).valid)",
+        "actual": true,
+        "expected": false,
+        "fixture": "Complete request fixture with required_capabilities=[\"\"]; preceding invalid operation enum and empty backend_id checks passed."
+      },
+      "minimum_correction": "Retain the schema-valid empty-string case as a positive assertion. Cover the actual negatives: empty array, non-string item, and duplicate items. Preserve enum, backend_id minLength, and existing positive boundary checks."
+    }
+  ],
+  "other_hypotheses": {
+    "immutable_p0a_representation": "Not causal: the P0-B tests use plain dict/list fixtures, not P0-A immutable parsed records.",
+    "semantic_rule_defect": "Not established: three semantic tests stop at the schema-valid capability positive control before calling the semantic rule.",
+    "specification_contradiction": "None identified."
+  }
+}

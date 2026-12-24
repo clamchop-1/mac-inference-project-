@@ -1,0 +1,29 @@
+{
+  "artifact_type": "P0-B pre-consumption binding consistency verification",
+  "verified_at_utc": "2026-12-24T01:30:11Z",
+  "result": "PASS \u2014 ALL BINDINGS MATCH \u2014 AUTHORIZATION NOT YET CONSUMED",
+  "actual_profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "authorization_bound_profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "preflight_bound_profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "proposed_consumption_bound_profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+  "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+  "inventory_sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa",
+  "expected_methods": 24,
+  "same_source_test_identities": true,
+  "same_interpreter_environment_limits_and_destination": true,
+  "preflight_destination_canonical": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01",
+  "profile_destination_canonical": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01",
+  "proposed_consumption_record": {
+    "artifact_type": "proposed P0-B consumption binding; not yet consumed",
+    "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+    "profile_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/P0B-EXECUTION-PROFILE-FINAL.json",
+    "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+    "authorization_id": "c4-p0b-runtime-recovery-20261224-auth-A01",
+    "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+    "inventory_sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa",
+    "expected_methods": 24,
+    "status": "PROPOSED \u2014 NOT CONSUMED"
+  },
+  "launch_occurred": false
+}

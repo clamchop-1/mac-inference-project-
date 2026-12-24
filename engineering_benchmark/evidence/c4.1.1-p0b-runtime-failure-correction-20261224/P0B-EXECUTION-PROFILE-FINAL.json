@@ -1,0 +1,151 @@
+{
+  "profile_id": "c4-p0b-runtime-correction-20261224-A03",
+  "stage": "P0-B",
+  "status": "PROPOSED ONLY — FRESH OPERATOR AUTHORIZATION REQUIRED; NO TEST EXECUTION",
+  "expected_method_count": 24,
+  "inventory_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/P0-B-TEST-INVENTORY-SUCCESSOR.json",
+  "inventory_sha256": "00ae45d13e9f848a1f90e083cdf96a9f60d713485be395cfe46eeadb858a7314",
+  "explicit_method_identifiers": [
+    "test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority",
+    "test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values",
+    "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators"
+  ],
+  "argv": [
+    "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema",
+    "test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority",
+    "test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values",
+    "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators"
+  ],
+  "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+  "source_test_identities": {
+    "broker_v1/contract/schema_validation.py": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+    "broker_v1/contract/semantic_validation.py": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46",
+    "tests/test_schema_validation.py": "49d98a9a7ea617efd461510329bb7d84650c47b58170bdacc0aed70f7c0bee7a",
+    "tests/test_semantic_validation.py": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+  },
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1:/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+    "HOME": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/runtime/p0b-attempt-03",
+    "TMPDIR": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/runtime/p0b-attempt-03"
+  },
+  "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+  "evidence_destination": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/runtime/p0b-attempt-03",
+  "profile_controls": {
+    "timeout_seconds": 30,
+    "kill_after_seconds": 2,
+    "output_bytes_including_sentinel": 1048577
+  },
+  "timeout_tool": {
+    "executable": "/usr/bin/timeout",
+    "sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d",
+    "argv": [
+      "-v",
+      "-k",
+      "2s",
+      "30s"
+    ]
+  },
+  "output_capture_tool": {
+    "executable": "/usr/bin/head",
+    "sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777",
+    "argv": [
+      "-c",
+      "1048577"
+    ],
+    "sentinel_bytes": 1
+  },
+  "shell": {
+    "executable": "/bin/zsh",
+    "pipefail": true
+  },
+  "test_discovery": false,
+  "authorized_scope": "Only this exact process-free test inventory. No controller, backend, network, VM, production, grant, model, or other test workload.",
+  "qualification_boundary": "A clean pure-test result does not qualify Track B or real execution.",
+  "profile_byte_identity": "sha256 computed from the finalized exact bytes of this profile; no edits after binding",
+  "attempt_id": "c4-p0b-runtime-correction-20261224-A03",
+  "interpreter": {
+    "approved_executable_path": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "approved_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "venv_executable_path": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0/bin/python",
+    "venv_resolved_executable": "/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+    "venv_executable_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "implementation": "CPython",
+    "version": "3.13.18",
+    "architecture": "arm64",
+    "system_site_packages": false,
+    "dependency_closure_path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-DEPENDENCY-CLOSURE.json",
+    "dependency_closure_sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+    "dependencies": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1"
+    }
+  },
+  "authorization_binding": {
+    "authority": "No current runtime authorization; a separate operator assignment is required.",
+    "single_use": true,
+    "preflight_required": true,
+    "consumption_required_before_launch": true,
+    "automatic_retry": false
+  },
+  "record_integrity": {
+    "profile_fields_complete_before_hash": true,
+    "profile_sha256_is_external_record_binding": true,
+    "profile_mutation_after_finalization_invalidates_binding": true,
+    "attempt_id": "c4-p0b-runtime-recovery-20261224-A01"
+  },
+  "execution_condition": "P0-B profile: exact 24 methods only. P0-A profile: may be authorized/run only after a complete successful P0-B attempt under a separate new authorization."
+}

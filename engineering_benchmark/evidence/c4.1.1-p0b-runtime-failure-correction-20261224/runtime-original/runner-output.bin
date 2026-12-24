@@ -1,0 +1,93 @@
+test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema (test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema) ... ok
+test_schema_configuration_fails_on_missing_required_uuid_checker (test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker) ... ok
+test_schema_configuration_fails_on_missing_required_datetime_checker (test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker) ... ok
+test_schema_configuration_fails_on_unknown_format (test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format) ... ok
+test_schema_configuration_fails_on_invalid_draft_schema (test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema) ... ok
+test_schema_configuration_resolves_only_bundled_local_references (test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references) ... ok
+test_schema_validation_accepts_complete_valid_request (test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request) ... ok
+test_schema_validation_preserves_required_nullable_values (test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values) ... FAIL
+test_schema_validation_rejects_each_missing_required_property (test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property) ... ok
+test_schema_validation_rejects_prohibited_null_and_wrong_types (test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types) ... ok
+test_schema_validation_rejects_closed_object_unknown_properties (test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties) ... ok
+test_schema_validation_enforces_enums_and_string_array_bounds (test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds) ... FAIL
+test_schema_validation_applies_uuid_checker (test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker) ... ok
+test_schema_validation_applies_project_datetime_checker_at_all_five_locations (test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations) ... FAIL
+test_schema_validation_accepts_complete_capability_record (test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record) ... FAIL
+test_schema_validation_rejects_unresolved_local_reference_without_network (test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network) ... ok
+test_semantic_validation_accepts_consistent_simulated_classification (test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification) ... FAIL
+test_semantic_validation_rejects_simulated_flag_with_real_family (test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family) ... ok
+test_semantic_validation_rejects_real_flag_with_simulated_family (test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family) ... ok
+test_semantic_validation_rejects_unknown_or_missing_platform_family (test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family) ... ok
+test_semantic_validation_rejects_simulated_qualification_for_real_request (test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request) ... FAIL
+test_semantic_validation_never_grants_real_execution_authority (test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority) ... FAIL
+test_schema_and_semantic_errors_do_not_disclose_input_values (test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values) ... ok
+test_public_format_checker_mutations_do_not_weaken_authoritative_validators (test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators) ... ok
+
+======================================================================
+FAIL: test_schema_validation_preserves_required_nullable_values (test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py", line 225, in test_schema_validation_preserves_required_nullable_values
+    self.assertTrue(self.bundle.validate_capability_record(capability).valid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_schema_validation_enforces_enums_and_string_array_bounds (test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py", line 278, in test_schema_validation_enforces_enums_and_string_array_bounds
+    self.assertFalse(self.bundle.validate_request(value).valid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_schema_validation_applies_project_datetime_checker_at_all_five_locations (test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py", line 326, in test_schema_validation_applies_project_datetime_checker_at_all_five_locations
+    self.assertTrue(self.bundle.validate_contract_definition("externalOperationEvent", event).valid)  # FB-04
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_schema_validation_accepts_complete_capability_record (test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py", line 344, in test_schema_validation_accepts_complete_capability_record
+    self.assertTrue(result.valid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_semantic_validation_accepts_consistent_simulated_classification (test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py", line 21, in test_semantic_validation_accepts_consistent_simulated_classification
+    self.assertTrue(self.schemas.validate_capability_record(record).valid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_semantic_validation_rejects_simulated_qualification_for_real_request (test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py", line 54, in test_semantic_validation_rejects_simulated_qualification_for_real_request
+    self.assertTrue(self.schemas.validate_capability_record(record).valid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_semantic_validation_never_grants_real_execution_authority (test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests/test_semantic_validation.py", line 62, in test_semantic_validation_never_grants_real_execution_authority
+    self.assertTrue(self.schemas.validate_capability_record(record).valid)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.060s
+
+FAILED (failures=7)
+timeout: child terminated: pid=38847, exit=1

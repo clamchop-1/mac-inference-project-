@@ -1,0 +1,142 @@
+{
+  "artifact_type": "P0-B exact runtime test result inventory",
+  "attempt_id": "c4-p0b-runtime-recovery-20261224-A01",
+  "profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+  "expected_methods": 24,
+  "actual_method_records": 24,
+  "methods_loaded_and_executed": 24,
+  "passes": 17,
+  "failures": 7,
+  "errors": 0,
+  "skips": 0,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "loader_errors": 0,
+  "test_reported_elapsed_seconds": 0.06,
+  "timeout_seconds": 30,
+  "timeout_triggered": false,
+  "exit_status": 1,
+  "output_complete": true,
+  "output_bytes": 9956,
+  "output_sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12",
+  "runner_output_path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-qualification-recovery-20261224/p0b-attempt-01/runner-output.bin",
+  "results": [
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_uuid_checker",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_missing_required_datetime_checker",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_unknown_format",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_configuration_fails_on_invalid_draft_schema",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_configuration_resolves_only_bundled_local_references",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_valid_request",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_each_missing_required_property",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_prohibited_null_and_wrong_types",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_closed_object_unknown_properties",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_uuid_checker",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_schema_validation_rejects_unresolved_local_reference_without_network",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_flag_with_real_family",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_real_flag_with_simulated_family",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_unknown_or_missing_platform_family",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority",
+      "outcome": "FAIL"
+    },
+    {
+      "identifier": "test_semantic_validation.SemanticValidationTests.test_schema_and_semantic_errors_do_not_disclose_input_values",
+      "outcome": "ok"
+    },
+    {
+      "identifier": "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators",
+      "outcome": "ok"
+    }
+  ],
+  "failed_test_identifiers": [
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_preserves_required_nullable_values",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_enforces_enums_and_string_array_bounds",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+    "test_schema_validation.SchemaValidationTests.test_schema_validation_accepts_complete_capability_record",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_accepts_consistent_simulated_classification",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_rejects_simulated_qualification_for_real_request",
+    "test_semantic_validation.SemanticValidationTests.test_semantic_validation_never_grants_real_execution_authority"
+  ],
+  "mutable_configuration_regression": {
+    "identifier": "test_schema_validation.SchemaValidationTests.test_public_format_checker_mutations_do_not_weaken_authoritative_validators",
+    "outcome": "ok",
+    "assertions_exercised": "Public format-checker removal/replacement did not weaken authoritative request/event validator paths, as implemented by this test."
+  },
+  "runner_process": {
+    "pid_reported_by_timeout": 38847,
+    "timeout_message": "timeout: child terminated: pid=38847, exit=1",
+    "post_run_process_listing_absent": true,
+    "process_listing_method": "/bin/ps -axo pid=,ppid=,pgid=,uid=,command=",
+    "general_descendant_containment_claim": false
+  }
+}

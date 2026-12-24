@@ -1,0 +1,49 @@
+{
+  "artifact_type": "pre-implementation correction preflight",
+  "recorded_at_utc": "2026-12-24T01:40:00Z",
+  "status": "COMPLETE — STATIC CORRECTION AUTHORIZED — NO SOURCE WRITE YET",
+  "runtime_evidence": {
+    "manifest_sha256": "0d67f174b5eab155a13ac6f6551aa7a065efb59627d3b238b81d9d84754f5d34",
+    "manifest_entries_verified": 18,
+    "manifest_bytes": 106036,
+    "output_sha256": "8639d5c6b76e7ab05f5b94127833091976ead65abb6d2b9a94b186fe9aac9f12",
+    "output_bytes": 9956,
+    "attempt_profile_sha256": "b988c6e0e66d69047cfacf3e58f74f5b2697a94dec037b5366531a26966fca63",
+    "executed": 24,
+    "passed": 17,
+    "failed": 7,
+    "errors": 0,
+    "skips": 0,
+    "timeout": false,
+    "exit_status": 1,
+    "mutable_configuration_regression": "passed"
+  },
+  "authorization_state": {
+    "p0b_attempt": "consumed and executed; never reusable",
+    "conditional_p0a_attempt": "unconsumed and unlaunched; preserved"
+  },
+  "verified_before_write": {
+    "p0b_source_test_hashes": {
+      "schema_validation.py": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+      "test_schema_validation.py": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19",
+      "semantic_validation.py": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46",
+      "test_semantic_validation.py": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+    },
+    "all_five_p0a_files_verified_unchanged": true,
+    "request_schema_sha256": "09adf2df7ce89cd40de2fb12b672011fe45bcd7a93349f9055588d2fed411faa",
+    "capability_schema_sha256": "fdabd4c5f180437fd6345ab37039d96597fcc669861b240d7167bd8eb1d81d63",
+    "timestamp_scalar_fixtures_sha256": "985a6ad0028e70370c3ff3992b52a655c57c043555d128f72ac18e290139a5e8",
+    "timestamp_field_binding_spec_sha256": "694093fc70e08f12a023c1220196f9f2c217b2870fe8526759ca0bfb978ffa30",
+    "interpreter_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+    "dependency_closure_sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+    "original_snapshots_verified": {
+      "originals/schema_validation.py": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+      "originals/test_schema_validation.py": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19"
+    }
+  },
+  "authorized_change_allowlist": [
+    "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+    "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py"
+  ],
+  "runtime_execution_authorized": false
+}

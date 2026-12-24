@@ -1,0 +1,411 @@
+{
+  "artifact_type": "successor P0-B exact static test inventory after runtime-failure corrections",
+  "status": "CORRECTED SOURCE PRESENT; RUNTIME TESTS NOT EXECUTED",
+  "test_count": 24,
+  "required_assignment_methods": 21,
+  "individually_justified_additions": [
+    {
+      "method": "test_schema_configuration_fails_on_invalid_draft_schema",
+      "reason": "The assignment's schema-configuration coverage requires meta-schema failure to be exercised, in addition to success."
+    },
+    {
+      "method": "test_schema_validation_accepts_complete_capability_record",
+      "reason": "A complete schema-valid inert capability record is needed to distinguish capability schema acceptance from semantic classification rejection."
+    },
+    {
+      "method": "test_public_format_checker_mutations_do_not_weaken_authoritative_validators",
+      "reason": "Direct regression coverage is required for the confirmed mutable public checker defect, including detached date-time/UUID removal or replacement and authoritative request/event paths."
+    }
+  ],
+  "test_methods": [
+    {
+      "test_id": "test_schema_meta_validation_accepts_authoritative_draft_2020_12_schema",
+      "fixture_identity": "SCHEMA-CONFIG-01",
+      "validation_layer": "both authoritative schemas, exact schema IDs",
+      "expected_outcome": "configuration/meta-validation",
+      "expected_assertion": "accept",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_configuration_fails_on_missing_required_uuid_checker",
+      "fixture_identity": "SCHEMA-CONFIG-02",
+      "validation_layer": "minimal local schema with uuid format and empty checker",
+      "expected_outcome": "configuration",
+      "expected_assertion": "fail MISSING_FORMAT_CHECKER",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_configuration_fails_on_missing_required_datetime_checker",
+      "fixture_identity": "SCHEMA-CONFIG-03",
+      "validation_layer": "minimal local schema with date-time format and empty checker",
+      "expected_outcome": "configuration",
+      "expected_assertion": "fail MISSING_FORMAT_CHECKER",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_configuration_fails_on_unknown_format",
+      "fixture_identity": "SCHEMA-CONFIG-04",
+      "validation_layer": "minimal schema with unknown format name",
+      "expected_outcome": "configuration",
+      "expected_assertion": "fail UNKNOWN_FORMAT",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_configuration_fails_on_invalid_draft_schema",
+      "fixture_identity": "SCHEMA-CONFIG-06",
+      "validation_layer": "minimal malformed Draft 2020-12 schema document",
+      "expected_outcome": "configuration",
+      "expected_assertion": "fail SCHEMA_INVALID during meta-validation",
+      "prohibited_side_effects": [
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission",
+        "backend operation"
+      ]
+    },
+    {
+      "test_id": "test_schema_configuration_resolves_only_bundled_local_references",
+      "fixture_identity": "SCHEMA-CONFIG-05",
+      "validation_layer": "exact request and capability schema documents",
+      "expected_outcome": "configuration",
+      "expected_assertion": "accept local refs only; no remote retrieval",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_accepts_complete_valid_request",
+      "fixture_identity": "REQ-VALID-01",
+      "validation_layer": "P0-A request_fixture()",
+      "expected_outcome": "schema",
+      "expected_assertion": "accept",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_preserves_required_nullable_values",
+      "fixture_identity": "REQ-NULL-01/CAP-NULL-01/ATTEMPT-NULL-01",
+      "validation_layer": "request and capability nullable values; attemptEvent nullable UUID plus nullable timestamp",
+      "expected_outcome": "schema",
+      "expected_assertion": "accept schema-declared null values without coercion",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_rejects_each_missing_required_property",
+      "fixture_identity": "REQ-MISSING-*",
+      "validation_layer": "each top-level request required property removed singly",
+      "expected_outcome": "schema",
+      "expected_assertion": "reject each",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_rejects_prohibited_null_and_wrong_types",
+      "fixture_identity": "REQ-TYPE-*",
+      "validation_layer": "request_id null; contract_version bool; single_use int; cpu_millis bool",
+      "expected_outcome": "schema",
+      "expected_assertion": "reject each",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_rejects_closed_object_unknown_properties",
+      "fixture_identity": "REQ-CLOSED-*",
+      "validation_layer": "unknown properties at request, agent, backend, bindings, interpreter, authorization",
+      "expected_outcome": "schema",
+      "expected_assertion": "reject each",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_enforces_enums_and_string_array_bounds",
+      "fixture_identity": "REQ-ENUM-BOUND-01",
+      "validation_layer": "operation enum; backend_id minLength; required_capabilities minItems, item type, uniqueItems; schema does not declare item minLength",
+      "expected_outcome": "schema",
+      "expected_assertion": "reject invalid enum, empty backend_id, empty array, non-string item, and duplicates; accept a string item including empty string per schema",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_applies_uuid_checker",
+      "fixture_identity": "REQ-UUID-01",
+      "validation_layer": "complete request with malformed request_id",
+      "expected_outcome": "schema format",
+      "expected_assertion": "reject",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_applies_project_datetime_checker_at_all_five_locations",
+      "fixture_identity": "TS-01\u2026TS-19 and FB-01\u2026FB-10",
+      "validation_layer": "19 scalar fixture values plus complete request/event/attempt field-binding fixtures",
+      "expected_outcome": "format checker and schema binding",
+      "expected_assertion": "all expected results",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_accepts_complete_capability_record",
+      "fixture_identity": "CAP-RECORD-VALID-01",
+      "validation_layer": "complete inert capability record, PROPOSED/PENDING",
+      "expected_outcome": "schema",
+      "expected_assertion": "accept data only",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_validation_rejects_unresolved_local_reference_without_network",
+      "fixture_identity": "SCHEMA-REF-01",
+      "validation_layer": "schema referencing absent local JSON Pointer",
+      "expected_outcome": "configuration",
+      "expected_assertion": "fail UNRESOLVED_REFERENCE; no network",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_accepts_consistent_simulated_classification",
+      "fixture_identity": "CAP-A",
+      "validation_layer": "simulated true + SIMULATED; complete synthetic capability fixture",
+      "expected_outcome": "semantic",
+      "expected_assertion": "accept classification only",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_rejects_simulated_flag_with_real_family",
+      "fixture_identity": "CAP-B",
+      "validation_layer": "simulated true + MACOS",
+      "expected_outcome": "schema and semantic",
+      "expected_assertion": "reject contradiction",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_rejects_real_flag_with_simulated_family",
+      "fixture_identity": "CAP-C",
+      "validation_layer": "simulated false + SIMULATED",
+      "expected_outcome": "schema and semantic",
+      "expected_assertion": "reject contradiction",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_rejects_unknown_or_missing_platform_family",
+      "fixture_identity": "CAP-E",
+      "validation_layer": "unknown family, then missing os_family",
+      "expected_outcome": "schema and semantic",
+      "expected_assertion": "reject both",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_rejects_simulated_qualification_for_real_request",
+      "fixture_identity": "CAP-F",
+      "validation_layer": "consistent simulated record + explicit REAL scenario context",
+      "expected_outcome": "semantic",
+      "expected_assertion": "reject; no authority",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_semantic_validation_never_grants_real_execution_authority",
+      "fixture_identity": "CAP-D",
+      "validation_layer": "consistent real-platform record + explicit REAL context",
+      "expected_outcome": "semantic",
+      "expected_assertion": "classification consistent but unsupported; authority_granted=false",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_schema_and_semantic_errors_do_not_disclose_input_values",
+      "fixture_identity": "ERR-NODISCLOSE-01",
+      "validation_layer": "synthetic secret marker in unknown property/qualification authority data",
+      "expected_outcome": "schema and semantic error serialization",
+      "expected_assertion": "marker absent",
+      "prohibited_side_effects": [
+        "filesystem writes except authorized future evidence output",
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    },
+    {
+      "test_id": "test_public_format_checker_mutations_do_not_weaken_authoritative_validators",
+      "fixture_identity": "FMT-PUBLIC-MUTATION-01",
+      "validation_layer": "detached public checker mutation plus authoritative request and externalOperationEvent validation",
+      "expected_outcome": "public checker removal/replacement does not alter authoritative required checks",
+      "expected_assertion": "valid request/event remain accepted; invalid timestamp and UUID request/event values remain rejected after detached checker mutation",
+      "prohibited_side_effects": [
+        "network",
+        "subprocess/controller",
+        "grant consumption",
+        "admission/attempt creation",
+        "backend operation",
+        "VM/model activity"
+      ]
+    }
+  ],
+  "source_test_sha256": {
+    "schema_tests": "49d98a9a7ea617efd461510329bb7d84650c47b58170bdacc0aed70f7c0bee7a",
+    "semantic_tests": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+  },
+  "runner_scope": "Explicit method IDs only; no test discovery.",
+  "previous_inventory_sha256": "0265302d602ea2e47d8922858dfd513945bb49975b2737ff1702d7a87fa89faa",
+  "schema_test_count": 17,
+  "semantic_test_count": 7
+}

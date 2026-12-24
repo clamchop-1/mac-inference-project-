@@ -1,0 +1,40 @@
+{
+  "changed_source": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/broker_v1/contract/schema_validation.py",
+    "before": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+    "after": "ef69b5f4ac9657ae4bc1dcd2d160447272182415e5cf385a789a03f70a289461"
+  },
+  "changed_test": {
+    "path": "engineering_benchmark/prototypes/simulated_broker_v1/tests/test_schema_validation.py",
+    "before": "47e768b6fdc617fa4f1507942eaa21fea53d8930eda35174c3b50ba8a475db19",
+    "after": "49d98a9a7ea617efd461510329bb7d84650c47b58170bdacc0aed70f7c0bee7a"
+  },
+  "semantic_source_unchanged": true,
+  "semantic_tests_unchanged": true,
+  "p0a_five_files_unchanged": true,
+  "test_inventory": {
+    "schema": 17,
+    "semantic": 7,
+    "p0b_total": 24,
+    "p0a_regression": 33,
+    "new_or_deleted_methods": 0,
+    "modified_schema_test_methods": [
+      "test_schema_validation_preserves_required_nullable_values",
+      "test_schema_validation_enforces_enums_and_string_array_bounds"
+    ]
+  },
+  "timestamp_scalar_cases": 19,
+  "field_binding_spec_sha256": "694093fc70e08f12a023c1220196f9f2c217b2870fe8526759ca0bfb978ffa30",
+  "authoritative_schema_hashes_verified": true,
+  "security_boundaries": {
+    "required_format_registration_retained": true,
+    "strict_project_checkers_used_for_strings": true,
+    "schema_types_remain_enforced": true,
+    "detached_checker_retained": true,
+    "local_only_references_retained": true,
+    "non_disclosure_unchanged": true,
+    "no_authority_or_admission_added": true
+  },
+  "runtime_tests_executed_after_correction": false,
+  "imports_or_diagnostic_probes_executed": false
+}

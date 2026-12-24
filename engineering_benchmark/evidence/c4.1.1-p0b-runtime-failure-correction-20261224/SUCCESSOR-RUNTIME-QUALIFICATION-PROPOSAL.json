@@ -1,0 +1,70 @@
+{
+  "artifact_type": "successor P0-B plus conditional P0-A exact pure-test runtime proposal",
+  "status": "PROPOSED ONLY \u2014 NO RUNTIME AUTHORIZATION; NO TESTS EXECUTED",
+  "profile_count": 2,
+  "profiles": [
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/P0B-EXECUTION-PROFILE-FINAL.json",
+      "sha256": "96d7dbe551ff923f3ce52cab8bac49788fb6a9c020718f19798187056234213b",
+      "bytes": 10887,
+      "attempt_id": "c4-p0b-runtime-correction-20261224-A03",
+      "expected_methods": 24,
+      "argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+      "inventory_sha256": "00ae45d13e9f848a1f90e083cdf96a9f60d713485be395cfe46eeadb858a7314",
+      "source_test_identities": {
+        "broker_v1/contract/schema_validation.py": "89ae7372a95d305ad9a92900ee0ca57ce7a1c4e1488b65ba029200c583d27cde",
+        "broker_v1/contract/semantic_validation.py": "90da9cde55ab64432213fcdc4a37dd7ab3335510a8dfef5c1bbed15250501d46",
+        "tests/test_schema_validation.py": "49d98a9a7ea617efd461510329bb7d84650c47b58170bdacc0aed70f7c0bee7a",
+        "tests/test_semantic_validation.py": "5296b220eeb12bb8882924dd8464c08f72273a2026ea809dd3a3aa70fd501b8a"
+      },
+      "evidence_destination": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/runtime/p0b-attempt-03"
+    },
+    {
+      "path": "engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/P0A-REGRESSION-EXECUTION-PROFILE-FINAL.json",
+      "sha256": "fecd7ddbe213e171da792875107193b976ff093ec766f0ffe39c29da73cf1a82",
+      "bytes": 11457,
+      "attempt_id": "c4-p0a-runtime-correction-20261224-A04",
+      "expected_methods": 33,
+      "argv_sha256": "c5d7ce378a5fc03f4ac28cc5c529ed9628cba5665248aff91dfb0c8af14afdcc",
+      "inventory_sha256": "110af418f99ad7507b70e874c35e6194d60c2c65b24da6462f721465248e203c",
+      "source_test_identities": {
+        "broker_v1/__init__.py": "e1e2a2be090a5fa75ab0e58cd1ddfdc3e9bab0e29e2f996ffea988685ab7342f",
+        "broker_v1/contract/__init__.py": "a3d4c32afa503808666f05aa823739928e51d7aba0ad8d5707b4316cf4657edd",
+        "broker_v1/contract/types.py": "10ed4f6fa5941844a7c5b71b647fcc472c0fd28532096413adc8d84fb4d9c423",
+        "broker_v1/contract/validation.py": "54adf58f23bc6379973eb77ecf9a02946fb874cc6ee9f545397cce7ad1d3300b",
+        "tests/test_request_parsing.py": "7dc65e11e08a158dfcf380bc3435f7a20dd1a5f96b06f8ac1ab21df50dba5d91"
+      },
+      "evidence_destination": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/evidence/c4.1.1-p0b-runtime-failure-correction-20261224/runtime/p0a-attempt-04"
+    }
+  ],
+  "execution_order": "A03 P0-B first. A04 P0-A only if all 24 P0-B methods pass and post-run integrity succeeds. Each requires separate fresh one-shot operator authorization and preflight.",
+  "mechanism": {
+    "interpreter": "existing CPython 3.13.18 arm64 and .venv-p0",
+    "timeout": {
+      "path": "/usr/bin/timeout",
+      "argv": [
+        "-v",
+        "-k",
+        "2s",
+        "30s"
+      ],
+      "sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d"
+    },
+    "capture": {
+      "path": "/usr/bin/head",
+      "argv": [
+        "-c",
+        "1048577"
+      ],
+      "sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777"
+    },
+    "working_directory": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+    "PYTHONPATH": "/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1:/Users/clamchop/Workspaces/AgentEval/InspectAITrial/engineering_benchmark/prototypes/simulated_broker_v1/tests",
+    "controlled_environment": "env -i; profile-bound PATH, locale, HOME, TMPDIR, PYTHONNOUSERSITE, PYTHONDONTWRITEBYTECODE, and PYTHONPATH",
+    "selection": "explicit unittest method identifiers; no discovery",
+    "limits": "30 second timeout, 2 second KILL escalation, 1 MiB + one sentinel capture; no general descendant containment claim"
+  },
+  "authorization_binding_rule": "A later assignment must calculate all profile bindings from exact finalized profile bytes, verify profile/auth/preflight/proposed consumption equivalence before consuming, and re-read the persisted consumption record before launch.",
+  "prior_attempts": "All earlier attempts remain preserved. The P0-B attempt A01 is consumed and failed and cannot be reused; earlier attempts are superseded. No retries are authorized.",
+  "profile_finalization_note": "Each profile file was finalized before its SHA-256 was computed; profile hashes are external references in this proposal. Any subsequent profile change invalidates its proposed binding."
+}
