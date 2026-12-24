@@ -136,5 +136,75 @@
   "limits": [
     "No runtime claim beyond the retained A09/A10 package",
     "No real-process integration, backend, VM, production, live inference, or authority qualification"
-  ]
+  ],
+  "execution_baseline": {
+    "profiles": {
+      "A09_P0B": {
+        "profile_sha256": "47f4cb2d8b0499652b70d05c21b8fb557991eecbc1532ead016952d336006775",
+        "outer_argv_sha256": "8c5038f3d9ef8d6a00dd3b75271c692433629dd3e3ca5aa9682a6a28e1e36e4e",
+        "inner_argv_sha256": "8c360ad28b98e1da12affc4a5abdee46e63a882a3f9ea7e765b74bbac661282a",
+        "outer_submission_request_sha256": "2e5898d2a569f4b1d2cb73b0b754ae5233e75ea4aa2edf96381977ebfe3e034a"
+      },
+      "A10_P0A": {
+        "profile_sha256": "9c61a5077775c4953c5a0300cf90247c9dab4c5eb9dd2e99906aedb32034aa93",
+        "outer_argv_sha256": "acceb7f5eb707990b51747acffbaa21b83205bd2f65ac02898cc5c2c0da0ec30",
+        "inner_argv_sha256": "c5d7ce378a5fc03f4ac28cc5c529ed9628cba5665248aff91dfb0c8af14afdcc",
+        "outer_submission_request_sha256": "50b512bc11ccf3f01e64b5991badb07298baa844a5beaaf7253af7f6d7d35dfc"
+      }
+    },
+    "outer_evidence_runner": {
+      "interpreter": "/usr/bin/python3",
+      "interpreter_sha256": "ed6f5284033aa2aae6a58427c25ba3ab119947b40365627b24e5d51a4b70a1cd",
+      "reported_version": "CPython 3.9.6",
+      "flags": [
+        "-S",
+        "-B"
+      ],
+      "runner_entrypoint": "engineering_benchmark/runner/test_evidence_v1.py",
+      "source_dependencies": {
+        "runner/test_evidence_v1.py": "c7d838336a1feaba7007dd76462d723b9771b16f375a01711c2f0414937bac68",
+        "runner/inference_admission_v1.py": "4d09f9853ff90d0690913e71849ebe497a3a271d8fec3cbaced95b80088e74a2",
+        "runner/evidence_integrity_v1.py": "0cc46cec0857845b6590edfdc8e0ecd90f063630d38d297d5fa249c0fa390bb2"
+      },
+      "outer_capture": "bounded stdout/stderr and exit record; full environment-specific records retained locally"
+    },
+    "inner_unittest": {
+      "interpreter": "CPython 3.13.18 arm64",
+      "interpreter_sha256": "506f8a19083f841c29a3675a05c66a35a070080571064ac98f9b0ec4615d659d",
+      "venv_path": "engineering_benchmark/prototypes/simulated_broker_v1/.venv-p0",
+      "system_site_packages": false,
+      "dependency_closure_path": "engineering_benchmark/evidence/c4.1.1-p0-prerequisite-closure-20261223/P0-DEPENDENCY-CLOSURE.json",
+      "dependency_closure_sha256": "3ed99f3e6a8ea7b551b9382a99f913d7ec521e090d8f7e44ea05a95d75e5572d",
+      "dependencies": {
+        "jsonschema": "4.26.0",
+        "attrs": "26.1.0",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1"
+      },
+      "working_directory": "engineering_benchmark/prototypes/simulated_broker_v1/tests",
+      "unittest": "-B -m unittest -v; explicit method identifiers in each finalized profile"
+    },
+    "execution_tools": {
+      "timeout": {
+        "path": "/usr/bin/timeout",
+        "sha256": "9369876b0b70afdb01ebbe54a83c787d9be1575bd6df806ea61febaf3f801c8d",
+        "argv": [
+          "-v",
+          "-k",
+          "2s",
+          "30s"
+        ]
+      },
+      "output_capture": {
+        "path": "/usr/bin/head",
+        "sha256": "1774a27eec1a39f7bfb6e4873f5ea5d797f6b2bad2680dc926a60aebb73c1777",
+        "argv": [
+          "-c",
+          "1048577"
+        ]
+      },
+      "static_identity_check": "Local file bytes matched every profile-pinned interpreter, runner module, timeout and head SHA-256; no code was executed for this check."
+    }
+  }
 }

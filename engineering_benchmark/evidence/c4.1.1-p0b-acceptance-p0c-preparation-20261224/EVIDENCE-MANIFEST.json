@@ -1,12 +1,12 @@
 {
   "artifact_type": "P0-B formal acceptance and P0-C preparation evidence manifest",
   "entry_count": 7,
-  "total_bytes": 25472,
+  "total_bytes": 28790,
   "entries": [
     {
       "path": "ACCEPTED-IMPLEMENTATION-INVENTORY.json",
-      "bytes": 5910,
-      "sha256": "e2940e5bd947eb52acf10931821587dd36072879c6183dc9797e5eb8ce839343"
+      "bytes": 9228,
+      "sha256": "0b590ba8832e3362d206e4d62c0277cc3e45f69d6420879191060be61258f739"
     },
     {
       "path": "CANDIDATE-LESSONS-DEDUPLICATED.json",
