@@ -1,0 +1,360 @@
+{
+  "attempt_id": "d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a",
+  "count": 58,
+  "cumulative_distinct_pure_method_count": 180,
+  "methods": [
+    {
+      "index": 1,
+      "observed_line": "test_synthetic_policy_bundle_resolves_only_for_synthetic_purpose (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_synthetic_policy_bundle_resolves_only_for_synthetic_purpose) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_synthetic_policy_bundle_resolves_only_for_synthetic_purpose"
+    },
+    {
+      "index": 2,
+      "observed_line": "test_missing_policy_category_fails_closed (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_policy_category_fails_closed) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_policy_category_fails_closed"
+    },
+    {
+      "index": 3,
+      "observed_line": "test_unresolved_policy_profile_fails_closed (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unresolved_policy_profile_fails_closed) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unresolved_policy_profile_fails_closed"
+    },
+    {
+      "index": 4,
+      "observed_line": "test_synthetic_profiles_cannot_qualify_real_backend (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_synthetic_profiles_cannot_qualify_real_backend) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_synthetic_profiles_cannot_qualify_real_backend"
+    },
+    {
+      "index": 5,
+      "observed_line": "test_policy_identity_mismatch_fails_closed (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_policy_identity_mismatch_fails_closed) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_policy_identity_mismatch_fails_closed"
+    },
+    {
+      "index": 6,
+      "observed_line": "test_backend_or_workload_inapplicable_policy_fails_closed (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_backend_or_workload_inapplicable_policy_fails_closed) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_backend_or_workload_inapplicable_policy_fails_closed"
+    },
+    {
+      "index": 7,
+      "observed_line": "test_auto_remove_enabled_is_rejected (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_auto_remove_enabled_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_auto_remove_enabled_is_rejected"
+    },
+    {
+      "index": 8,
+      "observed_line": "test_exact_configuration_accepts_exact_environment_and_mounts (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_exact_configuration_accepts_exact_environment_and_mounts) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_exact_configuration_accepts_exact_environment_and_mounts"
+    },
+    {
+      "index": 9,
+      "observed_line": "test_missing_inherited_environment_entry_is_definite_mismatch (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_inherited_environment_entry_is_definite_mismatch) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_inherited_environment_entry_is_definite_mismatch"
+    },
+    {
+      "index": 10,
+      "observed_line": "test_unexpected_inherited_environment_entry_is_definite_mismatch (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unexpected_inherited_environment_entry_is_definite_mismatch) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unexpected_inherited_environment_entry_is_definite_mismatch"
+    },
+    {
+      "index": 11,
+      "observed_line": "test_empty_environment_value_is_not_absent_variable (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_empty_environment_value_is_not_absent_variable) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_empty_environment_value_is_not_absent_variable"
+    },
+    {
+      "index": 12,
+      "observed_line": "test_duplicate_effective_environment_is_rejected (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_duplicate_effective_environment_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_duplicate_effective_environment_is_rejected"
+    },
+    {
+      "index": 13,
+      "observed_line": "test_effective_network_configuration_mismatch_quarantines_before_start (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_effective_network_configuration_mismatch_quarantines_before_start) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_effective_network_configuration_mismatch_quarantines_before_start"
+    },
+    {
+      "index": 14,
+      "observed_line": "test_incomplete_effective_configuration_quarantines_before_start (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_incomplete_effective_configuration_quarantines_before_start) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_incomplete_effective_configuration_quarantines_before_start"
+    },
+    {
+      "index": 15,
+      "observed_line": "test_side_effect_requires_committed_durable_intent (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_side_effect_requires_committed_durable_intent) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_side_effect_requires_committed_durable_intent"
+    },
+    {
+      "index": 16,
+      "observed_line": "test_full_container_identity_is_retained_before_dispatch (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_full_container_identity_is_retained_before_dispatch) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_full_container_identity_is_retained_before_dispatch"
+    },
+    {
+      "index": 17,
+      "observed_line": "test_ambiguous_create_quarantines_and_never_replays (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_quarantines_and_never_replays) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_quarantines_and_never_replays"
+    },
+    {
+      "index": 18,
+      "observed_line": "test_ambiguous_create_reconciles_exact_handle_without_second_create (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_reconciles_exact_handle_without_second_create) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_reconciles_exact_handle_without_second_create"
+    },
+    {
+      "index": 19,
+      "observed_line": "test_ambiguous_start_quarantines_and_never_replays (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_quarantines_and_never_replays) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_quarantines_and_never_replays"
+    },
+    {
+      "index": 20,
+      "observed_line": "test_ambiguous_start_reconciles_exact_id_without_second_start (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_reconciles_exact_id_without_second_start) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_reconciles_exact_id_without_second_start"
+    },
+    {
+      "index": 21,
+      "observed_line": "test_unrelated_container_identity_is_rejected_without_rebinding (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_container_identity_is_rejected_without_rebinding) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_container_identity_is_rejected_without_rebinding"
+    },
+    {
+      "index": 22,
+      "observed_line": "test_deadline_or_cancel_request_does_not_imply_terminal_state (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_deadline_or_cancel_request_does_not_imply_terminal_state) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_deadline_or_cancel_request_does_not_imply_terminal_state"
+    },
+    {
+      "index": 23,
+      "observed_line": "test_client_interruption_does_not_imply_container_termination (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_client_interruption_does_not_imply_container_termination) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_client_interruption_does_not_imply_container_termination"
+    },
+    {
+      "index": 24,
+      "observed_line": "test_failed_termination_quarantines_and_keeps_reservation (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_failed_termination_quarantines_and_keeps_reservation) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_failed_termination_quarantines_and_keeps_reservation"
+    },
+    {
+      "index": 25,
+      "observed_line": "test_terminal_observation_is_separate_from_exit_outcome (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_terminal_observation_is_separate_from_exit_outcome) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_terminal_observation_is_separate_from_exit_outcome"
+    },
+    {
+      "index": 26,
+      "observed_line": "test_execution_containment_evidence_qa_cleanup_and_reservation_are_distinct (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_execution_containment_evidence_qa_cleanup_and_reservation_are_distinct) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_execution_containment_evidence_qa_cleanup_and_reservation_are_distinct"
+    },
+    {
+      "index": 27,
+      "observed_line": "test_invalid_evidence_can_be_sealed_as_explicit_invalid_disposition (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_invalid_evidence_can_be_sealed_as_explicit_invalid_disposition) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_invalid_evidence_can_be_sealed_as_explicit_invalid_disposition"
+    },
+    {
+      "index": 28,
+      "observed_line": "test_evidence_must_be_sealed_before_disposal (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_evidence_must_be_sealed_before_disposal) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_evidence_must_be_sealed_before_disposal"
+    },
+    {
+      "index": 29,
+      "observed_line": "test_failed_evidence_collection_blocks_disposal (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_failed_evidence_collection_blocks_disposal) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_failed_evidence_collection_blocks_disposal"
+    },
+    {
+      "index": 30,
+      "observed_line": "test_ambiguous_removal_quarantines_and_retains_reservation (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_removal_quarantines_and_retains_reservation) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_ambiguous_removal_quarantines_and_retains_reservation"
+    },
+    {
+      "index": 31,
+      "observed_line": "test_container_absence_without_exact_operation_identity_is_not_cleanup (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_container_absence_without_exact_operation_identity_is_not_cleanup) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_container_absence_without_exact_operation_identity_is_not_cleanup"
+    },
+    {
+      "index": 32,
+      "observed_line": "test_unrelated_daemon_epoch_cannot_confirm_terminal_state (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_confirm_terminal_state) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_confirm_terminal_state"
+    },
+    {
+      "index": 33,
+      "observed_line": "test_missing_daemon_epoch_quarantines_without_terminal_fact (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_daemon_epoch_quarantines_without_terminal_fact) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_missing_daemon_epoch_quarantines_without_terminal_fact"
+    },
+    {
+      "index": 34,
+      "observed_line": "test_unrelated_daemon_epoch_preserves_established_terminal_fact (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_preserves_established_terminal_fact) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_preserves_established_terminal_fact"
+    },
+    {
+      "index": 35,
+      "observed_line": "test_unrelated_daemon_epoch_cannot_authorize_cleanup_or_release (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_authorize_cleanup_or_release) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_authorize_cleanup_or_release"
+    },
+    {
+      "index": 36,
+      "observed_line": "test_quarantine_resolution_requires_separate_authority_and_reconciler (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_quarantine_resolution_requires_separate_authority_and_reconciler) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_quarantine_resolution_requires_separate_authority_and_reconciler"
+    },
+    {
+      "index": 37,
+      "observed_line": "test_resource_release_is_separate_authorized_t28_transition (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_resource_release_is_separate_authorized_t28_transition) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_resource_release_is_separate_authorized_t28_transition"
+    },
+    {
+      "index": 38,
+      "observed_line": "test_same_kind_operation_replay_is_rejected (runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_same_kind_operation_replay_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_backend_pure_v1.DockerQAPolicyAndLifecyclePureTests.test_same_kind_operation_replay_is_rejected"
+    },
+    {
+      "index": 39,
+      "observed_line": "test_deadline_requires_committed_dispatch_intent (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_deadline_requires_committed_dispatch_intent) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_deadline_requires_committed_dispatch_intent"
+    },
+    {
+      "index": 40,
+      "observed_line": "test_deadline_uses_injected_monotonic_clock_and_boot_identity (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_deadline_uses_injected_monotonic_clock_and_boot_identity) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_deadline_uses_injected_monotonic_clock_and_boot_identity"
+    },
+    {
+      "index": 41,
+      "observed_line": "test_expiration_requests_termination_without_confirming_it (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_expiration_requests_termination_without_confirming_it) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_expiration_requests_termination_without_confirming_it"
+    },
+    {
+      "index": 42,
+      "observed_line": "test_host_boot_identity_mismatch_is_unknown (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_host_boot_identity_mismatch_is_unknown) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_host_boot_identity_mismatch_is_unknown"
+    },
+    {
+      "index": 43,
+      "observed_line": "test_monotonic_clock_regression_is_unknown (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_monotonic_clock_regression_is_unknown) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_monotonic_clock_regression_is_unknown"
+    },
+    {
+      "index": 44,
+      "observed_line": "test_zero_byte_chunk_changes_no_byte_counts (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_zero_byte_chunk_changes_no_byte_counts) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_zero_byte_chunk_changes_no_byte_counts"
+    },
+    {
+      "index": 45,
+      "observed_line": "test_exact_stream_and_combined_budget_boundary_is_complete (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_exact_stream_and_combined_budget_boundary_is_complete) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_exact_stream_and_combined_budget_boundary_is_complete"
+    },
+    {
+      "index": 46,
+      "observed_line": "test_one_byte_overflow_requires_termination (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_one_byte_overflow_requires_termination) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_one_byte_overflow_requires_termination"
+    },
+    {
+      "index": 47,
+      "observed_line": "test_multiple_chunks_are_counted_as_bytes (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_multiple_chunks_are_counted_as_bytes) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_multiple_chunks_are_counted_as_bytes"
+    },
+    {
+      "index": 48,
+      "observed_line": "test_mixed_streams_enforce_combined_budget (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_mixed_streams_enforce_combined_budget) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_mixed_streams_enforce_combined_budget"
+    },
+    {
+      "index": 49,
+      "observed_line": "test_zero_budget_with_nonempty_chunk_overflows_without_retention (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_zero_budget_with_nonempty_chunk_overflows_without_retention) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_zero_budget_with_nonempty_chunk_overflows_without_retention"
+    },
+    {
+      "index": 50,
+      "observed_line": "test_oversized_chunk_never_increases_retention_past_budget (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_oversized_chunk_never_increases_retention_past_budget) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_oversized_chunk_never_increases_retention_past_budget"
+    },
+    {
+      "index": 51,
+      "observed_line": "test_repeated_identical_observation_is_idempotent (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_repeated_identical_observation_is_idempotent) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_repeated_identical_observation_is_idempotent"
+    },
+    {
+      "index": 52,
+      "observed_line": "test_repeated_sequence_with_different_bytes_is_rejected (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_repeated_sequence_with_different_bytes_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_repeated_sequence_with_different_bytes_is_rejected"
+    },
+    {
+      "index": 53,
+      "observed_line": "test_out_of_order_observation_is_rejected (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_out_of_order_observation_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_out_of_order_observation_is_rejected"
+    },
+    {
+      "index": 54,
+      "observed_line": "test_invalid_chunk_type_is_rejected (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_invalid_chunk_type_is_rejected) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_invalid_chunk_type_is_rejected"
+    },
+    {
+      "index": 55,
+      "observed_line": "test_output_after_overflow_is_not_retained (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_output_after_overflow_is_not_retained) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_output_after_overflow_is_not_retained"
+    },
+    {
+      "index": 56,
+      "observed_line": "test_stream_identity_cannot_switch_to_an_unrelated_container (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_stream_identity_cannot_switch_to_an_unrelated_container) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_stream_identity_cannot_switch_to_an_unrelated_container"
+    },
+    {
+      "index": 57,
+      "observed_line": "test_post_termination_drain_is_separately_bounded (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_post_termination_drain_is_separately_bounded) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_post_termination_drain_is_separately_bounded"
+    },
+    {
+      "index": 58,
+      "observed_line": "test_termination_observation_must_be_explicit_boolean (runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_termination_observation_must_be_explicit_boolean) ... ok",
+      "result": "PASS",
+      "selector": "runner.test_docker_qa_capture_pure_v1.DockerQACapturePureTests.test_termination_observation_must_be_explicit_boolean"
+    }
+  ],
+  "ordering_matches_profile": true,
+  "prior_accepted_distinct_methods": 122,
+  "profile_sha256": "6f51e468e8531e0b908221b6219acf037029c3da3f4baa05109f11cabcb93d55",
+  "runs_remain_separate": true,
+  "unique": true
+}

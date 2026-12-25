@@ -1,0 +1,17 @@
+# D1 candidate engineering lessons — unpromoted
+
+Status: CANDIDATE material only. Supporting records: D1 failed attempt manifest `df8036b7d0f01ed8bf7ec1f23c3342bce30c306564699182e93330fecbd39493`; corrected attempt manifest `81a65f3aef4747a97e3e69dfee0c59c9ba3fffe03b9a8ce78a11fc68ed9e6208`; corrected test source `dcd9c21f0ae0413dd2d9b473e1f2f67ae98bfb200e72c368f07e1ebd479dff76`; operator-supplied independent review result. Applicability is limited to evidence-led engineering and this synthetic D1 scope. None of these lessons changes authorization or security requirements.
+
+| Candidate lesson | Evidence and scope | Deduplication / limitation |
+|---|---|---|
+| Rejecting an invalid new observation must not erase a valid historical fact; validate external identity before state mutation. | D1 unrelated daemon-epoch corrections and three regression methods; corrected runtime all passed. | Extends existing transaction/reconciliation lessons with D1 epoch observations. Pure-model evidence only; not a real Docker guarantee. |
+| Verify fixture preconditions before blaming implementation; inspect helper signatures and every call site during static review. | Historical F02 fixture had a valid previously established terminal fact; F01 test passed an argument the helper did not accept. | Complements `c4_p0_cross_model_review_lessons_v1`; exact fixture/helper instances only. |
+| Keep prior passing outcomes distinct from corrected-version qualification. | First attempt: 53 pass, one fail, one error; corrected identity later passed all 58. | Reinforces evidence-integrity recordkeeping; never transfer the earlier 53 to the corrected identity. |
+| Bind review assignments to exact artifacts, attempt, and phase; reject stale-phase review evidence. | D0 and D1 reviews were phase-specific; the D1 transcript is unavailable and recorded operator-supplied. | Deduplicates `c3_independent_review_provenance_v1` and `bounded_independent_review_and_serial_evidence_v1`; does not establish organizational independence. |
+| Separate pure-model results from real-backend qualification. | D1 used only injected fake backend; no Docker operation occurred. | Existing D0 and broker lessons overlap; this record reiterates scope. |
+| Avoid circular bootstrap requirements between development tests and their enforcement mechanism; treat exceptions as exact, consumed history. | Two D1 one-use bootstrap profiles were separately authorized and consumed; no standing exception exists. | Adds exact C4.1.1 scope to prior bootstrap/controller lessons; no future authority transfers. |
+| Distinguish UI/model-visible truncation from stored evidence loss. | Runtime record shows bounded file captures and separately records the truncated outer presentation; package entries verify. | Evidence-specific; not a general capture guarantee. |
+| Distinguish content attribution from observed causal provenance. | `xcrun_db` content points to Apple xcrun tooling and is identical across attempts, but creator process was not observed. | Specific to this artifact; no causal or security-boundary conclusion. |
+| Count identity checks by category and disclose which actor rehashed each set. | 68 retained baseline checks + one profile = 69; ten execution tools; six distributions. Qwen did not rehash all. | Candidate evidence-schema refinement, not a qualification blocker. |
+
+All entries remain unvalidated general guidance pending future scoped review. No skill or policy promotion occurred.

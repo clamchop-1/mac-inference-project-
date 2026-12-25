@@ -1,0 +1,36 @@
+{
+  "comparison_source": {
+    "bytes": 15257,
+    "methods": 16,
+    "path": "test_reference_comparison.py",
+    "sha256": "d426c4a8f275c24e8e683e2662e3aa38a5809e734d200cbc6614c2df542f242e"
+  },
+  "exact_req_null_01_fixture": {
+    "bytes": 2512,
+    "sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232"
+  },
+  "holds": [
+    "P0-C formal acceptance pending",
+    "independent comparison pending",
+    "Track B held",
+    "seven real-process integration methods held"
+  ],
+  "manual_wrapper_expectation": {
+    "bytes": 2306,
+    "sha256": "eab1054d263658859556e83d1390c70abc7a0efa7067f6f9f79d810ba4e1899b",
+    "status": "hand-derived expected bytes; not independently produced JCS output"
+  },
+  "profiles": {
+    "A": "b75cb911f6ccfd0c52fb2ee9b60727dfb56b63d6eb3bf776522585c741d9dac1",
+    "B": "c033ea18a911b408fed0b5a9f27c21b1591ae66e075d268ec9308b77c6be9d65",
+    "both_unauthorized_and_unconsumed": true
+  },
+  "reference": {
+    "package": "rfc8785",
+    "provenance_limit": "Source-to-wheel correspondence and cryptographic publisher authentication not established.",
+    "version": "0.1.4",
+    "wheel_bytes": 9240,
+    "wheel_sha256": "520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48"
+  },
+  "status": "independent JCS comparison remains pending; no comparison execution in this assignment"
+}

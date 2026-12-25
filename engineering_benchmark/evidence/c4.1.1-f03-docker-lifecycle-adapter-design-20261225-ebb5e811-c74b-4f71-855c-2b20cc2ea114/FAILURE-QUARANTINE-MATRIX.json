@@ -1,0 +1,62 @@
+[
+  {
+    "case": "normal completion / nonzero exit",
+    "if_unknown": "quarantine; keep reservation",
+    "intent": "observe exact ID; collect and seal before dispose"
+  },
+  {
+    "case": "deadline expiry",
+    "if_unknown": "quarantine; no deterministic latency claim",
+    "intent": "T14 terminate exact ID; inspect, one fixed escalation, reconcile"
+  },
+  {
+    "case": "output budget exhausted",
+    "if_unknown": "quarantine",
+    "intent": "mark overflow; owner terminates exact ID; bounded drain and evidence"
+  },
+  {
+    "case": "operator cancel or client interruption",
+    "if_unknown": "quarantine",
+    "intent": "durable cancel/owner retains ownership; reconcile exact ID"
+  },
+  {
+    "case": "lost create response",
+    "if_unknown": "no second create; quarantine",
+    "intent": "query unique operation labels and inspect; accept exactly one matching owned ID only"
+  },
+  {
+    "case": "lost start response",
+    "if_unknown": "quarantine",
+    "intent": "inspect already bound full ID; no second start"
+  },
+  {
+    "case": "lost wait/stop/kill response",
+    "if_unknown": "quarantine",
+    "intent": "inspect/query exact ID and record outcome"
+  },
+  {
+    "case": "descendant termination",
+    "if_unknown": "no containment claim; quarantine",
+    "intent": "verify container terminal state and cgroup/process facts under D3 workload"
+  },
+  {
+    "case": "failed evidence collection",
+    "if_unknown": "quarantine; preserve resource",
+    "intent": "retain stopped exact container and partial evidence; retry only evidence operation if contract-qualified"
+  },
+  {
+    "case": "failed remove",
+    "if_unknown": "quarantine",
+    "intent": "query exact ID; remove only owned ID after evidence seal"
+  },
+  {
+    "case": "daemon/controller restart",
+    "if_unknown": "quarantine and hold reservation",
+    "intent": "recover durable intent and daemon epoch; reconcile, never replay"
+  },
+  {
+    "case": "unrelated container observed",
+    "if_unknown": "halt operation and quarantine owned attempt",
+    "intent": "never signal/remove it; ownership mismatch is a hard reject"
+  }
+]

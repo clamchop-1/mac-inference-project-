@@ -1,0 +1,32 @@
+{
+  "runtime_postrun_identity_check_count": 69,
+  "runtime_postrun_mismatches": 0,
+  "sources": [
+    {
+      "bytes": 44503,
+      "path": "engineering_benchmark/runner/docker_qa_backend_v1.py",
+      "sha256": "2d74ee6af11579ae1d9a6ee951683fa8b186a3fea7613e2ddb76ed6e159703bb"
+    },
+    {
+      "bytes": 11042,
+      "path": "engineering_benchmark/runner/docker_qa_capture_v1.py",
+      "sha256": "e9682d4701c195a10cc208d50a2a932f2e033d8df496f3be81d90455dd617cad"
+    },
+    {
+      "bytes": 2401,
+      "path": "engineering_benchmark/runner/docker_qa_policy_v1.json",
+      "sha256": "6b4e73afdd0d0228b4048b407445a58801ca880c4e05ad21f148f815c69f9467"
+    },
+    {
+      "bytes": 28696,
+      "path": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "sha256": "dcd9c21f0ae0413dd2d9b473e1f2f67ae98bfb200e72c368f07e1ebd479dff76"
+    },
+    {
+      "bytes": 7911,
+      "path": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "sha256": "1b6bc26cc40b106654df9b2310cca82674c376fff639b20438af63cd3bd7c945"
+    }
+  ],
+  "verified_currently": true
+}

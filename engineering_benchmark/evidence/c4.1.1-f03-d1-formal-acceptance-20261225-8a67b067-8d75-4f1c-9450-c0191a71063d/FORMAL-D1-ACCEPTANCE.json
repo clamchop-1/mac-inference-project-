@@ -1,0 +1,86 @@
+{
+  "accepted_sources": [
+    {
+      "bytes": 44503,
+      "path": "engineering_benchmark/runner/docker_qa_backend_v1.py",
+      "sha256": "2d74ee6af11579ae1d9a6ee951683fa8b186a3fea7613e2ddb76ed6e159703bb"
+    },
+    {
+      "bytes": 11042,
+      "path": "engineering_benchmark/runner/docker_qa_capture_v1.py",
+      "sha256": "e9682d4701c195a10cc208d50a2a932f2e033d8df496f3be81d90455dd617cad"
+    },
+    {
+      "bytes": 2401,
+      "path": "engineering_benchmark/runner/docker_qa_policy_v1.json",
+      "sha256": "6b4e73afdd0d0228b4048b407445a58801ca880c4e05ad21f148f815c69f9467"
+    },
+    {
+      "bytes": 28696,
+      "path": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "sha256": "dcd9c21f0ae0413dd2d9b473e1f2f67ae98bfb200e72c368f07e1ebd479dff76"
+    },
+    {
+      "bytes": 7911,
+      "path": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "sha256": "1b6bc26cc40b106654df9b2310cca82674c376fff639b20438af63cd3bd7c945"
+    }
+  ],
+  "design_authority": {
+    "d0_design_manifest_sha256": "782a4290d517e6a1b60c340ddbf04c4f8da36ccb28868db1fbfd2f4b6c5072eb",
+    "v2_1_contract_reuse": "14 reused V2.1 artifacts verified in the D0 design evidence; D1 implementation and runtime packages bind the retained design records."
+  },
+  "formal_acceptance_authority": "Operator acceptance is recorded for this exact scope; this does not alter other qualification holds.",
+  "limitations": [
+    "No Docker or real-process qualification.",
+    "No actual durable persistence qualification.",
+    "No independent lifecycle-owner or hard host-deadline qualification.",
+    "No general descendant-containment qualification.",
+    "No Linux interpreter or independent JCS comparison qualification.",
+    "No production readiness claim."
+  ],
+  "qualification": {
+    "actual_capture_truncated": false,
+    "actual_methods": 58,
+    "attempt_id": "d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a",
+    "authorization_consumed_once": true,
+    "cancelled": false,
+    "direct_child_pid": 10409,
+    "direct_child_reported_exit_status": 0,
+    "errors": 0,
+    "evidence_runner_duration_seconds": 0.141756875,
+    "expected_failures": 0,
+    "failures": 0,
+    "inner_exit_status": 0,
+    "invocations": 1,
+    "order_matches_authorized_profile": true,
+    "outer_exit_status": 0,
+    "passed": 58,
+    "process_table_observation": "UNAVAILABLE; OS denied /bin/ps with operation not permitted. No general descendant-containment claim.",
+    "profile_sha256": "6f51e468e8531e0b908221b6219acf037029c3da3f4baa05109f11cabcb93d55",
+    "runtime_manifest_sha256": "81a65f3aef4747a97e3e69dfee0c59c9ba3fffe03b9a8ce78a11fc68ed9e6208",
+    "skips": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 11142,
+    "timeout": false,
+    "unexpected_successes": 0,
+    "unique_methods": 58,
+    "unittest_duration_seconds": 0.007
+  },
+  "record_type": "formal D1 pure-model qualification acceptance",
+  "requirements_mapping": {
+    "all_method_records_pass": true,
+    "count_reconciliation": "The retained mapping has grouped criteria and per-method labels rather than a single one-to-one requirement count. The review\u2019s 19 is preserved as reported; the local artifact has 14 grouped criteria and 20 distinct labels across passing method records. No claim that these counts are interchangeable.",
+    "distinct_per_method_requirement_labels": 20,
+    "operator_supplied_review_reported_mapped_requirements": 19,
+    "retained_runtime_mapping_grouped_criteria": 14
+  },
+  "review_binding": {
+    "blocking_findings": 0,
+    "nonblocking_findings": 3,
+    "review": "C4.1.1 \u2014 Independent D1 Pure Qualification Acceptance Review",
+    "review_provenance": "Operator-supplied result; original transcript not located locally."
+  },
+  "scope": "Pure policy, lifecycle, recovery, deadline and transport-independent output model only; exact source identities below.",
+  "status": "D1 PURE-MODEL QUALIFICATION ACCEPTED"
+}

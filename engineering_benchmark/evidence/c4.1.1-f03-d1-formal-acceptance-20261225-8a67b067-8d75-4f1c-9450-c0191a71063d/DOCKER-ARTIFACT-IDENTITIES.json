@@ -1,0 +1,33 @@
+{
+  "image": {
+    "config_digest": "sha256:a39364cda98a913d543afff8ba0ac39a95dda1319a292fd937a31edfa543c9aa",
+    "index_digest": "sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
+    "limitation": "Image metadata and acquired identity do not verify the interpreter executable or actual installed Python version.",
+    "platform": "linux/arm64/v8",
+    "platform_manifest_digest": "sha256:251373b7c475f5f42f495b820558fab766b6fda7965d759d25db2f27ebbcc617",
+    "repository": "docker.io/library/python",
+    "tag": "3.13.18-slim-bookworm"
+  },
+  "provenance_limitations": [
+    "OCI referrer lists were empty in retained metadata.",
+    "PyPI provenance metadata was null.",
+    "Source-to-binary correspondence and cryptographic publisher authentication are not established."
+  ],
+  "publication_exclusions": [
+    "Docker image layers",
+    "wheel files",
+    "registry or acquisition tokens"
+  ],
+  "reference_wheel": {
+    "bytes": 9240,
+    "package": "rfc8785==0.1.4",
+    "sha256": "520d690b448ecf0703691c76e1a34a24ddcd4fc5bc41d589cb7c58ec651bcd48"
+  },
+  "rpds_wheel": {
+    "bytes": 372611,
+    "filename": "rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "package": "rpds-py==2026.9.1",
+    "sha256": "457866b85daf5034296666168b84a69e0b2e89dc4f1af102b46f6448a60b9063"
+  },
+  "status": "statically acquired and verified; execution not authorized or performed"
+}

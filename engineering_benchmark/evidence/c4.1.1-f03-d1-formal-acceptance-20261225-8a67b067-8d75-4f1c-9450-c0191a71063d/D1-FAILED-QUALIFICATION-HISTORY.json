@@ -1,0 +1,15 @@
+{
+  "attempt_id": "27da4194-b2a8-4d82-a917-562e4aae677f",
+  "authorization_consumed": true,
+  "errors": 1,
+  "failures": 1,
+  "inner_exit_status": 1,
+  "interpretation": "Preserved failed historical result. F01 and F02 were corrected test/fixture defects, not demonstrated lifecycle implementation defects. The 53 historical passes are not counted toward corrected-profile acceptance or cumulative distinct inventory.",
+  "manifest_entries": 19,
+  "manifested_bytes": 142945,
+  "methods_executed": 55,
+  "outer_exit_status": 1,
+  "passed": 53,
+  "runtime_manifest_sha256": "df8036b7d0f01ed8bf7ec1f23c3342bce30c306564699182e93330fecbd39493",
+  "timeout": false
+}

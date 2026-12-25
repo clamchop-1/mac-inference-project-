@@ -1,0 +1,43 @@
+{
+  "N1_xcrun_db": {
+    "assessment": "Strong content-based attribution to Apple xcrun developer tooling. The exact creating process was not observed; causal provenance is not established. No evidence in retained records attributes generation to the tested pure workload, and no result-integrity effect or pure-workload boundary violation was demonstrated. Raw artifact remains local and untouched.",
+    "bytes": 499,
+    "content_observations": [
+      "XR1L magic",
+      "Apple CommandLineTools SDK path",
+      "manpath metadata and MANPATH entries",
+      "python3 reference"
+    ],
+    "disposition": "NONBLOCKING \u2014 CONTENT-BASED PROVENANCE DOCUMENTED",
+    "present_identically_in_both_runtime_attempts": true,
+    "sha256": "767b97e4e6c44f3e9a7b2496c54bcc1c3901650873f4fc67d811e051bd9f6e8b"
+  },
+  "N2_identity_count_clarity": {
+    "counts": {
+      "baseline_and_profile_total": 69,
+      "baseline_rehashed": 68,
+      "current_profile_identity": 1,
+      "execution_tool_identities": 10,
+      "installed_distribution_identities": 6
+    },
+    "disposition": "NONBLOCKING \u2014 CLARIFICATION RETAINED; FUTURE SCHEMA IMPROVEMENT TRACKED",
+    "reviewer_scope": "The reviewer did not independently rehash all listed identities; retained local checks are distinguished from reviewer actions. Future evidence records should label these count categories separately."
+  },
+  "N3_managed_controller": {
+    "disposition": "OPEN QUALIFICATION REQUIREMENT \u2014 NO ACTIVE EXCEPTION OR INHERITED AUTHORITY",
+    "historical_consumed_single_use_profiles": [
+      "b387def2227f82a7d288a4ab2fb71ae8bd32b0ae49c5446538befc8a5aca65c2",
+      "6f51e468e8531e0b908221b6219acf037029c3da3f4baa05109f11cabcb93d55"
+    ],
+    "notes": [
+      "No prior exception transfers.",
+      "No permanent policy change occurred.",
+      "Managed outer-controller qualification remains open.",
+      "No hard host termination deadline or general descendant containment is qualified.",
+      "Real Docker cannot inherit a pure-test exception.",
+      "D2 source-only implementation does not establish runtime controller qualification."
+    ],
+    "original_blocked_profile_sha256": "5088000827a4e486db6d060b3c1ecd76112b7e24ca50b9a04308b2aacfd9b3a5",
+    "standing_bootstrap_exception": false
+  }
+}

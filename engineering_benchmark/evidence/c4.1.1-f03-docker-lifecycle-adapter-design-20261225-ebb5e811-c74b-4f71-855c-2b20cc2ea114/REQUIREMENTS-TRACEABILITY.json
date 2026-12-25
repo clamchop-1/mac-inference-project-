@@ -1,0 +1,42 @@
+[
+  {
+    "design": "Typed adapter calls require DurableOperationRef; owner persists intents; reconciliation matrix forbids create/start replay",
+    "requirement": "durable intent before side effects; exact op IDs; no blind replay",
+    "source": "EXTERNAL-OPERATION-PROTOCOL.md; STATE-TRANSITIONS.json"
+  },
+  {
+    "design": "pin image/platform/config, Docker Engine/Desktop daemon epoch and effective config digest; require VERIFIED/CURRENT capability before admission",
+    "requirement": "backend identity/configuration and capability-specific qualification",
+    "source": "BACKEND-CAPABILITIES.schema.json; EXECUTION-CONTRACT-V2.schema.json"
+  },
+  {
+    "design": "map T13-T28 as orthogonal facts; T28 only after resolved safety/evidence/disposal",
+    "requirement": "separate attempt state, execution outcome, termination, evidence, disposal and resource release",
+    "source": "STATE-DIMENSIONS.json; STATE-TRANSITIONS.json; BROKER-STATE-MACHINE-V2.md"
+  },
+  {
+    "design": "independent owner requests termination and exact-ID inspect confirms or quarantines",
+    "requirement": "deadline and cancellation do not prove termination",
+    "source": "EXTERNAL-OPERATION-PROTOCOL.md; FAILURE-RECOVERY-MATRIX-V2.md"
+  },
+  {
+    "design": "persist full container handle, backend epoch, unique labels as hints; no replay/replacement, keep reservations",
+    "requirement": "ambiguous operation reconciliation; unknown => quarantine",
+    "source": "EXTERNAL-OPERATION-PROTOCOL.md; STATE-INVARIANTS.md"
+  },
+  {
+    "design": "separate budgets; evidence operation and seal before T22/T23; collection failure quarantines",
+    "requirement": "evidence integrity, bounded collection and seal before disposal",
+    "source": "EVIDENCE-AND-RECOVERY-V2.md"
+  },
+  {
+    "design": "D1/D2 fake results only inform code; D3 separately authorized Docker qualification",
+    "requirement": "backend capability evidence is backend/config/scope-specific; simulation does not qualify real backend",
+    "source": "BACKEND-CAPABILITIES.schema.json; QUALIFICATION-ROADMAP-V2.md"
+  },
+  {
+    "design": "machine-enforced deadline policy with explicit unknown/quarantine on unavailable owner/daemon; no hard latency claim",
+    "requirement": "host/daemon interruption is not a deterministic termination guarantee",
+    "source": "EXTERNAL-OPERATION-PROTOCOL.md; THREAT-MODEL-V2.md"
+  }
+]

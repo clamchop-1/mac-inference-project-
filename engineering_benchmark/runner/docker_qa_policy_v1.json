@@ -1,0 +1,63 @@
+{
+  "artifact_type": "versioned Docker QA policy profile registry",
+  "profile_set_id": "f03-d1-docker-qa-policy-v1",
+  "status": "UNRESOLVED — no real-backend values selected or qualified",
+  "scope": {
+    "backend_id": "docker-desktop-linux-arm64",
+    "workload_id": "f03-independent-jcs-comparison",
+    "image_index_digest": "e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
+    "platform_manifest_digest": "251373b7c475f5f42f495b820558fab766b6fda7965d759d25db2f27ebbcc617",
+    "config_digest": "a39364cda98a913d543afff8ba0ac39a95dda1319a292fd937a31edfa543c9aa",
+    "platform": "linux/arm64/v8"
+  },
+  "profiles": {
+    "security": {
+      "profile_id": "f03-docker-security-v1",
+      "state": "UNRESOLVED",
+      "values": {
+        "network_mode": "none",
+        "read_only_root": "UNRESOLVED",
+        "uid": "UNRESOLVED",
+        "gid": "UNRESOLVED",
+        "dropped_capabilities": "UNRESOLVED",
+        "no_new_privileges": "UNRESOLVED",
+        "seccomp_identity": "UNRESOLVED",
+        "tty": false,
+        "log_driver": "none",
+        "auto_remove": false,
+        "restart_policy": "no"
+      }
+    },
+    "resources": {
+      "profile_id": "f03-docker-resources-v1",
+      "state": "UNRESOLVED",
+      "values": {
+        "cpu_millis": "UNRESOLVED",
+        "memory_bytes": "UNRESOLVED",
+        "pids_limit": "UNRESOLVED",
+        "tmpfs_bytes": "UNRESOLVED",
+        "evidence_bytes": "UNRESOLVED"
+      }
+    },
+    "output": {
+      "profile_id": "f03-docker-output-v1",
+      "state": "UNRESOLVED",
+      "transport_direction": "bounded Docker attach stream; D2 verification required",
+      "daemon_logging": "disabled for workload; no Docker logs fallback",
+      "values": {
+        "stdout_bytes": "UNRESOLVED",
+        "stderr_bytes": "UNRESOLVED",
+        "combined_bytes": "UNRESOLVED",
+        "post_termination_drain_bytes": "UNRESOLVED"
+      }
+    },
+    "environment": {
+      "profile_id": "f03-docker-environment-v1",
+      "state": "UNRESOLVED",
+      "exact_match": true,
+      "expected_entries": "UNRESOLVED"
+    }
+  },
+  "resolution_rule": "Missing, UNRESOLVED, identity-mismatched, unsupported, or backend/workload-inapplicable profiles fail closed. Synthetic-resolved fixtures are valid only for pure model tests and never establish Docker qualification.",
+  "automatic_removal": "PROHIBITED; effective auto_remove must be false"
+}

@@ -1,0 +1,635 @@
+{
+  "actual_attempt_id": "d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a",
+  "actual_method_order_matches_profile": true,
+  "actual_result_summary": {
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "passed": 58,
+    "skips": 0,
+    "tests": 58,
+    "unexpected_successes": 0
+  },
+  "criteria": [
+    {
+      "evidence": "D1-STATIC-REVIEW.json",
+      "id": "D0-AC-01",
+      "requirement": "pure/no socket/process/filesystem-write/network"
+    },
+    {
+      "id": "D0-AC-02",
+      "methods": [
+        "test_side_effect_requires_committed_durable_intent"
+      ],
+      "requirement": "durable authorized intent before fake side effect"
+    },
+    {
+      "id": "D0-AC-03",
+      "methods": [
+        "test_full_container_identity_is_retained_before_dispatch"
+      ],
+      "requirement": "full container ID before dispatch"
+    },
+    {
+      "id": "D0-AC-04",
+      "methods": [
+        "test_ambiguous_create_quarantines_and_never_replays",
+        "test_ambiguous_create_reconciles_exact_handle_without_second_create",
+        "test_ambiguous_start_quarantines_and_never_replays",
+        "test_ambiguous_start_reconciles_exact_id_without_second_start"
+      ],
+      "requirement": "ambiguous create/start no replay and exact reconciliation"
+    },
+    {
+      "id": "D0-AC-05",
+      "methods": [
+        "test_expiration_requests_termination_without_confirming_it",
+        "test_deadline_or_cancel_request_does_not_imply_terminal_state"
+      ],
+      "requirement": "deadline request not termination confirmation"
+    },
+    {
+      "id": "D0-AC-06",
+      "method_group": "all 20 DockerQACapturePureTests methods; exact list in D1-TEST-INVENTORY.json",
+      "requirement": "combined byte output budget"
+    },
+    {
+      "id": "D0-AC-07",
+      "methods": [
+        "test_unrelated_container_identity_is_rejected_without_rebinding",
+        "test_stream_identity_cannot_switch_to_an_unrelated_container"
+      ],
+      "requirement": "unrelated ownership rejected"
+    },
+    {
+      "id": "D0-AC-08",
+      "methods": [
+        "test_evidence_must_be_sealed_before_disposal",
+        "test_failed_evidence_collection_blocks_disposal"
+      ],
+      "requirement": "seal before disposal"
+    },
+    {
+      "id": "D0-AC-09",
+      "method_group": "policy/profile/environment/config tests listed in D1-TEST-INVENTORY.json",
+      "requirement": "unresolved profile fails closed"
+    },
+    {
+      "id": "D0-AC-10",
+      "method_group": "recovery/termination/disposal tests listed in D1-TEST-INVENTORY.json",
+      "requirement": "quarantine and retain reservation"
+    },
+    {
+      "id": "F01",
+      "methods": [
+        "test_unresolved_policy_profile_fails_closed"
+      ],
+      "requirement": "unresolved policy profile must fail closed; corrected helper invocation preserves the resolver assertion"
+    },
+    {
+      "id": "F02-EPOCH",
+      "methods": [
+        "test_unrelated_daemon_epoch_cannot_confirm_terminal_state",
+        "test_missing_daemon_epoch_quarantines_without_terminal_fact"
+      ],
+      "requirement": "unrelated or absent daemon epoch cannot establish new terminal facts and must quarantine/retain reservation"
+    },
+    {
+      "id": "F02-HISTORY",
+      "methods": [
+        "test_unrelated_daemon_epoch_preserves_established_terminal_fact"
+      ],
+      "requirement": "invalid later epoch observations cannot erase independently established terminal facts"
+    },
+    {
+      "id": "F02-CLEANUP",
+      "methods": [
+        "test_unrelated_daemon_epoch_cannot_authorize_cleanup_or_release"
+      ],
+      "requirement": "epoch mismatch cannot establish cleanup or authorize reservation release"
+    }
+  ],
+  "per_method": [
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_quarantines_and_never_replays",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-02",
+        "D0-AC-04"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_ambiguous_create_reconciles_exact_handle_without_second_create",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-04",
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_ambiguous_removal_quarantines_and_retains_reservation",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_quarantines_and_never_replays",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-02",
+        "D0-AC-04"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_ambiguous_start_reconciles_exact_id_without_second_start",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-04",
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_auto_remove_enabled_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_backend_or_workload_inapplicable_policy_fails_closed",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_client_interruption_does_not_imply_container_termination",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_container_absence_without_exact_operation_identity_is_not_cleanup",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-03",
+        "D0-AC-07"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_deadline_or_cancel_request_does_not_imply_terminal_state",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_duplicate_effective_environment_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N4",
+        "D0-AC-09"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_effective_network_configuration_mismatch_quarantines_before_start",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N2",
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_empty_environment_value_is_not_absent_variable",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N4",
+        "D0-AC-09"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_evidence_must_be_sealed_before_disposal",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_exact_configuration_accepts_exact_environment_and_mounts",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N4",
+        "D0-AC-09"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_execution_containment_evidence_qa_cleanup_and_reservation_are_distinct",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_failed_evidence_collection_blocks_disposal",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_failed_termination_quarantines_and_keeps_reservation",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_full_container_identity_is_retained_before_dispatch",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-03",
+        "D0-AC-07"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_incomplete_effective_configuration_quarantines_before_start",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N2",
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_invalid_evidence_can_be_sealed_as_explicit_invalid_disposition",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_missing_daemon_epoch_quarantines_without_terminal_fact",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10",
+        "V2.1 backend epoch mismatch quarantine",
+        "F02 missing epoch"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_missing_inherited_environment_entry_is_definite_mismatch",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N4",
+        "D0-AC-09"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_missing_policy_category_fails_closed",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_policy_identity_mismatch_fails_closed",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_quarantine_resolution_requires_separate_authority_and_reconciler",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_resource_release_is_separate_authorized_t28_transition",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-08",
+        "D0-AC-10",
+        "N5"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_same_kind_operation_replay_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-02",
+        "D0-AC-04"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_side_effect_requires_committed_durable_intent",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-02",
+        "D0-AC-04"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_synthetic_policy_bundle_resolves_only_for_synthetic_purpose",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_synthetic_profiles_cannot_qualify_real_backend",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_terminal_observation_is_separate_from_exit_outcome",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unexpected_inherited_environment_entry_is_definite_mismatch",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "N4",
+        "D0-AC-09"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unrelated_container_identity_is_rejected_without_rebinding",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-03",
+        "D0-AC-07"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_authorize_cleanup_or_release",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "V2.1 INV-23 reservation safety",
+        "D0-AC-10",
+        "F02 disposal epoch mismatch"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_cannot_confirm_terminal_state",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-10"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unrelated_daemon_epoch_preserves_established_terminal_fact",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "V2.1 INV-17 append-only historical facts",
+        "F02 invalid late observation"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQAPolicyAndLifecyclePureTests.test_unresolved_policy_profile_fails_closed",
+      "module": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "requirements": [
+        "D0-AC-09",
+        "N3"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_deadline_requires_committed_dispatch_intent",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-05"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_deadline_uses_injected_monotonic_clock_and_boot_identity",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-05"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_exact_stream_and_combined_budget_boundary_is_complete",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_expiration_requests_termination_without_confirming_it",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_host_boot_identity_mismatch_is_unknown",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-05"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_invalid_chunk_type_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_mixed_streams_enforce_combined_budget",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_monotonic_clock_regression_is_unknown",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-05"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_multiple_chunks_are_counted_as_bytes",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_one_byte_overflow_requires_termination",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_out_of_order_observation_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_output_after_overflow_is_not_retained",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_oversized_chunk_never_increases_retention_past_budget",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_post_termination_drain_is_separately_bounded",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_repeated_identical_observation_is_idempotent",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_repeated_sequence_with_different_bytes_is_rejected",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_stream_identity_cannot_switch_to_an_unrelated_container",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_termination_observation_must_be_explicit_boolean",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_zero_budget_with_nonempty_chunk_overflows_without_retention",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    },
+    {
+      "method": "DockerQACapturePureTests.test_zero_byte_chunk_changes_no_byte_counts",
+      "module": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "requirements": [
+        "D0-AC-06",
+        "N1"
+      ],
+      "status": "PASS — attempt d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a"
+    }
+  ],
+  "scope_note": "All methods remain NOT RUN. This mapping is a qualification plan, not result evidence."
+}

@@ -1,0 +1,19 @@
+{
+  "constraints": [
+    "one fixed synthetic QA workload at a time",
+    "no agent Docker authority",
+    "no arbitrary command/image/mount/environment/network parameters",
+    "unknown lifecycle or containment state quarantines and retains reservation",
+    "no deterministic hard termination latency claim"
+  ],
+  "disposition": "B1 \u2014 minimal Docker adapter design ready for D0 focused interface review and then separately authorized pure implementation",
+  "implementation_authorized": false,
+  "open_limitations": [
+    "No currently identified managed Docker lifecycle owner; proposed trusted host owner must be implemented and qualified.",
+    "Docker Desktop daemon/host outage and host suspension prevent an absolute hard wall-clock termination guarantee.",
+    "Effective container, logging, resource, process, stream, evidence and cleanup controls require D3 real-backend qualification.",
+    "The recovered V2.1 C3 design checkpoint is a partial design baseline, not accepted implementation; source DESIGN-MANIFEST is stale."
+  ],
+  "qualification_claimed": false,
+  "runtime_authorized": false
+}

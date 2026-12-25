@@ -1,0 +1,572 @@
+{
+  "array_order": "The 11 array-item wildcard paths preserve source array order.",
+  "authority": {
+    "class_counts": {
+      "CONSTRAINED LATE ASSIGNMENT": 2,
+      "DIRECTLY BOUND": 51,
+      "EXCLUDED WITH SECURITY RATIONALE": 3,
+      "TRANSITIVELY BOUND": 5
+    },
+    "direct_paths": 51,
+    "scope_inventory_sha256": "80614bec94bec7e22423d6186cc3538b7c9a00b331fe6826f96626486760f43b"
+  },
+  "classification_note": "The prior hand-derived wrapper is a separate manual record. Matching it is a consistency check between manual records, not independent reference implementation evidence.",
+  "field_justification": [
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/contract_version",
+      "projection_participation": true,
+      "why": "Contract semantics."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/digest_spec_version",
+      "projection_participation": true,
+      "why": "Digest rules."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/request_id",
+      "projection_participation": true,
+      "why": "Request substitution prevention."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/idempotency_key",
+      "projection_participation": true,
+      "why": "Tenant-scoped duplicate handling; same key with different scope is a conflict."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/attempt_id",
+      "projection_participation": true,
+      "why": "One named attempt; retry requires a new grant."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/project_id",
+      "projection_participation": true,
+      "why": "Tenant boundary."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/principal_id",
+      "projection_participation": true,
+      "why": "Requesting principal."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/agent/id",
+      "projection_participation": true,
+      "why": "Agent identity."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/agent/role",
+      "projection_participation": true,
+      "why": "Role policy."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/parent/task_id",
+      "projection_participation": true,
+      "why": "Task provenance."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/parent/session_id",
+      "projection_participation": true,
+      "why": "Session provenance."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/parent/sequence",
+      "projection_participation": true,
+      "why": "Parent event order."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/operation",
+      "projection_participation": true,
+      "why": "Exact authorized operation."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/backend/backend_id",
+      "projection_participation": true,
+      "why": "Backend substitution denied."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/backend/implementation_version",
+      "projection_participation": true,
+      "why": "Implementation semantics."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/backend/configuration_digest",
+      "projection_participation": true,
+      "why": "Backend configuration."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/required_capabilities/*",
+      "projection_participation": true,
+      "why": "Exact identifiers and array order; qualification identity dependency recorded below."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/source_revision",
+      "projection_participation": true,
+      "why": "Source revision."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/input_manifest_digest",
+      "projection_participation": true,
+      "why": "Manifest transitively binds input artifact identities and hashes."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/executable_digest",
+      "projection_participation": true,
+      "why": "Executable bytes."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/interpreter_identity/path",
+      "projection_participation": true,
+      "why": "Exact interpreter path text."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/interpreter_identity/digest",
+      "projection_participation": true,
+      "why": "Interpreter bytes."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/interpreter_identity/version",
+      "projection_participation": true,
+      "why": "Interpreter version claim."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/argv/*",
+      "projection_participation": true,
+      "why": "Order and values are significant."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/cwd",
+      "projection_participation": true,
+      "why": "Exact backend-native path; no cross-platform equivalence."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/environment_bindings/*",
+      "projection_participation": true,
+      "why": "Names and allowed values; secret values forbidden."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/writable_scopes/*",
+      "projection_participation": true,
+      "why": "Writable paths and array order."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/worker_image_digest",
+      "projection_participation": true,
+      "why": "Worker image identity."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/isolation_policy_digest",
+      "projection_participation": true,
+      "why": "Isolation policy identity."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/network_policy_id",
+      "projection_participation": true,
+      "why": "Network policy identity."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/credential_scope_id",
+      "projection_participation": true,
+      "why": "Credential reference/scope or explicit null, never secret material."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/approved_policy_versions/*",
+      "projection_participation": true,
+      "why": "Policy versions."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/approved_skill_versions/*",
+      "projection_participation": true,
+      "why": "Skill provenance, not authority."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/cpu_millis",
+      "projection_participation": true,
+      "why": "CPU ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/memory_bytes",
+      "projection_participation": true,
+      "why": "Memory ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/process_count",
+      "projection_participation": true,
+      "why": "Process ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/disk_bytes",
+      "projection_participation": true,
+      "why": "Disk ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/file_bytes",
+      "projection_participation": true,
+      "why": "File ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/output_bytes_per_stream",
+      "projection_participation": true,
+      "why": "Stream output ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/output_bytes_total",
+      "projection_participation": true,
+      "why": "Total output ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/wall_millis",
+      "projection_participation": true,
+      "why": "Wall deadline."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/project_concurrency",
+      "projection_participation": true,
+      "why": "Project concurrency ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/agent_concurrency",
+      "projection_participation": true,
+      "why": "Agent concurrency ceiling."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/execution_budget_id",
+      "projection_participation": true,
+      "why": "Execution budget, separate from inference."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/limits/inference_budget_id",
+      "projection_participation": true,
+      "why": "Inference budget reference or explicit null."
+    },
+    {
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "path": "/authorization/grant_id",
+      "projection_participation": false,
+      "why": "Authenticated envelope identifier excluded to avoid circular identity; envelope binds it to scope digest."
+    },
+    {
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "path": "/authorization/issuer_id",
+      "projection_participation": false,
+      "why": "Authenticated envelope principal checked against trusted issuer registry/policy."
+    },
+    {
+      "classification": "EXCLUDED WITH SECURITY RATIONALE",
+      "path": "/authorization/scope_digest",
+      "projection_participation": false,
+      "why": "Digest output; inclusion would be circular."
+    },
+    {
+      "classification": "TRANSITIVELY BOUND",
+      "path": "/authorization/expires_at",
+      "projection_participation": false,
+      "why": "Authenticated envelope binds expiry to scope digest; checked at consumption."
+    },
+    {
+      "classification": "TRANSITIVELY BOUND",
+      "path": "/authorization/revocation_epoch",
+      "projection_participation": false,
+      "why": "Trusted grant repository and revocation record checked transactionally."
+    },
+    {
+      "classification": "TRANSITIVELY BOUND",
+      "path": "/authorization/single_use",
+      "projection_participation": false,
+      "why": "Authenticated envelope plus durable consumption ledger."
+    },
+    {
+      "classification": "TRANSITIVELY BOUND",
+      "path": "grant issuer authentication/integrity",
+      "projection_participation": false,
+      "why": "Trusted authorization repository verifies issuer, envelope integrity and applicability; digest alone grants no authority."
+    },
+    {
+      "classification": "CONSTRAINED LATE ASSIGNMENT",
+      "path": "backend-selected worker_id",
+      "projection_participation": false,
+      "why": "Pinned backend assigns after consumption; image, policy, capabilities and resources must match; assignment event precedes prepare."
+    },
+    {
+      "classification": "CONSTRAINED LATE ASSIGNMENT",
+      "path": "external operation_id",
+      "projection_participation": false,
+      "why": "Unique per attempt/operation; identity alone adds no authority."
+    },
+    {
+      "classification": "TRANSITIVELY BOUND",
+      "path": "output destination",
+      "projection_participation": false,
+      "why": "Must remain within writable_scopes; explicit output constraint schema field remains a dependency."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/capability_qualification_bindings/*/capability_id",
+      "projection_participation": true,
+      "why": "Required capability qualification key."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/capability_qualification_bindings/*/qualification_digest",
+      "projection_participation": true,
+      "why": "Exact qualification evidence identity."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/capability_qualification_bindings/*/qualification_scope_digest",
+      "projection_participation": true,
+      "why": "Exact scope of qualified capability."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/output_constraints/*/destination_id",
+      "projection_participation": true,
+      "why": "Approved output destination identifier."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/output_constraints/*/writable_scope_ref",
+      "projection_participation": true,
+      "why": "Must reference a bound writable scope."
+    },
+    {
+      "classification": "DIRECTLY BOUND",
+      "path": "/bindings/output_constraints/*/max_bytes",
+      "projection_participation": true,
+      "why": "Output size ceiling."
+    }
+  ],
+  "fixture": {
+    "id": "REQ-NULL-01",
+    "input_sha256": "dce7268b5b067f163b6478f7813ebef7531a295c39b21d8a400069a286fc6232",
+    "input_utf8_bytes": 2512,
+    "interpretation": "Exact stored input_representation decoded from the verified artifact and encoded directly as UTF-8; no JSON reserialization.",
+    "source_artifact": "engineering_benchmark/evidence/c4.1.1-p0-targeted-correction-and-environment-evidence-20261223/CANONICAL-KNOWN-ANSWER-VECTORS-CORRECTED.json",
+    "source_artifact_sha256": "d1390252575fdf52c43347b7a0181c32dc0d2ee5af22806049f4b04a02b64f51"
+  },
+  "manual_crosscheck_against_prior_expected_projection": true,
+  "null_missing": {
+    "/bindings/credential_scope_id": "present null is retained because the authoritative request schema permits null here; omission is distinct and must be rejected at the required-field validation boundary."
+  },
+  "object_wildcard": "/bindings/environment_bindings/* is expanded over object members, not array items.",
+  "projection": {
+    "agent": {
+      "id": "agent-synthetic-1",
+      "role": "validator"
+    },
+    "attempt_id": "22222222-2222-4222-8222-222222222222",
+    "backend": {
+      "backend_id": "simulated-broker",
+      "configuration_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation_version": "fixture-v1"
+    },
+    "bindings": {
+      "approved_policy_versions": [
+        "policy-v1"
+      ],
+      "approved_skill_versions": [
+        "candidate-v1"
+      ],
+      "argv": [
+        "tool",
+        "--check"
+      ],
+      "capability_qualification_bindings": [
+        {
+          "capability_id": "synthetic.validation",
+          "qualification_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+          "qualification_scope_digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        }
+      ],
+      "credential_scope_id": null,
+      "cwd": "/synthetic/work",
+      "environment_bindings": {
+        "MODE": "test"
+      },
+      "executable_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "input_manifest_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "interpreter_identity": {
+        "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "path": "/synthetic/python",
+        "version": "3.13.18"
+      },
+      "isolation_policy_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "network_policy_id": "none",
+      "output_constraints": [
+        {
+          "destination_id": "synthetic-output",
+          "max_bytes": 1024,
+          "writable_scope_ref": "/synthetic/out"
+        }
+      ],
+      "source_revision": "fixture-rev-1",
+      "worker_image_digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "writable_scopes": [
+        "/synthetic/out"
+      ]
+    },
+    "contract_version": 2,
+    "digest_spec_version": "JCS-RFC8785-SHA256-DOMAIN-v1",
+    "idempotency_key": "synthetic-key-0001",
+    "limits": {
+      "agent_concurrency": 1,
+      "cpu_millis": 1000,
+      "disk_bytes": 1048576,
+      "execution_budget_id": "budget-synthetic",
+      "file_bytes": 262144,
+      "inference_budget_id": null,
+      "memory_bytes": 1048576,
+      "output_bytes_per_stream": 65536,
+      "output_bytes_total": 131072,
+      "process_count": 1,
+      "project_concurrency": 1,
+      "wall_millis": 5000
+    },
+    "operation": "EXECUTE_ATTEMPT",
+    "parent": {
+      "sequence": 1,
+      "session_id": "session-synthetic-1",
+      "task_id": "task-synthetic-1"
+    },
+    "principal_id": "principal-synthetic-1",
+    "project_id": "project-synthetic-1",
+    "request_id": "11111111-1111-4111-8111-111111111111",
+    "required_capabilities": [
+      "synthetic.validation"
+    ]
+  },
+  "projection_method": "Independent evidence-preparation traversal over the fixture object and authoritative DIRECTLY BOUND pointers. It does not import or call candidate code. Wildcards enumerate their source container: arrays preserve index order; object additionalProperties preserves key/value members.",
+  "status": "MANUAL INDEPENDENT DERIVATION; focused independent-model review pending",
+  "wrapper": {
+    "domain": "inspectaitrial.execution-grant-scope.v2",
+    "scope": {
+      "agent": {
+        "id": "agent-synthetic-1",
+        "role": "validator"
+      },
+      "attempt_id": "22222222-2222-4222-8222-222222222222",
+      "backend": {
+        "backend_id": "simulated-broker",
+        "configuration_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "implementation_version": "fixture-v1"
+      },
+      "bindings": {
+        "approved_policy_versions": [
+          "policy-v1"
+        ],
+        "approved_skill_versions": [
+          "candidate-v1"
+        ],
+        "argv": [
+          "tool",
+          "--check"
+        ],
+        "capability_qualification_bindings": [
+          {
+            "capability_id": "synthetic.validation",
+            "qualification_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "qualification_scope_digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+          }
+        ],
+        "credential_scope_id": null,
+        "cwd": "/synthetic/work",
+        "environment_bindings": {
+          "MODE": "test"
+        },
+        "executable_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "input_manifest_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "interpreter_identity": {
+          "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "path": "/synthetic/python",
+          "version": "3.13.18"
+        },
+        "isolation_policy_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "network_policy_id": "none",
+        "output_constraints": [
+          {
+            "destination_id": "synthetic-output",
+            "max_bytes": 1024,
+            "writable_scope_ref": "/synthetic/out"
+          }
+        ],
+        "source_revision": "fixture-rev-1",
+        "worker_image_digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+        "writable_scopes": [
+          "/synthetic/out"
+        ]
+      },
+      "contract_version": 2,
+      "digest_spec_version": "JCS-RFC8785-SHA256-DOMAIN-v1",
+      "idempotency_key": "synthetic-key-0001",
+      "limits": {
+        "agent_concurrency": 1,
+        "cpu_millis": 1000,
+        "disk_bytes": 1048576,
+        "execution_budget_id": "budget-synthetic",
+        "file_bytes": 262144,
+        "inference_budget_id": null,
+        "memory_bytes": 1048576,
+        "output_bytes_per_stream": 65536,
+        "output_bytes_total": 131072,
+        "process_count": 1,
+        "project_concurrency": 1,
+        "wall_millis": 5000
+      },
+      "operation": "EXECUTE_ATTEMPT",
+      "parent": {
+        "sequence": 1,
+        "session_id": "session-synthetic-1",
+        "task_id": "task-synthetic-1"
+      },
+      "principal_id": "principal-synthetic-1",
+      "project_id": "project-synthetic-1",
+      "request_id": "11111111-1111-4111-8111-111111111111",
+      "required_capabilities": [
+        "synthetic.validation"
+      ]
+    }
+  }
+}

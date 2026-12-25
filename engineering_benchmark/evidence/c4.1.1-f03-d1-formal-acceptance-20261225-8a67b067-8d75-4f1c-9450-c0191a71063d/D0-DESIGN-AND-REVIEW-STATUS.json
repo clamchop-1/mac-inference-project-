@@ -1,0 +1,15 @@
+{
+  "design_manifest_bytes": 28539,
+  "design_manifest_entries": 10,
+  "design_manifest_sha256": "782a4290d517e6a1b60c340ddbf04c4f8da36ccb28868db1fbfd2f4b6c5072eb",
+  "disposition": "D0 DESIGN ACCEPTABLE \u2014 READY FOR D1 PURE IMPLEMENTATION; D1 now formally accepted for pure-model scope only",
+  "qualification_limit": "No Docker execution or runtime backend qualification.",
+  "review_claims": {
+    "14_reused_V2_1_artifacts_verified": true,
+    "46_manifested_entries_verified_across_three_packages": true,
+    "blocking_findings": 0,
+    "nonblocking_findings": 5,
+    "runtime_qualification_deferred": true
+  },
+  "review_provenance": "Operator-supplied Qwen4 review result; review transcript not locally retained."
+}

@@ -1,0 +1,10 @@
+{
+  "canonicalization_source_sha256": "1405d2a7e2d6ee28a37b96c5b73f5dc0ef3f9c6d75b7f1aeac1cc6c9999a0a46",
+  "canonicalization_test_sha256": "c1ce4bda6ee58f401f5b0aed7584399b70b2d4096e50dcd2b38086313a2e386a",
+  "independent_jcs_comparison": "pending",
+  "pure_qualification": "31 P0-C methods plus 57 P0-A/P0-B regression methods passed in separate runs; prior unique total 122 including 34 controller pure methods. No tests rerun here.",
+  "runtime_manifest_bytes": 307223,
+  "runtime_manifest_entries": 49,
+  "runtime_manifest_sha256": "631a3f0d78de459afebfbe8df87fc2e7ba8c7be3f514c8ba0c8bfa098f391ebc",
+  "status": "P0-C formal acceptance remains pending"
+}

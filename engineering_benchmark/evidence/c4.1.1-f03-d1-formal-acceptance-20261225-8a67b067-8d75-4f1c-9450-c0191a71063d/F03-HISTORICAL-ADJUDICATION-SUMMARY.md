@@ -1,0 +1,5 @@
+# F-03 historical evidence-loss adjudication summary
+
+The operator accepted the permanently documented loss of the original F-03 preparation manifest as a narrowly scoped historical evidence-completeness exception. The original historical digest `a34dead8a0597a32d6d510b48e6b1fe605ab9ba1851e24db406190e86b971c00` remains a previously verified assertion, not a currently reproducible verification result. The historical inventory was 10 entries / 31,532 bytes. Five entries were modified, five retain current bytes whose original per-entry identities cannot be confirmed, and eight entries were added during successor preparation. No unavailable original hash was inferred and no reconstructed manifest was represented as the original.
+
+The decision did not restore the missing manifest, validate modified historical artifacts, waive current integrity or independent QA, authorize runtime execution, change permanent policy, or authorize P0-C formal acceptance. The historical integrity failure remains recorded. Continuation was limited to dependent F-03 preparation where current acceptance claims could be independently established from retained verified evidence.

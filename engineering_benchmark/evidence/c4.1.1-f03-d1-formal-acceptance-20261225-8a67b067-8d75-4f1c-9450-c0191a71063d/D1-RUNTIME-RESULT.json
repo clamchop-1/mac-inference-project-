@@ -1,0 +1,51 @@
+{
+  "attempt_id": "d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a",
+  "authorization_consumed": true,
+  "authorization_id": "c4-d1-pure-bootstrap-attempt-d0fd6e04-a3ec-4078-a2df-1a5e3ae86f2a",
+  "cancelled": false,
+  "corrected_regressions": {
+    "F01_unresolved_policy": "PASS",
+    "F02_unrelated_daemon_epoch": "PASS",
+    "epoch_mismatch_cleanup_and_release": "PASS",
+    "missing_epoch": "PASS",
+    "preserve_established_terminal_fact": "PASS"
+  },
+  "durations_seconds": {
+    "test_evidence_runner": 0.141756875,
+    "unittest": 0.007
+  },
+  "formal_d1_acceptance": "NOT DECLARED — independent acceptance review remains required",
+  "inner_runner_attempt_id": "3be5d519-94f2-4731-b328-0aaf843656dd",
+  "inner_timeout_child_exit_status": 0,
+  "invocation_count": 1,
+  "limitations": [
+    "Pure fake-backend result only.",
+    "No Docker or real-process lifecycle qualification.",
+    "No general descendant containment or hard host termination latency.",
+    "No Linux interpreter or independent JCS comparison qualification."
+  ],
+  "method_order_matches_profile": true,
+  "outer_runner_exit_status": 0,
+  "outer_runner_status": "PASSED",
+  "output": {
+    "combined_capture_limit_bytes_including_sentinel": 1048577,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 11142,
+    "stdout_sha256": "de4201dd26265b32ee793973f1ca0c5a7eeb58fa98bb7ba112cbc21e9ad1bef0",
+    "truncated": false
+  },
+  "profile_sha256": "6f51e468e8531e0b908221b6219acf037029c3da3f4baa05109f11cabcb93d55",
+  "results": {
+    "errors": 0,
+    "executed": 58,
+    "expected_failures": 0,
+    "failures": 0,
+    "passed": 58,
+    "skips": 0,
+    "unexpected_successes": 0
+  },
+  "source_modified_during_run": false,
+  "test_discovery": false,
+  "timeout": false
+}
