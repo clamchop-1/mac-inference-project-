@@ -1,0 +1,23 @@
+{
+  "N1": {
+    "detail": "Runtime artifact left unchanged; acceptance status is recorded separately.",
+    "status": "closed by formal acceptance record"
+  },
+  "N2": {
+    "artifact": {
+      "bytes": 499,
+      "sha256": "767b97e4e6c44f3e9a7b2496c54bcc1c3901650873f4fc67d811e051bd9f6e8b"
+    },
+    "causality_claimed": false,
+    "creator": "not observed",
+    "reported_retained_sites": 11,
+    "status": "nonblocking content-based provenance documented"
+  },
+  "N3": {
+    "direct_child": "reported exit zero",
+    "general_descendant_containment_claimed": false,
+    "managed_controller_qualified": false,
+    "process_table": "separate ps query denied by OS; no elevation attempted",
+    "status": "open qualification limitation retained"
+  }
+}

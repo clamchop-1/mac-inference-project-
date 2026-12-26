@@ -1,0 +1,45 @@
+{
+  "changes": [
+    {
+      "change": "expanded existing method",
+      "method": "test_invalid_stream_identifier_is_rejected",
+      "reason": "prior method covered one nonfragmented invalid frame and did not detect the overlong pending-header state or boundary path",
+      "requirements": [
+        "complete invalid-header rejection",
+        "fragmented invalid header at exact cumulative wire boundary",
+        "wire accounting",
+        "no captured malformed payload",
+        "termination-required distinct from termination-confirmed",
+        "bounded post-terminal drain after lost framing"
+      ]
+    },
+    {
+      "change": "expanded existing method",
+      "method": "test_nonzero_reserved_header_is_rejected",
+      "reason": "prior method covered one nonfragmented invalid frame and did not distinguish fragmented completion",
+      "requirements": [
+        "complete nonzero-reserved rejection",
+        "fragmented invalid header at exact cumulative wire boundary",
+        "wire accounting",
+        "termination/quarantine disposition without termination inference"
+      ]
+    },
+    {
+      "change": "corrected expected wire count 23 to independently derived 27 and asserted segment/accepted/rejected totals",
+      "method": "test_mixed_frames_and_zero_wire_budget_fail_closed",
+      "reason": "fixture bytes sum to 27; old expected value was inconsistent",
+      "requirements": [
+        "header and payload byte accounting for mixed frames"
+      ]
+    }
+  ],
+  "inventory": {
+    "attach_parser": 32,
+    "engine": 26,
+    "method_selectors_changed": 0,
+    "methods_added": 0,
+    "methods_removed": 0,
+    "previously_pinned_methods_retained": 58,
+    "total_unique": 58
+  }
+}

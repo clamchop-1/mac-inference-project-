@@ -1,0 +1,40 @@
+{
+  "R01": {
+    "finding": "R01 historical malformed consumption attribution",
+    "material_conflict": false,
+    "reconciliation": "The malformed bytes are in attempt 3f54..., not 31f3.... This is a reporting attribution discrepancy in the operator-supplied review description, not a conflict in the retained records. The successful D2 attempt 4f0b... is unaffected.",
+    "review_transcript_status": "not available; discrepancy originates in operator-supplied description of the review report and cannot be checked against original wording",
+    "verified_record_facts": [
+      {
+        "attempt": "3f54e23b-bcc5-4e53-858b-b6ea2c96d73f",
+        "bytes": 947,
+        "disposition": "spent-unlaunched; preserved malformed record",
+        "json_parse": "FAIL: trailing literal backslash+n produces Extra data",
+        "record": "CONSUMPTION.json",
+        "sha256": "5499a4ea60426832ea341e63cfef14ceb9bc284aeefd2747b2929df9b6917d2c",
+        "suffix_hex": "616c73650a7d5c6e"
+      },
+      {
+        "attempt": "31f3e5b2-81d5-4633-9598-f30a55f8a1f0",
+        "bytes": 1004,
+        "disposition": "valid consumption; one submission followed; 55 pass, one failure, two errors",
+        "json_parse": "PASS",
+        "record": "CONSUMPTION.json",
+        "sha256": "cbc08e5ee8222fc3b250910ea1ca0b5800ac26e3c10701deeaa80f6654c5d402"
+      }
+    ]
+  },
+  "R02": {
+    "counts": {
+      "D1": 58,
+      "D2": 58,
+      "P0-A": 67,
+      "P0-B": 24,
+      "P0-C": 31
+    },
+    "intersection_pairs": 0,
+    "inventory": "QUALIFIED-METHOD-INVENTORY.json",
+    "status": "verified exact nonoverlap",
+    "total": 238
+  }
+}

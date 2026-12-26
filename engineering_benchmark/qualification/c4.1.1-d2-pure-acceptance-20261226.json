@@ -1,0 +1,99 @@
+{
+  "accepted_sources": [
+    {
+      "baseline": "D1 accepted",
+      "bytes": 44503,
+      "path": "engineering_benchmark/runner/docker_qa_backend_v1.py",
+      "sha256": "2d74ee6af11579ae1d9a6ee951683fa8b186a3fea7613e2ddb76ed6e159703bb"
+    },
+    {
+      "baseline": "D1 accepted",
+      "bytes": 11042,
+      "path": "engineering_benchmark/runner/docker_qa_capture_v1.py",
+      "sha256": "e9682d4701c195a10cc208d50a2a932f2e033d8df496f3be81d90455dd617cad"
+    },
+    {
+      "baseline": "D1 accepted",
+      "bytes": 2401,
+      "path": "engineering_benchmark/runner/docker_qa_policy_v1.json",
+      "sha256": "6b4e73afdd0d0228b4048b407445a58801ca880c4e05ad21f148f815c69f9467"
+    },
+    {
+      "baseline": "D1 accepted",
+      "bytes": 28696,
+      "path": "engineering_benchmark/runner/test_docker_qa_backend_pure_v1.py",
+      "sha256": "dcd9c21f0ae0413dd2d9b473e1f2f67ae98bfb200e72c368f07e1ebd479dff76"
+    },
+    {
+      "baseline": "D1 accepted",
+      "bytes": 7911,
+      "path": "engineering_benchmark/runner/test_docker_qa_capture_pure_v1.py",
+      "sha256": "1b6bc26cc40b106654df9b2310cca82674c376fff639b20438af63cd3bd7c945"
+    },
+    {
+      "baseline": "D2 proposed for formal acceptance",
+      "bytes": 35328,
+      "path": "engineering_benchmark/runner/docker_qa_engine_v2.py",
+      "sha256": "5e7c8355d30ccaa97335edab976d19b1d606fb1b66b88e526c5564bb9f1c3a0c"
+    },
+    {
+      "baseline": "D2 proposed for formal acceptance",
+      "bytes": 24361,
+      "path": "engineering_benchmark/runner/docker_qa_attach_v2.py",
+      "sha256": "2f5d55d66c7379f76196801af26d515b3ecb8499814c7f0648cc73dd283d77ca"
+    },
+    {
+      "baseline": "D2 proposed for formal acceptance",
+      "bytes": 17815,
+      "path": "engineering_benchmark/runner/test_docker_qa_engine_pure_v2.py",
+      "sha256": "6103c8688ab780703b913767fde6b024884efdbff7d8bd40b859493a74978e0d"
+    },
+    {
+      "baseline": "D2 proposed for formal acceptance",
+      "bytes": 23033,
+      "path": "engineering_benchmark/runner/test_docker_qa_attach_pure_v2.py",
+      "sha256": "12f833e29f335d44e178aff73f06f139ab44fdf9e7d7561d9795bca0d3c09350"
+    }
+  ],
+  "attempt_id": "4f0bfa87-e499-4f02-9a9a-3a2afefa26d1",
+  "correction_manifest_sha256": "c11bc33e6a5b35776a584511ef8f901ecce8f56e048b6f51371b511207b9b10c",
+  "cumulative_method_count": 238,
+  "disposition": "D2 PURE QUALIFICATION \u2014 ACCEPTED",
+  "independent_review": "Operator-supplied Qwen4 review recommends acceptance with three nonblocking observations; transcript unavailable, limitations retained in review record. No organizational independence claim.",
+  "limitations": [
+    "Pure fake-transport/model scope only",
+    "No real Docker Engine transport, attach semantics, environment reset, container isolation or resource enforcement",
+    "No independently qualified managed outer controller",
+    "No hard host termination deadline or general descendant containment",
+    "No power-loss durability qualification",
+    "P0-C formal acceptance remains pending",
+    "Independent RFC 8785 comparison, Track B, seven real-process methods, Windows Broker and live inference remain held"
+  ],
+  "nonoverlap_verified": true,
+  "profile_sha256": "1bc3111f6881ae95241f51411c68c8c976ac0ea6cc604d5eed4bf5b4a89a90d6",
+  "results": {
+    "attach_parser_methods_passed": 32,
+    "authorization_consumptions": 1,
+    "cancellation": false,
+    "capture_complete": true,
+    "d2_r01_mapped_regressions_passed": 14,
+    "engine_methods_passed": 26,
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "inner_exit": 0,
+    "loader_errors": 0,
+    "outer_exit": 0,
+    "retries": 0,
+    "skips": 0,
+    "submissions": 1,
+    "targeted_parser_tests_passed": 3,
+    "timeout": false,
+    "total": 58,
+    "unexpected_successes": 0
+  },
+  "runs_remain_separate": true,
+  "runtime_manifest_sha256": "a7154556e3d1d347cb63e86f417ba0f1d5aa90c220b14ecfe04bbe0d612d574d",
+  "schema": "c4.1.1.d2-formal-acceptance.v1",
+  "scope": "Exact four D2 source/test identities and exact 58-method pure fake-transport workload; no real Docker or production qualification."
+}
